@@ -46,7 +46,7 @@ export const CourseCard: React.FC<CourseCardProps> = ({
       {/* Parte superior: nome do canal + avaliação em dourado */}
       <div className="relative z-10 p-4 flex items-center justify-between gap-2 text-xs">
         <span className="font-medium text-white/85 truncate">
-          Canal Arrodes JP
+          Canal Diogo Silas
         </span>
         <span className="inline-flex items-center gap-1 text-[#d4af37] font-semibold tabular-nums shrink-0">
           <Star className="w-3.5 h-3.5 fill-[#d4af37] text-[#d4af37]" />

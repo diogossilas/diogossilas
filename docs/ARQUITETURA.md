@@ -33,7 +33,7 @@ Este documento mapeia a estrutura de pastas, arquivos, recursos de mídia, temas
     │   ├── useProfile.ts             # Dados do perfil (nome, e-mail, endereço, bio e foto)
     │   └── index.ts
     ├── data/                         # Catálogo organizado por tema
-    │   ├── localCourses.ts           # 4 temas, 12 cursos e embeds reais do canal Arrodes JP
+    │   ├── localCourses.ts           # 4 temas, 12 cursos e vídeo oficial do Canal Diogo Silas
     │   ├── youtubeCourses.ts         # Reserva vazia (conteúdo unificado por tema)
     │   └── index.ts
     ├── components/
@@ -42,7 +42,7 @@ Este documento mapeia a estrutura de pastas, arquivos, recursos de mídia, temas
     │   │   ├── LogoBanner.tsx        # Emblema inicial DS em destaque
     │   │   ├── AboutSection.tsx      # Seção editorial Sobre a Plataforma
     │   │   ├── ColorCustomizer.tsx   # Componente auxiliar de cores (reserva)
-    │   │   ├── Footer.tsx            # Marca DS branca, navegação, redes (/diogossilas) e @diogossilas
+    │   │   ├── Footer.tsx            # Marca Diogo Silas branca, navegação, redes (/diogossilas) e @diogossilas
     │   │   └── index.ts
     │   ├── course/                   # Componentes do catálogo
     │   │   ├── CourseCard.tsx        # Cartão 3:4 full-bleed com título branco e avaliação dourada
@@ -52,7 +52,7 @@ Este documento mapeia a estrutura de pastas, arquivos, recursos de mídia, temas
     │       ├── VideoFrame.tsx        # Iframe 16:9 do YouTube
     │       ├── VideoHeader.tsx       # Título dourado, aula branca e botão vermelho de conclusão
     │       ├── CourseDescription.tsx # Descrição com título dourado e texto branco
-    │       ├── ProgressBar.tsx       # Barra fina sólida dourada + Recolher tudo / Abrir tudo
+    │       ├── ProgressBar.tsx       # Barra fina sólida dourada + botão Recolher tudo / Abrir tudo
     │       ├── ModuleAccordion.tsx   # Módulos abertos por padrão com corrente vertical contínua
     │       ├── LessonSidebar.tsx     # Painel lateral com botão único Concluir e próximo
     │       ├── RatingSection.tsx     # Avaliação com estrelas douradas e botão bordô
@@ -73,15 +73,15 @@ Este documento mapeia a estrutura de pastas, arquivos, recursos de mídia, temas
 
 - **Busca instantânea sem alterar a página**: `searchPlatformContent` (`src/utils/courseHelpers.ts`) busca por palavras-chave (ignorando acentos) em títulos de aulas/vídeos, módulos, cursos e canais. Ao clicar em um resultado no painel suspenso, o aplicativo abre diretamente o curso na aula escolhida.
 - **Responsividade (Celular e Tablet)**: abaixo de `1100px`, a `Navbar` exibe logo **Diogo Silas** e botão hambúrguer que abre um menu 100% em tela cheia com busca, links principais e perfil (com linha horizontal acima da foto e nome do aluno).
-- **Progresso em corrente**: os módulos iniciam abertos por padrão, com opção **Recolher tudo / Abrir tudo** à direita do progresso. Os círculos de conclusão ficam ligados por uma linha vertical contínua que fica dourada conforme as etapas são confirmadas.
+- **Progresso em corrente**: os módulos iniciam abertos por padrão, com opção **Recolher tudo / Abrir tudo** destacada à direita do progresso. Os círculos de conclusão ficam ligados por uma linha vertical contínua que fica dourada conforme as etapas são confirmadas.
 - **Avanço automático entre cursos**: ao concluir a última aula de um curso, o botão avança automaticamente para a primeira aula do próximo curso dentro do mesmo grupo temático. Ao sair de um vídeo para a página inicial, a tela rola diretamente até o cartão do curso.
-- **Rodapé e Redes**: exibe **DS** em branco, links sociais (`/diogossilas`) para Facebook, Instagram, X, LinkedIn, Threads e YouTube, e copyright `© 2026 DS — Diogo Silas` finalizado com `@diogossilas`.
+- **Rodapé e Redes**: exibe **Diogo Silas** em branco ao lado do ícone, links sociais (`/diogossilas`) para Facebook, Instagram, X, LinkedIn, Threads e YouTube, e copyright `© 2026 DS — Diogo Silas` finalizado com `@diogossilas`.
 
 ## Chaves de Persistência (`localStorage`)
 
 | Chave | Conteúdo |
 | :--- | :--- |
-| `ds_courses_v3` | Cursos, aulas concluídas, avaliações e comentários |
+| `ds_courses_v4` | Cursos, aulas concluídas, avaliações e comentários |
 | `ds_profile_v1` | Nome, e-mail, endereço, bio e foto em base64 do perfil |
 | `ds_theme_v3` | Preferências visuais padrão (títulos e cartões em branco) |
 

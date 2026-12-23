@@ -1,6 +1,6 @@
 export const APP_CONFIG = {
   brandName: 'DS',
-  storageKey: 'ds_courses_v3',
+  storageKey: 'ds_courses_v4',
   profileStorageKey: 'ds_profile_v1',
   themeStorageKey: 'ds_theme_v3',
   carouselScrollFactor: 0.75,
