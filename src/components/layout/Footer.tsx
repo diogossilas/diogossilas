@@ -1,25 +1,19 @@
 import React from 'react';
 import { Facebook, Instagram, Linkedin, Youtube } from 'lucide-react';
-import { APP_CONFIG, ASSETS, UI_LABELS } from '../../config';
+import { APP_CONFIG, UI_LABELS } from '../../config';
+import { BrandEmblem } from '../shared';
 
 interface FooterProps {
   onHomeClick?: () => void;
-  onCoursesClick?: () => void;
   onAboutClick?: () => void;
+  onCoursesClick?: () => void;
+  onRankingClick?: () => void;
   onProfileClick?: () => void;
 }
 
 const SOCIAL_LINKS = [
-  {
-    name: 'Facebook',
-    href: 'https://facebook.com/diogossilas',
-    icon: Facebook,
-  },
-  {
-    name: 'Instagram',
-    href: 'https://instagram.com/diogossilas',
-    icon: Instagram,
-  },
+  { name: 'Facebook', href: 'https://facebook.com/diogossilas', icon: Facebook },
+  { name: 'Instagram', href: 'https://instagram.com/diogossilas', icon: Instagram },
   {
     name: 'X',
     href: 'https://x.com/diogossilas',
@@ -34,11 +28,7 @@ const SOCIAL_LINKS = [
       </svg>
     ),
   },
-  {
-    name: 'LinkedIn',
-    href: 'https://linkedin.com/in/diogossilas',
-    icon: Linkedin,
-  },
+  { name: 'LinkedIn', href: 'https://linkedin.com/in/diogossilas', icon: Linkedin },
   {
     name: 'Threads',
     href: 'https://threads.net/@diogossilas',
@@ -60,88 +50,96 @@ const SOCIAL_LINKS = [
       </svg>
     ),
   },
-  {
-    name: 'YouTube',
-    href: 'https://youtube.com/@diogossilas',
-    icon: Youtube,
-  },
+  { name: 'YouTube', href: 'https://youtube.com/@diogossilas', icon: Youtube },
 ];
 
 export const Footer: React.FC<FooterProps> = ({
   onHomeClick,
-  onCoursesClick,
   onAboutClick,
+  onCoursesClick,
+  onRankingClick,
   onProfileClick,
 }) => {
   return (
-    <footer className="w-full bg-black border-t border-white/10">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10">
+    <footer className="w-full bg-[#050507] border-t border-[#333846]">
+      <div className="w-full px-4 sm:px-6 lg:px-10 py-12 space-y-10">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8">
           <div className="md:col-span-5 space-y-4">
             <div className="flex items-center gap-2.5">
-              <img
-                src={ASSETS.logoIcon}
-                alt={UI_LABELS.nav.logoAlt}
-                className="h-7 w-auto object-contain"
-              />
-              <span className="font-display text-base font-bold tracking-wide text-white">
+              <BrandEmblem className="h-8 w-8" />
+              <span className="font-display text-base font-bold tracking-wide text-[#f4f4f1]">
                 Diogo Silas
               </span>
             </div>
-            <p className="text-sm text-zinc-400 leading-relaxed max-w-sm">
+            <p className="text-sm text-[#c8cdd6] leading-relaxed max-w-sm">
               {UI_LABELS.footer.tagline}
             </p>
           </div>
 
+          {/* Navegação dividida em duas colunas pequenas */}
           <div className="md:col-span-3 space-y-3">
-            <h3 className="text-xs font-semibold tracking-wider text-white">
+            <h3 className="text-xs font-semibold tracking-wider text-[#c9a227]">
               {UI_LABELS.footer.navigationTitle}
             </h3>
-            <ul className="space-y-2 text-sm text-zinc-400">
-              <li>
-                <button
-                  type="button"
-                  onClick={onHomeClick}
-                  className="hover:text-white transition-colors cursor-pointer"
-                >
-                  {UI_LABELS.nav.home}
-                </button>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  onClick={onCoursesClick}
-                  className="hover:text-white transition-colors cursor-pointer"
-                >
-                  {UI_LABELS.nav.courses}
-                </button>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  onClick={onAboutClick}
-                  className="hover:text-white transition-colors cursor-pointer"
-                >
-                  {UI_LABELS.nav.about}
-                </button>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  onClick={onProfileClick}
-                  className="hover:text-white transition-colors cursor-pointer"
-                >
-                  {UI_LABELS.profile.title}
-                </button>
-              </li>
-            </ul>
+            <div className="grid grid-cols-2 gap-x-6 gap-y-2 text-sm text-[#c8cdd6] max-w-[260px]">
+              <ul className="space-y-2">
+                <li>
+                  <button
+                    type="button"
+                    onClick={onHomeClick}
+                    className="hover:text-white transition-colors cursor-pointer whitespace-nowrap"
+                  >
+                    {UI_LABELS.nav.home}
+                  </button>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    onClick={onAboutClick}
+                    className="hover:text-white transition-colors cursor-pointer whitespace-nowrap"
+                  >
+                    {UI_LABELS.nav.about}
+                  </button>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    onClick={onCoursesClick}
+                    className="hover:text-white transition-colors cursor-pointer whitespace-nowrap"
+                  >
+                    {UI_LABELS.nav.courses}
+                  </button>
+                </li>
+              </ul>
+
+              <ul className="space-y-2">
+                <li>
+                  <button
+                    type="button"
+                    onClick={onRankingClick}
+                    className="hover:text-white transition-colors cursor-pointer whitespace-nowrap"
+                  >
+                    {UI_LABELS.nav.ranking}
+                  </button>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    onClick={onProfileClick}
+                    className="hover:text-white transition-colors cursor-pointer whitespace-nowrap"
+                  >
+                    {UI_LABELS.nav.profile}
+                  </button>
+                </li>
+              </ul>
+            </div>
           </div>
 
           <div className="md:col-span-4 space-y-4">
-            <h3 className="text-xs font-semibold tracking-wider text-white">
+            <h3 className="text-xs font-semibold tracking-wider text-[#c9a227]">
               Redes Sociais
             </h3>
-            <ul className="grid grid-cols-2 gap-y-2.5 gap-x-4 text-sm text-zinc-400">
+            <ul className="grid grid-cols-2 gap-y-2.5 gap-x-4 text-sm text-[#c8cdd6]">
               {SOCIAL_LINKS.map((social) => {
                 const Icon = social.icon;
                 return (
@@ -162,9 +160,9 @@ export const Footer: React.FC<FooterProps> = ({
           </div>
         </div>
 
-        <div className="pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-zinc-500">
-          <span style={{ textAlign: 'left' }}>
-            &copy; {new Date().getFullYear()} {APP_CONFIG.brandName} — Diogo Silas.{' '}
+        <div className="pt-6 border-t border-[#252933] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#98a1b2]">
+          <span>
+            &copy; {new Date().getFullYear()} {APP_CONFIG.brandName}.{' '}
             {UI_LABELS.footer.copyrightSuffix}
           </span>
           <span>@diogossilas</span>

@@ -7,7 +7,7 @@ interface VideoFrameProps {
 
 export const VideoFrame: React.FC<VideoFrameProps> = ({ lesson }) => {
   return (
-    <div className="aspect-video w-full rounded-lg overflow-hidden bg-[#0a0a0d] border border-white/12">
+    <div className="aspect-video w-full rounded-[3px] overflow-hidden bg-[#050507] border border-[#333846]">
       {lesson ? (
         <iframe
           src={lesson.videoUrl}

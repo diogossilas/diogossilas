@@ -1,97 +1,112 @@
-import React, { useState, useMemo, useRef, useEffect } from 'react';
-import { Search, X, Play, Layers, BookOpen, Menu } from 'lucide-react';
-import type { AppView, Course, UserProfile } from '../../types';
-import { ASSETS, UI_LABELS } from '../../config';
+import React, { useState, useMemo, useRef, useEffect, useLayoutEffect } from 'react';
+import { Search, X, Menu, Bell, CheckCheck } from 'lucide-react';
+import type { AppView, Course, NotificationItem, UserProfile } from '../../types';
+import { UI_LABELS } from '../../config';
 import { searchPlatformContent, type SearchResultItem } from '../../utils';
+import { BrandEmblem, UserAvatar } from '../shared';
+import { NotificationsList, SearchResultsList } from '../navigation';
 
 interface NavbarProps {
   activeView: AppView;
-  activeSection?: 'inicio' | 'cursos' | 'sobre';
+  activeSection?: 'inicio' | 'sobre' | 'cursos';
   profile: UserProfile;
   allCourses: Course[];
+  notifications: NotificationItem[];
+  unreadCount: number;
   searchQuery: string;
   setSearchQuery: (q: string) => void;
+  onMarkNotificationRead: (id: string) => void;
+  onMarkAllNotificationsRead: () => void;
   onSelectSearchResult: (courseId: string, lessonId?: string) => void;
   onHomeClick: () => void;
-  onCoursesClick: () => void;
   onAboutClick: () => void;
+  onCoursesClick: () => void;
+  onRankingClick: () => void;
   onProfileClick: () => void;
 }
-
-function getInitials(name: string): string {
-  const parts = name.trim().split(/\s+/).filter(Boolean);
-  if (parts.length === 0) return 'DS';
-  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
-  return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
-}
-
-function escapeRegExp(str: string): string {
-  return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-}
-
-function renderHighlightedTitle(text: string, query: string): React.ReactNode {
-  const terms = query
-    .trim()
-    .split(/\s+/)
-    .filter((t) => t.length >= 2);
-  if (terms.length === 0) return text;
-
-  const pattern = new RegExp(`(${terms.map(escapeRegExp).join('|')})`, 'gi');
-  const parts = text.split(pattern);
-
-  return parts.map((part, idx) =>
-    terms.some((term) => term.toLowerCase() === part.toLowerCase()) ? (
-      <span key={idx} className="text-[#d4af37] font-semibold">
-        {part}
-      </span>
-    ) : (
-      <React.Fragment key={idx}>{part}</React.Fragment>
-    )
-  );
-}
-
-const RESULT_TYPE_META: Record<
-  SearchResultItem['type'],
-  { label: string; icon: typeof Play }
-> = {
-  lesson: { label: 'Aula', icon: Play },
-  module: { label: 'Módulo', icon: Layers },
-  course: { label: 'Curso', icon: BookOpen },
-};
 
 export const Navbar: React.FC<NavbarProps> = ({
   activeView,
   activeSection = 'inicio',
   profile,
   allCourses,
+  notifications,
+  unreadCount,
   searchQuery,
   setSearchQuery,
+  onMarkNotificationRead,
+  onMarkAllNotificationsRead,
   onSelectSearchResult,
   onHomeClick,
-  onCoursesClick,
   onAboutClick,
+  onCoursesClick,
+  onRankingClick,
   onProfileClick,
 }) => {
-  const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+  const [isSearchExpanded, setIsSearchExpanded] = useState(false);
+  const [isSearchFocused, setIsSearchFocused] = useState(false);
+  const [isNotificationsOpen, setIsNotificationsOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isCompactNav, setIsCompactNav] = useState(false);
+  const [collapseSearchBox, setCollapseSearchBox] = useState(false);
+
+  const headerContainerRef = useRef<HTMLDivElement>(null);
+  const brandRef = useRef<HTMLButtonElement>(null);
+  const navRef = useRef<HTMLElement>(null);
   const searchContainerRef = useRef<HTMLDivElement>(null);
+  const searchInputRef = useRef<HTMLInputElement>(null);
+  const notificationsRef = useRef<HTMLDivElement>(null);
 
   const results = useMemo(
     () => searchPlatformContent(allCourses, searchQuery),
     [allCourses, searchQuery]
   );
 
-  // Trava a rolagem do fundo quando o menu mobile/tablet ocupa 100% da tela
-  useEffect(() => {
-    if (isMobileMenuOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = '';
+  useLayoutEffect(() => {
+    const checkNavFit = () => {
+      const container = headerContainerRef.current;
+      if (!container) return;
+
+      const availableWidth = container.clientWidth;
+      if (window.innerWidth < 960) {
+        setIsCompactNav(true);
+        return;
+      }
+
+      setIsCompactNav(false);
+      // Mantém a caixa de pesquisa aberta sempre que houver espaço suficiente no header
+      if (availableWidth < 1120) {
+        setCollapseSearchBox(true);
+      } else {
+        setCollapseSearchBox(false);
+        setIsSearchExpanded(false);
+      }
+    };
+
+    checkNavFit();
+    const observer = new ResizeObserver(checkNavFit);
+    if (headerContainerRef.current) {
+      observer.observe(headerContainerRef.current);
     }
+    window.addEventListener('resize', checkNavFit);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('resize', checkNavFit);
+    };
+  }, []);
+
+  useEffect(() => {
+    document.body.style.overflow = isMobileMenuOpen ? 'hidden' : '';
     return () => {
       document.body.style.overflow = '';
     };
   }, [isMobileMenuOpen]);
+
+  useEffect(() => {
+    if (isSearchExpanded) {
+      searchInputRef.current?.focus();
+    }
+  }, [isSearchExpanded]);
 
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
@@ -99,13 +114,22 @@ export const Navbar: React.FC<NavbarProps> = ({
         searchContainerRef.current &&
         !searchContainerRef.current.contains(e.target as Node)
       ) {
-        setIsDropdownOpen(false);
+        setIsSearchFocused(false);
+        setIsSearchExpanded(false);
+      }
+      if (
+        notificationsRef.current &&
+        !notificationsRef.current.contains(e.target as Node)
+      ) {
+        setIsNotificationsOpen(false);
       }
     };
 
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
-        setIsDropdownOpen(false);
+        setIsSearchFocused(false);
+        setIsSearchExpanded(false);
+        setIsNotificationsOpen(false);
         setIsMobileMenuOpen(false);
       }
     };
@@ -119,30 +143,45 @@ export const Navbar: React.FC<NavbarProps> = ({
   }, []);
 
   const navItems: Array<{
-    key: 'inicio' | 'cursos' | 'sobre';
+    key: 'inicio' | 'sobre' | 'cursos' | 'ranking' | 'perfil';
     label: string;
     onClick: () => void;
   }> = [
     { key: 'inicio', label: UI_LABELS.nav.home, onClick: onHomeClick },
-    { key: 'cursos', label: UI_LABELS.nav.courses, onClick: onCoursesClick },
     { key: 'sobre', label: UI_LABELS.nav.about, onClick: onAboutClick },
+    { key: 'cursos', label: UI_LABELS.nav.courses, onClick: onCoursesClick },
+    { key: 'ranking', label: UI_LABELS.nav.ranking, onClick: onRankingClick },
+    { key: 'perfil', label: UI_LABELS.nav.profile, onClick: onProfileClick },
   ];
 
-  const isNavActive = (key: 'inicio' | 'cursos' | 'sobre') => {
-    if (activeView === 'profile') return false;
+  const isNavActive = (
+    key: 'inicio' | 'sobre' | 'cursos' | 'ranking' | 'perfil'
+  ) => {
+    if (activeView === 'ranking') return key === 'ranking';
+    if (activeView === 'profile') return key === 'perfil';
     if (activeView === 'course') return key === 'cursos';
     return activeSection === key;
   };
 
-  const initials = getInitials(profile.name);
-  const showResults = isDropdownOpen && searchQuery.trim().length > 0;
-  const showMobileResults = searchQuery.trim().length > 0;
+  const showSearchInput = !collapseSearchBox || isSearchExpanded;
+  const showResults =
+    (isSearchFocused || isSearchExpanded) && searchQuery.trim().length > 0;
 
   const handleSelectItem = (item: SearchResultItem) => {
-    setIsDropdownOpen(false);
+    setIsSearchFocused(false);
+    setIsSearchExpanded(false);
     setIsMobileMenuOpen(false);
     setSearchQuery('');
     onSelectSearchResult(item.courseId, item.lessonId);
+  };
+
+  const handleNotificationClick = (notif: NotificationItem) => {
+    onMarkNotificationRead(notif.id);
+    setIsNotificationsOpen(false);
+    setIsMobileMenuOpen(false);
+    if (notif.courseId) {
+      onSelectSearchResult(notif.courseId, notif.lessonId);
+    }
   };
 
   const handleMobileNav = (action: () => void) => {
@@ -152,203 +191,252 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   return (
     <>
-      <header className="sticky top-0 z-50 bg-black/95 backdrop-blur-md border-b border-white/10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4 sm:gap-6">
-          {/* Marca: Logo + Diogo Silas */}
-          <button
-            type="button"
-            onClick={() => handleMobileNav(onHomeClick)}
-            className="flex items-center gap-2.5 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d4af37] rounded-sm"
-            aria-label={UI_LABELS.nav.homeAria}
-          >
-            <img
-              src={ASSETS.logoIcon}
-              alt={UI_LABELS.nav.logoAlt}
-              className="h-8 w-auto object-contain"
-            />
-            <span className="font-display text-base sm:text-lg font-bold tracking-wide text-white">
-              Diogo Silas
-            </span>
-          </button>
-
-          {/* Navegação desktop (>= 1100px) */}
-          <nav
-            aria-label="Navegação principal"
-            className="hidden min-[1100px]:flex items-center gap-8"
-          >
-            {navItems.map((item) => {
-              const active = isNavActive(item.key);
-              return (
-                <button
-                  key={item.key}
-                  type="button"
-                  onClick={item.onClick}
-                  className={`relative py-2 text-sm font-medium tracking-wide whitespace-nowrap shrink-0 transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d4af37] rounded-sm ${
-                    active ? 'text-white' : 'text-zinc-400 hover:text-white'
-                  }`}
-                >
-                  {item.label}
-                  <span
-                    aria-hidden="true"
-                    className={`absolute left-0 right-0 -bottom-[1px] h-[1.5px] bg-white transition-opacity duration-200 ${
-                      active ? 'opacity-100' : 'opacity-0'
-                    }`}
-                  />
-                </button>
-              );
-            })}
-          </nav>
-
-          {/* Busca + Avatar desktop (>= 1100px) */}
-          <div className="hidden min-[1100px]:flex items-center gap-3.5 shrink-0">
-            <div ref={searchContainerRef} className="relative w-56">
-              <Search className="w-3.5 h-3.5 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-              <input
-                type="text"
-                value={searchQuery}
-                onFocus={() => setIsDropdownOpen(true)}
-                onChange={(e) => {
-                  setSearchQuery(e.target.value);
-                  setIsDropdownOpen(true);
-                }}
-                placeholder="Pesquisar..."
-                aria-label={UI_LABELS.nav.searchAria}
-                aria-expanded={showResults}
-                className="w-full bg-white/[0.06] text-white placeholder-zinc-400 pl-8 pr-7 py-1.5 rounded-md border border-white/15 focus:border-white/50 focus:outline-none text-sm transition-colors"
-              />
-              {searchQuery && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    setSearchQuery('');
-                    setIsDropdownOpen(false);
-                  }}
-                  aria-label={UI_LABELS.nav.closeSearchAria}
-                  className="absolute right-2 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-white cursor-pointer"
-                >
-                  <X className="w-3.5 h-3.5" />
-                </button>
-              )}
-
-              {showResults && (
-                <div
-                  role="listbox"
-                  aria-label="Resultados da busca"
-                  className="absolute right-0 mt-2 w-[390px] max-h-[380px] overflow-y-auto ds-scrollbar rounded-lg bg-[#0d0d12]/98 backdrop-blur-xl border border-white/15 shadow-[0_20px_50px_rgba(0,0,0,0.85)] z-50"
-                >
-                  {results.length > 0 ? (
-                    <div className="divide-y divide-white/[0.07]">
-                      {results.map((item) => {
-                        const typeInfo = RESULT_TYPE_META[item.type];
-                        const Icon = typeInfo.icon;
-
-                        return (
-                          <button
-                            key={item.id}
-                            type="button"
-                            onClick={() => handleSelectItem(item)}
-                            className="w-full text-left px-3.5 py-3 flex items-start gap-3 hover:bg-white/[0.08] transition-colors cursor-pointer"
-                          >
-                            <span className="mt-0.5 w-6 h-6 rounded-md bg-white/[0.06] border border-white/10 flex items-center justify-center shrink-0">
-                              <Icon className="w-3 h-3 text-[#d4af37]" />
-                            </span>
-
-                            <div className="min-w-0 flex-1 space-y-1">
-                              <div className="text-[13px] font-medium text-white leading-snug line-clamp-2">
-                                {renderHighlightedTitle(item.title, searchQuery)}
-                              </div>
-
-                              <div className="flex items-center gap-1.5 text-[11px] text-zinc-400 min-w-0">
-                                <span className="text-zinc-300 shrink-0">
-                                  {typeInfo.label}
-                                </span>
-                                <span aria-hidden="true" className="text-zinc-600 shrink-0">
-                                  ·
-                                </span>
-                                <span className="truncate">{item.location}</span>
-                              </div>
-
-                              <div className="text-[11px] text-zinc-500 tabular-nums">
-                                {item.meta}
-                              </div>
-                            </div>
-                          </button>
-                        );
-                      })}
-                    </div>
-                  ) : (
-                    <div className="px-4 py-6 text-center text-xs text-zinc-400">
-                      Nenhum vídeo, módulo ou curso encontrado para{' '}
-                      <span className="text-white font-medium">
-                        &ldquo;{searchQuery}&rdquo;
-                      </span>
-                      .
-                    </div>
-                  )}
-                </div>
-              )}
-            </div>
-
+      <header className="sticky top-0 z-50 w-full bg-[#050507] border-b border-[#333846]">
+        <div
+          ref={headerContainerRef}
+          className={`w-full px-4 sm:px-6 lg:px-10 h-[76px] ${
+            isCompactNav
+              ? 'flex items-center justify-between gap-4'
+              : 'grid grid-cols-[1fr_auto_1fr] items-center gap-6'
+          }`}
+        >
+          {/* Esquerda: Monograma DS + Diogo Silas */}
+          <div className="flex items-center justify-start min-w-0">
             <button
+              ref={brandRef}
               type="button"
-              onClick={onProfileClick}
-              aria-label={UI_LABELS.nav.profileAria}
-              title={profile.name || UI_LABELS.profile.title}
-              className={`w-9 h-9 rounded-full overflow-hidden shrink-0 flex items-center justify-center border transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d4af37] ${
-                activeView === 'profile'
-                  ? 'border-[#d4af37] ring-2 ring-[#d4af37]/30'
-                  : 'border-white/30 hover:border-white'
-              }`}
+              onClick={() => handleMobileNav(onHomeClick)}
+              className="flex items-center gap-3 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c9a227] rounded-[3px]"
+              aria-label={UI_LABELS.nav.homeAria}
             >
-              {profile.avatarUrl ? (
-                <img
-                  src={profile.avatarUrl}
-                  alt={profile.name || UI_LABELS.profile.photoLabel}
-                  className="w-full h-full object-cover"
-                />
-              ) : (
-                <span className="w-full h-full flex items-center justify-center bg-gradient-to-br from-[#8c1632] via-[#1c1b22] to-[#1d4ed8] text-[11px] font-semibold tracking-wider text-white">
-                  {initials}
-                </span>
-              )}
+              <BrandEmblem className="h-12 w-12" />
+              <span className="font-display text-lg sm:text-[19px] font-bold tracking-wide text-[#f4f4f1]">
+                Diogo Silas
+              </span>
             </button>
           </div>
 
-          {/* Botão hambúrguer para celular e tablet (< 1100px) */}
-          <button
-            type="button"
-            onClick={() => setIsMobileMenuOpen(true)}
-            aria-label="Abrir menu"
-            aria-expanded={isMobileMenuOpen}
-            className="min-[1100px]:hidden w-10 h-10 rounded-md flex items-center justify-center text-white border border-white/15 hover:border-white/40 transition-colors cursor-pointer"
-          >
-            <Menu className="w-5 h-5" />
-          </button>
+          {/* Centro: Links de navegação centralizados */}
+          {!isCompactNav && (
+            <nav
+              ref={navRef}
+              aria-label="Navegação principal"
+              className="flex items-center justify-center gap-6 xl:gap-8 shrink-0"
+            >
+              {navItems.map((item) => {
+                const active = isNavActive(item.key);
+                return (
+                  <button
+                    key={item.key}
+                    type="button"
+                    onClick={item.onClick}
+                    className={`relative py-2 text-sm font-medium whitespace-nowrap shrink-0 transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c9a227] rounded-[3px] ${
+                      active
+                        ? 'text-white'
+                        : 'text-[#c8cdd6] hover:text-white'
+                    }`}
+                  >
+                    {item.label}
+                    <span
+                      aria-hidden="true"
+                      className={`absolute left-0 right-0 -bottom-[1px] h-[2px] bg-[#c9a227] transition-opacity duration-200 ${
+                        active ? 'opacity-100' : 'opacity-0'
+                      }`}
+                    />
+                  </button>
+                );
+              })}
+            </nav>
+          )}
+
+          {/* Direita: Notificações + Caixa de pesquisa aberta + Foto de perfil */}
+          {!isCompactNav && (
+            <div className="flex items-center justify-end gap-3 shrink-0 min-w-0">
+              {/* Notificações */}
+              <div ref={notificationsRef} className="relative shrink-0">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setIsNotificationsOpen((prev) => !prev);
+                    setIsSearchFocused(false);
+                  }}
+                  aria-label={UI_LABELS.nav.notificationsAria}
+                  aria-expanded={isNotificationsOpen}
+                  className={`relative w-9 h-9 rounded-[3px] flex items-center justify-center border transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c9a227] ${
+                    isNotificationsOpen
+                      ? 'bg-[#252933] border-[#c9a227] text-white'
+                      : 'bg-[#1b1e25] border-[#333846] text-[#f4f4f1] hover:border-[#c9a227]'
+                  }`}
+                >
+                  <Bell className="w-4 h-4" />
+                  {unreadCount > 0 && (
+                    <span className="absolute -top-1 -right-1 min-w-[17px] h-[17px] px-1 rounded-[3px] bg-[#7f142b] border border-[#c9a227] text-[10px] font-semibold text-white flex items-center justify-center tabular-nums">
+                      {unreadCount}
+                    </span>
+                  )}
+                </button>
+
+                {isNotificationsOpen && (
+                  <div
+                    role="dialog"
+                    aria-label="Central de notificações"
+                    className="absolute right-0 mt-2 w-[360px] rounded-[3px] bg-[#1b1e25] border border-[#333846] shadow-2xl z-50 overflow-hidden"
+                  >
+                    <div className="px-4 py-3 bg-[#14161c] border-b border-[#333846] flex items-center justify-between gap-2">
+                      <span className="text-xs font-semibold tracking-wide text-[#f4f4f1]">
+                        Notificações
+                      </span>
+                      {unreadCount > 0 && (
+                        <button
+                          type="button"
+                          onClick={onMarkAllNotificationsRead}
+                          className="inline-flex items-center gap-1 text-[11px] font-medium text-[#dfba46] hover:text-white transition-colors cursor-pointer"
+                        >
+                          <CheckCheck className="w-3.5 h-3.5" />
+                          <span>Marcar lidas</span>
+                        </button>
+                      )}
+                    </div>
+
+                    <div className="max-h-[340px] overflow-y-auto ds-scrollbar">
+                      <NotificationsList
+                        notifications={notifications}
+                        onSelect={handleNotificationClick}
+                      />
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              {/* Pesquisa: caixa aberta por padrão quando há espaço; recolhe para lupa se faltar espaço */}
+              <div ref={searchContainerRef} className="relative shrink-0">
+                {showSearchInput ? (
+                  <div className="relative w-44 xl:w-56">
+                    <Search className="w-3.5 h-3.5 text-[#c9a227] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                    <input
+                      ref={searchInputRef}
+                      type="text"
+                      value={searchQuery}
+                      onFocus={() => {
+                        setIsSearchFocused(true);
+                        setIsNotificationsOpen(false);
+                      }}
+                      onChange={(e) => setSearchQuery(e.target.value)}
+                      placeholder="Pesquisar..."
+                      aria-label={UI_LABELS.nav.searchAria}
+                      aria-expanded={showResults}
+                      className={`w-full h-9 bg-[#1b1e25] text-[#f4f4f1] placeholder-[#98a1b2] pl-8 pr-8 rounded-[3px] border focus:outline-none text-sm transition-colors ${
+                        isSearchFocused || isSearchExpanded
+                          ? 'border-[#c9a227]'
+                          : 'border-[#333846] hover:border-[#c9a227]/70'
+                      }`}
+                    />
+                    {(searchQuery || (collapseSearchBox && isSearchExpanded)) && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setSearchQuery('');
+                          if (collapseSearchBox) {
+                            setIsSearchExpanded(false);
+                          }
+                          setIsSearchFocused(false);
+                        }}
+                        aria-label={UI_LABELS.nav.closeSearchAria}
+                        className="absolute right-2 top-1/2 -translate-y-1/2 text-[#98a1b2] hover:text-white cursor-pointer"
+                      >
+                        <X className="w-3.5 h-3.5" />
+                      </button>
+                    )}
+                  </div>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setIsSearchExpanded(true);
+                      setIsSearchFocused(true);
+                      setIsNotificationsOpen(false);
+                    }}
+                    aria-label={UI_LABELS.nav.searchAria}
+                    className="w-9 h-9 rounded-[3px] flex items-center justify-center bg-[#1b1e25] border border-[#333846] text-[#f4f4f1] hover:border-[#c9a227] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c9a227]"
+                  >
+                    <Search className="w-4 h-4" />
+                  </button>
+                )}
+
+                {showResults && (
+                  <div
+                    role="listbox"
+                    aria-label="Resultados da busca"
+                    className="absolute right-0 mt-2 w-[390px] max-h-[380px] overflow-y-auto ds-scrollbar rounded-[3px] bg-[#1b1e25] border border-[#333846] shadow-2xl z-50"
+                  >
+                    <SearchResultsList
+                      results={results}
+                      query={searchQuery}
+                      onSelect={handleSelectItem}
+                    />
+                  </div>
+                )}
+              </div>
+
+              {/* Foto de perfil */}
+              <button
+                type="button"
+                onClick={onProfileClick}
+                aria-label={UI_LABELS.nav.profileAria}
+                title={profile.name || UI_LABELS.profile.title}
+                className="rounded-full shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c9a227]"
+              >
+                <UserAvatar
+                  src={profile.avatarUrl}
+                  name={profile.name}
+                  sizeClass="w-9 h-9"
+                  borderClass={
+                    activeView === 'profile'
+                      ? 'border-2 border-[#c9a227]'
+                      : 'border border-[#c9a227]/70 hover:border-[#c9a227]'
+                  }
+                />
+              </button>
+            </div>
+          )}
+
+          {/* Menu móvel */}
+          {isCompactNav && (
+            <button
+              type="button"
+              onClick={() => setIsMobileMenuOpen(true)}
+              aria-label="Abrir menu"
+              aria-expanded={isMobileMenuOpen}
+              className="relative w-10 h-10 rounded-[3px] flex items-center justify-center text-[#f4f4f1] bg-[#1b1e25] border border-[#333846] hover:border-[#c9a227] transition-colors cursor-pointer"
+            >
+              <Menu className="w-5 h-5" />
+              {unreadCount > 0 && (
+                <span className="absolute -top-1 -right-1 min-w-[16px] h-4 px-1 rounded-[3px] bg-[#7f142b] border border-[#c9a227] text-[10px] font-semibold text-white flex items-center justify-center tabular-nums">
+                  {unreadCount}
+                </span>
+              )}
+            </button>
+          )}
         </div>
       </header>
 
-      {/* Menu em tela cheia (100%) para celular e tablet */}
+      {/* Drawer em tela cheia para telas menores */}
       {isMobileMenuOpen && (
         <div
           role="dialog"
           aria-modal="true"
           aria-label="Menu de navegação"
-          className="fixed inset-0 z-[100] bg-black flex flex-col min-[1100px]:hidden"
+          className="fixed inset-0 z-[100] bg-[#0a0a0c] flex flex-col"
         >
-          {/* Topo do menu: Logo + Diogo Silas e botão X */}
-          <div className="h-16 px-4 sm:px-6 border-b border-white/10 flex items-center justify-between shrink-0">
+          <div className="h-[76px] px-4 sm:px-6 border-b border-[#333846] bg-[#050507] flex items-center justify-between shrink-0">
             <button
               type="button"
               onClick={() => handleMobileNav(onHomeClick)}
-              className="flex items-center gap-2.5 cursor-pointer"
+              className="flex items-center gap-3 cursor-pointer"
               aria-label={UI_LABELS.nav.homeAria}
             >
-              <img
-                src={ASSETS.logoIcon}
-                alt={UI_LABELS.nav.logoAlt}
-                className="h-8 w-auto object-contain"
-              />
-              <span className="font-display text-base sm:text-lg font-bold tracking-wide text-white">
+              <BrandEmblem className="h-12 w-12" />
+              <span className="font-display text-lg sm:text-[19px] font-bold tracking-wide text-[#f4f4f1]">
                 Diogo Silas
               </span>
             </button>
@@ -357,77 +445,47 @@ export const Navbar: React.FC<NavbarProps> = ({
               type="button"
               onClick={() => setIsMobileMenuOpen(false)}
               aria-label="Fechar menu"
-              className="w-10 h-10 rounded-md flex items-center justify-center text-white border border-white/15 hover:border-white/40 transition-colors cursor-pointer"
+              className="w-10 h-10 rounded-[3px] flex items-center justify-center text-[#f4f4f1] bg-[#1b1e25] border border-[#333846] cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>
           </div>
 
-          {/* Corpo rolável: Pesquisa + Links */}
           <div className="flex-1 overflow-y-auto px-6 py-6 flex flex-col gap-8 ds-scrollbar">
-            {/* Caixa de pesquisa no topo */}
             <div className="space-y-3">
               <div className="relative">
-                <Search className="w-4 h-4 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <Search className="w-4 h-4 text-[#c9a227] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Pesquisar aulas, módulos ou cursos..."
+                  placeholder={UI_LABELS.nav.searchPlaceholder}
                   aria-label={UI_LABELS.nav.searchAria}
-                  className="w-full bg-white/[0.06] text-white placeholder-zinc-400 pl-10 pr-10 py-3 rounded-lg border border-white/15 focus:border-white/50 focus:outline-none text-sm"
+                  className="w-full bg-[#1b1e25] text-[#f4f4f1] placeholder-[#98a1b2] pl-10 pr-10 py-3 rounded-[3px] border border-[#333846] focus:border-[#c9a227] focus:outline-none text-sm"
                 />
                 {searchQuery && (
                   <button
                     type="button"
                     onClick={() => setSearchQuery('')}
                     aria-label={UI_LABELS.nav.closeSearchAria}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-white cursor-pointer"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-[#98a1b2] hover:text-white cursor-pointer"
                   >
                     <X className="w-4 h-4" />
                   </button>
                 )}
               </div>
 
-              {showMobileResults && (
-                <div className="max-h-64 overflow-y-auto ds-scrollbar rounded-lg border border-white/12 bg-[#0d0d12] divide-y divide-white/[0.07]">
-                  {results.length > 0 ? (
-                    results.map((item) => {
-                      const typeInfo = RESULT_TYPE_META[item.type];
-                      const Icon = typeInfo.icon;
-
-                      return (
-                        <button
-                          key={item.id}
-                          type="button"
-                          onClick={() => handleSelectItem(item)}
-                          className="w-full text-left px-3.5 py-3 flex items-start gap-3 hover:bg-white/[0.08] transition-colors cursor-pointer"
-                        >
-                          <span className="mt-0.5 w-6 h-6 rounded-md bg-white/[0.06] border border-white/10 flex items-center justify-center shrink-0">
-                            <Icon className="w-3 h-3 text-[#d4af37]" />
-                          </span>
-                          <div className="min-w-0 flex-1 space-y-1">
-                            <div className="text-sm font-medium text-white leading-snug line-clamp-2">
-                              {renderHighlightedTitle(item.title, searchQuery)}
-                            </div>
-                            <div className="text-xs text-zinc-400 truncate">
-                              {typeInfo.label} · {item.location}
-                            </div>
-                          </div>
-                        </button>
-                      );
-                    })
-                  ) : (
-                    <div className="px-4 py-5 text-center text-xs text-zinc-400">
-                      Nenhum resultado para{' '}
-                      <span className="text-white">&ldquo;{searchQuery}&rdquo;</span>.
-                    </div>
-                  )}
+              {searchQuery.trim().length > 0 && (
+                <div className="max-h-64 overflow-y-auto ds-scrollbar rounded-[3px] border border-[#333846] bg-[#1b1e25]">
+                  <SearchResultsList
+                    results={results}
+                    query={searchQuery}
+                    onSelect={handleSelectItem}
+                  />
                 </div>
               )}
             </div>
 
-            {/* Navegação principal */}
             <nav aria-label="Links do menu" className="flex flex-col gap-2">
               {navItems.map((item) => {
                 const active = isNavActive(item.key);
@@ -436,8 +494,10 @@ export const Navbar: React.FC<NavbarProps> = ({
                     key={item.key}
                     type="button"
                     onClick={() => handleMobileNav(item.onClick)}
-                    className={`w-full text-left py-3 text-2xl font-display font-bold tracking-wide transition-colors cursor-pointer ${
-                      active ? 'text-[#d4af37]' : 'text-white hover:text-[#d4af37]'
+                    className={`w-full text-left py-2.5 text-2xl font-display font-bold tracking-wide transition-colors cursor-pointer ${
+                      active
+                        ? 'text-[#dfba46]'
+                        : 'text-[#f4f4f1] hover:text-[#dfba46]'
                     }`}
                   >
                     {item.label}
@@ -445,35 +505,49 @@ export const Navbar: React.FC<NavbarProps> = ({
                 );
               })}
             </nav>
+
+            <div className="space-y-3 pt-4 border-t border-[#333846]">
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-semibold tracking-wide text-[#c8cdd6] tabular-nums">
+                  Notificações ({unreadCount})
+                </span>
+                {unreadCount > 0 && (
+                  <button
+                    type="button"
+                    onClick={onMarkAllNotificationsRead}
+                    className="text-xs text-[#dfba46] cursor-pointer"
+                  >
+                    Marcar lidas
+                  </button>
+                )}
+              </div>
+              <div className="rounded-[3px] border border-[#333846] bg-[#1b1e25] overflow-hidden">
+                <NotificationsList
+                  notifications={notifications}
+                  onSelect={handleNotificationClick}
+                  maxItems={4}
+                />
+              </div>
+            </div>
           </div>
 
-          {/* Rodapé do menu: linha horizontal + foto circular + nome do aluno */}
-          <div className="px-6 py-6 shrink-0">
-            <div className="w-16 h-px bg-white/30 mb-5" aria-hidden="true" />
+          <div className="px-6 py-5 shrink-0 border-t border-[#333846] bg-[#050507]">
             <button
               type="button"
               onClick={() => handleMobileNav(onProfileClick)}
               className="w-full flex items-center gap-3.5 text-left group cursor-pointer"
-              aria-label={UI_LABELS.nav.profileAria}
             >
-              <div className="w-11 h-11 rounded-full overflow-hidden shrink-0 border border-white/30 group-hover:border-[#d4af37] transition-colors flex items-center justify-center">
-                {profile.avatarUrl ? (
-                  <img
-                    src={profile.avatarUrl}
-                    alt={profile.name || UI_LABELS.profile.photoLabel}
-                    className="w-full h-full object-cover"
-                  />
-                ) : (
-                  <span className="w-full h-full flex items-center justify-center bg-gradient-to-br from-[#8c1632] via-[#1c1b22] to-[#1d4ed8] text-xs font-semibold tracking-wider text-white">
-                    {initials}
-                  </span>
-                )}
-              </div>
+              <UserAvatar
+                src={profile.avatarUrl}
+                name={profile.name}
+                sizeClass="w-11 h-11"
+                borderClass="border border-[#c9a227]"
+              />
               <div className="min-w-0">
-                <span className="block text-sm font-semibold text-white group-hover:text-[#d4af37] transition-colors truncate">
-                  {profile.name || 'Aluno DS'}
+                <span className="block text-sm font-semibold text-[#f4f4f1] group-hover:text-[#dfba46] truncate">
+                  {profile.name || 'Diogo Silas'}
                 </span>
-                <span className="block text-xs text-zinc-400">
+                <span className="block text-xs text-[#98a1b2]">
                   Ver meu perfil
                 </span>
               </div>

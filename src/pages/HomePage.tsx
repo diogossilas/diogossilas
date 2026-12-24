@@ -1,50 +1,53 @@
-import React, { useState, useEffect } from 'react';
-import type { Course, ThemePreferences, UserProfile } from '../types';
-import type { GroupedCourseSection } from '../hooks/useCourses';
-import {
-  Navbar,
-  Footer,
-  LogoBanner,
-  AboutSection,
-} from '../components/layout';
+import React from 'react';
+import type { Course, NotificationItem, ThemePreferences, UserProfile } from '../types';
+import { HERO_SLIDES } from '../data';
+import { Navbar, LogoBanner, AboutSection, Footer } from '../components/layout';
 import { CourseCarousel } from '../components/course';
 
 interface HomePageProps {
   allCourses: Course[];
-  groupedSections: GroupedCourseSection[];
   profile: UserProfile;
   themePrefs: ThemePreferences;
+  notifications: NotificationItem[];
+  unreadCount: number;
   searchQuery: string;
   setSearchQuery: (q: string) => void;
   highlightedCourseId?: string | null;
+  onMarkNotificationRead: (id: string) => void;
+  onMarkAllNotificationsRead: () => void;
   onSelectSearchResult: (courseId: string, lessonId?: string) => void;
   onHomeClick: () => void;
-  onCoursesClick: () => void;
   onAboutClick: () => void;
+  onCoursesClick: () => void;
+  onRankingClick: () => void;
   onProfileClick: () => void;
-  onSelectCourse: (courseId: string) => void;
+  onSelectCourse: (courseId: string, lessonId?: string) => void;
 }
 
 export const HomePage: React.FC<HomePageProps> = ({
   allCourses,
-  groupedSections,
   profile,
   themePrefs,
+  notifications,
+  unreadCount,
   searchQuery,
   setSearchQuery,
   highlightedCourseId,
+  onMarkNotificationRead,
+  onMarkAllNotificationsRead,
   onSelectSearchResult,
   onHomeClick,
-  onCoursesClick,
   onAboutClick,
+  onCoursesClick,
+  onRankingClick,
   onProfileClick,
   onSelectCourse,
 }) => {
-  const [activeSection, setActiveSection] = useState<'inicio' | 'cursos' | 'sobre'>(
+  const [activeSection, setActiveSection] = React.useState<'inicio' | 'sobre' | 'cursos'>(
     'inicio'
   );
 
-  useEffect(() => {
+  React.useEffect(() => {
     const handleScroll = () => {
       const aboutEl = document.getElementById('sobre');
       const coursesEl = document.getElementById('cursos');
@@ -65,45 +68,52 @@ export const HomePage: React.FC<HomePageProps> = ({
   }, []);
 
   return (
-    <div className="min-h-screen bg-black text-white flex flex-col">
+    <div className="min-h-screen ds-canvas text-[#f4f4f1] flex flex-col">
       <Navbar
         activeView="home"
         activeSection={activeSection}
         profile={profile}
         allCourses={allCourses}
+        notifications={notifications}
+        unreadCount={unreadCount}
         searchQuery={searchQuery}
         setSearchQuery={setSearchQuery}
+        onMarkNotificationRead={onMarkNotificationRead}
+        onMarkAllNotificationsRead={onMarkAllNotificationsRead}
         onSelectSearchResult={onSelectSearchResult}
         onHomeClick={onHomeClick}
-        onCoursesClick={onCoursesClick}
         onAboutClick={onAboutClick}
+        onCoursesClick={onCoursesClick}
+        onRankingClick={onRankingClick}
         onProfileClick={onProfileClick}
       />
 
       <main className="flex-1">
-        <LogoBanner courseColor="black" />
+        {/* Carrossel principal: primeiro slide com cópia da visão geral de Meu Perfil */}
+        <LogoBanner
+          slides={HERO_SLIDES}
+          profile={profile}
+          allCourses={allCourses}
+          onSelectCourse={(courseId) => onSelectCourse(courseId)}
+          onProfileClick={onProfileClick}
+        />
 
-        <div id="cursos" className="scroll-mt-16">
-          {groupedSections.map((group) => (
-            <CourseCarousel
-              key={group.section.id}
-              id={group.section.id}
-              title={group.section.title}
-              subtitle={group.section.subtitle}
-              courses={group.courses}
-              highlightedCourseId={highlightedCourseId}
-              onSelectCourse={(course) => onSelectCourse(course.id)}
-            />
-          ))}
-        </div>
+        {/* Carrossel contínuo das capas 3:4 dos 7 cursos */}
+        <CourseCarousel
+          id="cursos"
+          courses={allCourses}
+          highlightedCourseId={highlightedCourseId}
+          onSelectCourse={(course) => onSelectCourse(course.id)}
+        />
 
         <AboutSection themePrefs={themePrefs} />
       </main>
 
       <Footer
         onHomeClick={onHomeClick}
-        onCoursesClick={onCoursesClick}
         onAboutClick={onAboutClick}
+        onCoursesClick={onCoursesClick}
+        onRankingClick={onRankingClick}
         onProfileClick={onProfileClick}
       />
     </div>

@@ -1,6 +1,7 @@
 export { VideoFrame } from './VideoFrame';
 export { VideoHeader } from './VideoHeader';
 export { CourseDescription } from './CourseDescription';
+export { LessonNavigation } from './LessonNavigation';
 export { ProgressBar } from './ProgressBar';
 export { ModuleAccordion } from './ModuleAccordion';
 export { LessonSidebar } from './LessonSidebar';

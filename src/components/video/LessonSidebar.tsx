@@ -33,7 +33,6 @@ export const LessonSidebar: React.FC<LessonSidebarProps> = ({
   onCompleteAndAdvance,
   onCompleteCourseAndNext,
 }) => {
-  // Todos os módulos iniciam sempre abertos por padrão
   const [openModuleIds, setOpenModuleIds] = useState<Record<string, boolean>>(() =>
     modules.reduce<Record<string, boolean>>((acc, mod) => {
       acc[mod.id] = true;
@@ -62,7 +61,7 @@ export const LessonSidebar: React.FC<LessonSidebarProps> = ({
 
   return (
     <aside className="lg:col-span-4">
-      <div className="sticky top-24 border border-white/15 rounded-xl bg-[#0c0c10] p-5 space-y-5">
+      <div className="sticky top-24 border border-[#333846] rounded-[3px] bg-[#1b1e25] p-5 space-y-5">
         <ProgressBar
           completedCount={completedCount}
           totalCount={totalCount}
@@ -72,44 +71,28 @@ export const LessonSidebar: React.FC<LessonSidebarProps> = ({
         />
 
         <div className="space-y-3 max-h-[calc(100vh-340px)] overflow-y-auto ds-scrollbar pr-2">
-          {modules.map((mod, idx) => {
-            const prevMod = idx > 0 ? modules[idx - 1] : null;
-            const nextMod = idx < modules.length - 1 ? modules[idx + 1] : null;
-            const prevModuleLastCompleted = Boolean(
-              prevMod?.lessons[prevMod.lessons.length - 1]?.completed
-            );
-            const nextModuleFirstCompleted = Boolean(
-              nextMod?.lessons[0]?.completed
-            );
-
-            return (
-              <ModuleAccordion
-                key={mod.id}
-                module={mod}
-                isOpen={openModuleIds[mod.id] !== false}
-                onToggleOpen={() => handleToggleModule(mod.id)}
-                currentLessonId={currentLessonId}
-                isFirstModule={idx === 0}
-                isLastModule={idx === modules.length - 1}
-                prevModuleLastCompleted={prevModuleLastCompleted}
-                nextModuleFirstCompleted={nextModuleFirstCompleted}
-                onSelectLesson={onSelectLesson}
-                onToggleComplete={onToggleComplete}
-                onToggleModuleComplete={onToggleModuleComplete}
-              />
-            );
-          })}
+          {modules.map((mod) => (
+            <ModuleAccordion
+              key={mod.id}
+              module={mod}
+              isOpen={openModuleIds[mod.id] !== false}
+              onToggleOpen={() => handleToggleModule(mod.id)}
+              currentLessonId={currentLessonId}
+              onSelectLesson={onSelectLesson}
+              onToggleComplete={onToggleComplete}
+              onToggleModuleComplete={onToggleModuleComplete}
+            />
+          ))}
         </div>
 
-        {/* Único botão direto abaixo da lista para confirmar e avançar */}
-        <div className="pt-3 border-t border-white/10">
+        <div className="pt-3 border-t border-[#333846]">
           {hasNextLesson ? (
             <button
               type="button"
               onClick={onCompleteAndAdvance}
-              className="w-full py-2.5 px-4 rounded-md bg-[#8c1632] hover:bg-[#a31d3d] text-white text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 transition-colors cursor-pointer"
+              className="w-full py-2.5 px-4 rounded-[3px] bg-[#7f142b] hover:bg-[#991b36] text-white text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 transition-colors cursor-pointer"
             >
-              <span>Concluir e próximo conteúdo</span>
+              <span>Concluir e próxima aula</span>
               <ArrowRight className="w-4 h-4 shrink-0" />
             </button>
           ) : nextCourseTitle ? (
@@ -117,16 +100,16 @@ export const LessonSidebar: React.FC<LessonSidebarProps> = ({
               type="button"
               onClick={onCompleteCourseAndNext}
               title={`Próximo curso: ${nextCourseTitle}`}
-              className="w-full py-2.5 px-4 rounded-md bg-[#8c1632] hover:bg-[#a31d3d] text-white text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 transition-colors cursor-pointer"
+              className="w-full py-2.5 px-4 rounded-[3px] bg-[#7f142b] hover:bg-[#991b36] text-white text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 transition-colors cursor-pointer"
             >
-              <span className="truncate">Concluir curso e próximo</span>
+              <span className="truncate">Concluir curso e avançar</span>
               <ArrowRight className="w-4 h-4 shrink-0" />
             </button>
           ) : (
             <button
               type="button"
               onClick={onCompleteCourseAndNext}
-              className="w-full py-2.5 px-4 rounded-md bg-[#8c1632] hover:bg-[#a31d3d] text-white text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 transition-colors cursor-pointer"
+              className="w-full py-2.5 px-4 rounded-[3px] bg-[#7f142b] hover:bg-[#991b36] text-white text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 transition-colors cursor-pointer"
             >
               <CheckCircle2 className="w-4 h-4 shrink-0" />
               <span>Concluir curso e voltar</span>

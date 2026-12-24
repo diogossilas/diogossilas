@@ -6,31 +6,39 @@ import { UI_LABELS } from '../../config';
 interface VideoHeaderProps {
   courseTitle: string;
   lesson?: Lesson;
+  courseLanguage: string;
   onToggleComplete: (lessonId: string) => void;
 }
 
 export const VideoHeader: React.FC<VideoHeaderProps> = ({
   courseTitle,
   lesson,
+  courseLanguage,
   onToggleComplete,
 }) => {
   return (
-    <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-white/10">
-      <div>
-        <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#d4af37]">
-          {courseTitle}
+    <div className="flex flex-wrap items-start justify-between gap-4 pb-6 border-b border-[#333846]">
+      <div className="min-w-0 flex-1 space-y-1.5">
+        <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#f4f4f1] text-balance">
+          {lesson?.title || courseTitle}
         </h1>
         {lesson && (
-          <div className="mt-1.5 flex flex-wrap items-center gap-2 text-sm">
-            <span className="text-white font-medium">{lesson.title}</span>
+          <div className="flex flex-wrap items-center gap-2 text-sm text-[#c8cdd6]">
             {lesson.channelName && (
               <>
-                <span aria-hidden="true" className="text-white/40">
+                <span className="text-[#dfba46] font-medium">
+                  {lesson.channelName}
+                </span>
+                <span aria-hidden="true" className="text-[#6d7688]">
                   ·
                 </span>
-                <span className="text-white/80">Canal {lesson.channelName}</span>
               </>
             )}
+            <span className="tabular-nums">{lesson.duration}</span>
+            <span aria-hidden="true" className="text-[#6d7688]">
+              ·
+            </span>
+            <span>{lesson.language || courseLanguage}</span>
           </div>
         )}
       </div>
@@ -39,20 +47,20 @@ export const VideoHeader: React.FC<VideoHeaderProps> = ({
         <button
           type="button"
           onClick={() => onToggleComplete(lesson.id)}
-          className={`px-4 py-2 rounded-md text-xs font-semibold flex items-center gap-2 border transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+          className={`px-4 py-2 rounded-[3px] text-xs font-semibold flex items-center gap-2 border transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
             lesson.completed
-              ? 'bg-[#8c1632] text-white border-[#8c1632] hover:bg-[#a31d3d]'
-              : 'bg-black text-white border-white/25 hover:border-[#d4af37]'
+              ? 'bg-[#7f142b] text-white border-[#c9a227] hover:bg-[#991b36]'
+              : 'bg-[#1b1e25] text-[#f4f4f1] border-[#333846] hover:border-[#c9a227]'
           }`}
         >
           {lesson.completed ? (
             <>
-              <CheckCircle2 className="w-4 h-4 text-white" />
+              <CheckCircle2 className="w-4 h-4 text-[#dfba46]" />
               <span>{UI_LABELS.video.completedLesson}</span>
             </>
           ) : (
             <>
-              <Circle className="w-4 h-4 text-white" />
+              <Circle className="w-4 h-4 text-[#f4f4f1]" />
               <span>{UI_LABELS.video.completeLesson}</span>
             </>
           )}

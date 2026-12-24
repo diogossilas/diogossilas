@@ -1,53 +1,49 @@
 import { useState, useEffect } from 'react';
 import type { PaletteColorKey, ThemePreferences, UserProfile } from '../types';
-import { APP_CONFIG, DEFAULT_THEME_PREFERENCES } from '../config';
+import { APP_CONFIG, ASSETS, DEFAULT_THEME_PREFERENCES } from '../config';
+import { readStorage, writeStorage } from '../services';
 
 const DEFAULT_PROFILE: UserProfile = {
-  name: 'Aluno DS',
-  email: '',
-  address: '',
-  bio: '',
-  avatarUrl: '',
+  name: 'Diogo Silas',
+  email: 'contato@diogossilas.com',
+  address: 'Brasil',
+  bio: 'Criador do Diogo Silas. Dedica-se ao estudo de empreendedorismo, Obsidian, engenharia aeroespacial, arquitetura e modelagem 3D, relações internacionais, inteligência artificial e astropolítica.',
+  avatarUrl: ASSETS.defaultAvatar,
 };
 
 export function useProfile() {
   const [profile, setProfile] = useState<UserProfile>(() => {
-    const saved = localStorage.getItem(APP_CONFIG.profileStorageKey);
-    if (saved) {
-      try {
-        return { ...DEFAULT_PROFILE, ...(JSON.parse(saved) as Partial<UserProfile>) };
-      } catch {
-        return DEFAULT_PROFILE;
-      }
-    }
-    return DEFAULT_PROFILE;
+    const saved = readStorage<Partial<UserProfile> | null>(
+      APP_CONFIG.profileStorageKey,
+      null
+    );
+    if (!saved) return DEFAULT_PROFILE;
+    return {
+      ...DEFAULT_PROFILE,
+      ...saved,
+      avatarUrl:
+        saved.avatarUrl !== undefined ? saved.avatarUrl : ASSETS.defaultAvatar,
+    };
   });
 
   const [themePrefs, setThemePrefs] = useState<ThemePreferences>(() => {
-    const saved = localStorage.getItem(APP_CONFIG.themeStorageKey);
-    if (saved) {
-      try {
-        return {
-          ...DEFAULT_THEME_PREFERENCES,
-          ...(JSON.parse(saved) as Partial<ThemePreferences>),
-        };
-      } catch {
-        return DEFAULT_THEME_PREFERENCES;
-      }
-    }
-    return DEFAULT_THEME_PREFERENCES;
+    const saved = readStorage<Partial<ThemePreferences> | null>(
+      APP_CONFIG.themeStorageKey,
+      null
+    );
+    if (!saved) return DEFAULT_THEME_PREFERENCES;
+    return {
+      ...DEFAULT_THEME_PREFERENCES,
+      ...saved,
+    };
   });
 
   useEffect(() => {
-    try {
-      localStorage.setItem(APP_CONFIG.profileStorageKey, JSON.stringify(profile));
-    } catch {
-      // Ignora erro caso o limite do localStorage seja atingido
-    }
+    writeStorage(APP_CONFIG.profileStorageKey, profile);
   }, [profile]);
 
   useEffect(() => {
-    localStorage.setItem(APP_CONFIG.themeStorageKey, JSON.stringify(themePrefs));
+    writeStorage(APP_CONFIG.themeStorageKey, themePrefs);
   }, [themePrefs]);
 
   const updateProfile = (next: UserProfile) => {

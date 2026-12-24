@@ -13,10 +13,14 @@ export interface SearchResultItem {
 }
 
 const CATEGORY_LABELS: Record<CourseCategory, string> = {
-  tecnologia: 'Tecnologia, IA e Negócios',
-  desenvolvimento: 'Desenvolvimento Pessoal e Psicologia',
-  filosofia: 'Filosofia, Política, História e Sociedade',
-  cultura: 'Cultura, Artes e Entretenimento',
+  empreendedorismo: 'Empreendedorismo, Marketing e Gestão',
+  obsidian: 'Obsidian & Terminal com IA',
+  aeroespacial: 'Engenharia Aeroespacial e Propulsão',
+  'relacoes-internacionais': 'Relações Internacionais e Ciência Política',
+  'audiovisual-ia': 'Audiovisual, Voz e Música com IA',
+  'inteligencia-artificial': 'Inteligência Artificial e Agentes',
+  astropolitica: 'Astropolítica e Futurismo Espacial',
+  'arquitetura-cad': 'Arquitetura, Desenho Técnico e Modelagem 3D',
 };
 
 export function normalizeSearchText(text: string): string {
@@ -31,7 +35,7 @@ export function flattenCourseLessons(course: Course): FlattenedLesson[] {
   const result: FlattenedLesson[] = [];
   course.modules.forEach((mod) => {
     mod.lessons.forEach((lesson) => {
-      result.push({ lesson, moduleTitle: mod.title });
+      result.push({ lesson, moduleId: mod.id, moduleTitle: mod.title });
     });
   });
   return result;
@@ -60,6 +64,15 @@ export function filterCoursesByQuery(courses: Course[], query: string): Course[]
   return courses.filter((course) => {
     if (normalizeSearchText(course.title).includes(normalized)) return true;
     if (normalizeSearchText(course.description).includes(normalized)) return true;
+    if (
+      course.resources.some(
+        (res) =>
+          normalizeSearchText(res.title).includes(normalized) ||
+          normalizeSearchText(res.source).includes(normalized)
+      )
+    ) {
+      return true;
+    }
     return course.modules.some(
       (mod) =>
         normalizeSearchText(mod.title).includes(normalized) ||
@@ -79,10 +92,6 @@ export function filterCoursesByCategory(
   return courses.filter((course) => course.category === category);
 }
 
-/**
- * Busca instantânea em títulos de aulas/vídeos, módulos, cursos e canais,
- * retornando itens diretos com localização exata para abrir a aula específica.
- */
 export function searchPlatformContent(
   courses: Course[],
   query: string
@@ -117,7 +126,7 @@ export function searchPlatformContent(
         lessonId: course.modules[0]?.lessons[0]?.id,
         title: course.title,
         location: categoryLabel,
-        meta: `${totalLessons} ${totalLessons === 1 ? 'vídeo' : 'vídeos'} · ${course.duration}`,
+        meta: `${totalLessons} ${totalLessons === 1 ? 'aula' : 'aulas'} · ${course.duration}`,
       });
     }
 
@@ -154,6 +163,5 @@ export function searchPlatformContent(
     });
   });
 
-  // Prioriza aulas/vídeos específicos, seguidos por módulos e cursos
   return [...lessons, ...modules, ...courseMatches];
 }

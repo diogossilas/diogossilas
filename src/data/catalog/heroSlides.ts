@@ -1,0 +1,77 @@
+import type { HeroSlide } from '../../types';
+import { ASSETS } from '../../config';
+
+export const HERO_SLIDES: HeroSlide[] = [
+  {
+    id: 'hero-profile-overview',
+    courseId: '',
+    kind: 'profile-overview',
+    title: 'Meu Perfil — Visão Geral',
+    imageUrl: ASSETS.heroSlides.astropolitica,
+    altText: 'Visão geral de Meu Perfil na plataforma Diogo Silas',
+  },
+  {
+    id: 'hero-aeroespacial',
+    courseId: 'engenharia-aeroespacial-propulsao',
+    kind: 'course',
+    title: 'Engenharia Aeroespacial, Propulsão e Mecha',
+    imageUrl: ASSETS.heroSlides.aeroespacial,
+    altText: 'Ilustração conceitual de nave alada e mecha em órbita solar',
+  },
+  {
+    id: 'hero-astropolitica',
+    courseId: 'astropolitics-space-futurism',
+    kind: 'course',
+    title: 'Astropolítica e Futurismo Espacial',
+    imageUrl: ASSETS.heroSlides.astropolitica,
+    altText: 'Gigante gasoso anelado e cidadelas orbitais em bordô, azul real e dourado',
+  },
+  {
+    id: 'hero-geopolitica',
+    courseId: 'relacoes-internacionais-geopolitica-politica',
+    kind: 'course',
+    title: 'Relações Internacionais e Ciência Política',
+    imageUrl: ASSETS.heroSlides.geopolitica,
+    altText: 'Globo celestial envolvido por esferas armilares douradas e meridianos bordô',
+  },
+  {
+    id: 'hero-empreendedorismo',
+    courseId: 'empreendedorismo-marketing-gestao-empresas',
+    kind: 'course',
+    title: 'Empreendedorismo, Marketing e Gestão de Empresas',
+    imageUrl: ASSETS.heroSlides.negocios,
+    altText: 'Astrolábio dourado e embarcação celestial navegando pelo sistema solar',
+  },
+  {
+    id: 'hero-obsidian',
+    courseId: 'obsidian-basico-ao-terminal-ia',
+    kind: 'course',
+    title: 'Obsidian: Do Básico ao Terminal com IA',
+    imageUrl: ASSETS.covers.obsidian,
+    altText: 'Monólito de obsidiana cercado por anéis orbitais e constelações douradas',
+  },
+  {
+    id: 'hero-ia',
+    courseId: 'inteligencia-artificial-modelos-agentes',
+    kind: 'course',
+    title: 'Inteligência Artificial: Fundamentos e Agentes',
+    imageUrl: ASSETS.covers.inteligenciaArtificial,
+    altText: 'Autômato oracular celestial conectado a nós planetários dourados',
+  },
+  {
+    id: 'hero-audiovisual',
+    courseId: 'audiovisual-voz-musica-ia',
+    kind: 'course',
+    title: 'IA para Áudio, Música e Audiovisual',
+    imageUrl: ASSETS.covers.audiovisualIa,
+    altText: 'Lira celestial envolvida por ondas sonoras douradas e anéis planetários',
+  },
+  {
+    id: 'hero-arquitetura-cad',
+    courseId: 'arquitetura-desenho-tecnico-modelagem-3d',
+    kind: 'course',
+    title: 'Arquitetura, Desenho Técnico e Modelagem 3D',
+    imageUrl: ASSETS.covers.arquiteturaCad,
+    altText: 'Observatório celestial, poliedros dourados e traços técnicos orbitais',
+  },
+];

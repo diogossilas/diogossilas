@@ -4,6 +4,7 @@ import { useVideoProgress } from '../../hooks';
 import { VideoFrame } from './VideoFrame';
 import { VideoHeader } from './VideoHeader';
 import { CourseDescription } from './CourseDescription';
+import { LessonNavigation } from './LessonNavigation';
 import { RatingSection } from './RatingSection';
 import { CommentSection } from './CommentSection';
 import { LessonSidebar } from './LessonSidebar';
@@ -13,8 +14,16 @@ interface VideoPlayerViewProps {
   initialLessonId?: string;
   nextCourse?: Course | null;
   authorName?: string;
+  authorAvatarUrl?: string;
+  authorRank?: string;
   onUpdateCourse: (updatedCourse: Course) => void;
   onAdvanceToNextCourse: () => void;
+  onMilestoneReached?: (event: {
+    type: 'lesson' | 'module' | 'course';
+    label: string;
+    courseId: string;
+    lessonId?: string;
+  }) => void;
 }
 
 export const VideoPlayerView: React.FC<VideoPlayerViewProps> = ({
@@ -22,49 +31,85 @@ export const VideoPlayerView: React.FC<VideoPlayerViewProps> = ({
   initialLessonId,
   nextCourse,
   authorName,
+  authorAvatarUrl,
+  authorRank,
   onUpdateCourse,
   onAdvanceToNextCourse,
+  onMilestoneReached,
 }) => {
   const {
     currentLessonId,
     setCurrentLessonId,
     currentLesson,
+    prevLesson,
+    nextLesson,
+    hasPrevLesson,
     hasNextLesson,
     progress,
     toggleLessonComplete,
     toggleModuleComplete,
     completeAndAdvance,
+    goToPrevLesson,
+    goToNextLesson,
     addComment,
+    addReply,
     addReview,
-  } = useVideoProgress(course, onUpdateCourse, authorName, initialLessonId);
+  } = useVideoProgress(course, onUpdateCourse, {
+    authorName,
+    authorAvatarUrl,
+    authorRank,
+    initialLessonId,
+    onMilestoneReached,
+  });
 
   const handleCompleteCourseAndNext = () => {
     completeAndAdvance();
     onAdvanceToNextCourse();
   };
 
+  const activeDescription =
+    currentLesson?.description || course.description;
+
   return (
-    <main className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
+    <main className="flex-1 w-full px-4 sm:px-6 lg:px-10 py-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
       <div className="lg:col-span-8 space-y-8">
         <VideoFrame lesson={currentLesson} />
 
         <VideoHeader
           courseTitle={course.title}
+          courseLanguage={course.language}
           lesson={currentLesson}
           onToggleComplete={(id) => toggleLessonComplete(id)}
         />
 
-        <CourseDescription description={course.description} />
+        <CourseDescription
+          courseTitle={course.title}
+          description={activeDescription}
+        />
+
+        <LessonNavigation
+          prevLesson={prevLesson}
+          nextLesson={nextLesson}
+          hasPrevLesson={hasPrevLesson}
+          hasNextLesson={hasNextLesson}
+          onPrevLesson={goToPrevLesson}
+          onNextLesson={goToNextLesson}
+        />
 
         <RatingSection
           rating={course.rating}
           reviews={course.reviews || []}
+          currentUserName={authorName}
+          currentUserAvatarUrl={authorAvatarUrl}
           onAddReview={addReview}
         />
 
         <CommentSection
           comments={course.comments || []}
+          currentUserName={authorName}
+          currentUserAvatarUrl={authorAvatarUrl}
           onAddComment={addComment}
+          onAddReply={addReply}
         />
       </div>
 

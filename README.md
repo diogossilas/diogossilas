@@ -1,175 +1,162 @@
-# Plataforma Diogo Silas — Guia Completo de Apresentação e Arquitetura
+# Diogo Silas — Plataforma de Estudos e Curadoria
 
-Seja muito bem-vindo a este espaço. Se esta é a primeira vez que você abre o repositório e ainda não teve contato com os arquivos internos do projeto, fique tranquilo: este guia foi escrito justamente para acompanhá-lo, passo a passo, desde a visão geral da plataforma até a função de cada pasta responsável pela interface e pela lógica de funcionamento.
-
----
-
-## 1. Sobre o que trata esta plataforma
-
-A plataforma **Diogo Silas** consiste em um ambiente web independente de aprendizagem contínua, concebido para reunir trilhas temáticas organizadas e conteúdos audiovisuais do **Canal Diogo Silas** no YouTube em um só lugar. Em vez de dispersar a atenção do visitante entre abas soltas e anúncios, o projeto privilegia a serenidade visual, a clareza tipográfica e a facilidade de navegação tanto em computadores quanto em celulares e tablets.
-
-Sob essa ótica, a experiência inteira gira em torno de uma paleta sóbria e acolhedora — fundo preto profundo, textos em branco limpo e detalhes pontuais em dourado, bordô e azul-real —, na qual cada cor cumpre um papel específico. Dessa forma, os títulos principais das aulas destacam-se em dourado, os textos de apoio permanecem em branco para assegurar leitura confortável, o botão de aula concluída assume tom vermelho bordô quando confirmado e o envio de comentários preserva o acento azul.
+A **Diogo Silas** é uma plataforma web gratuita e independente de aprendizagem contínua que organiza aulas, palestras e conferências públicas do YouTube em trilhas temáticas estruturadas. Todo o progresso, perfil, avaliações, comentários e notificações são persistidos localmente no navegador, sem necessidade de cadastro ou servidor externo.
 
 ---
 
-## 2. Como a experiência está organizada para quem navega
+## Estilo Artístico e Identidade Visual
 
-Ao aceder à página inicial, o leitor encontra uma barra de navegação superior fixa, composta pela marca **Diogo Silas**, pelos atalhos **Início**, **Cursos** e **Sobre**, por uma caixa de pesquisa instantânea e pela foto circular que conduz à página de perfil. Em dispositivos menores — celulares e tablets, inclusive na posição horizontal —, essa estrutura converte-se automaticamente em um botão de menu hambúrguer que, ao ser acionado, cobre toda a tela e reúne pesquisa, links principais e identificação do aluno de modo descomplicado.
+Toda a interface e as capas dos cursos seguem uma direção de arte inspirada na estética etérea e épica de **Yoshitaka Amano**, reinterpretada sob o tema de exploração espacial e conhecimento clássico:
 
-Logo abaixo do emblema inicial, o catálogo apresenta quatro grandes eixos temáticos, totalizando doze cursos estruturados em cartões verticais de proporção **3:4**:
-
-1. **Tecnologia, IA e Negócios** — reúne *Empreendedorismo, Negócios e Carreira*, *Engenharia de Prompt e LLMs* e *Segundo Cérebro e Arquitetura Cognitiva*.
-2. **Desenvolvimento Pessoal e Psicologia** — abrange *Psicologia, Personalidade e Comportamento*, *Reflexões e Desenvolvimento Pessoal* e *Relacionamentos e Sedução*.
-3. **Filosofia, Política, História e Sociedade** — contempla *Ciências Políticas e Geopolítica*, *Filosofia, Ética e Espiritualidade* e *História e Sociologia*.
-4. **Cultura, Artes e Entretenimento** — agrega *Animes e Mangás*, *Literatura e Ficção* e *Música, Séries e Artes*.
-
-Além disso, a busca funciona de maneira imediata e sem alterar o desenho da página ao fundo. Basta começar a digitar qualquer palavra-chave — mesmo sem acentuação — para que um painel suspenso exiba resultados correspondentes em títulos de aulas, módulos, cursos e nome do canal. Ao clicar em um item específico, o sistema direciona o visitante exatamente ao vídeo desejado.
-
-Na página do vídeo, os módulos já se iniciam abertos por padrão, acompanhados de uma barra fina dourada que mede o andamento do curso e de um botão **Recolher tudo / Abrir tudo** bastante visível à direita. Cada aula é representada por um círculo ligado ao próximo por uma linha vertical contínua, formando uma corrente que se ilumina em dourado conforme o aluno confirma seu avanço. Abaixo dessa lista encontra-se um botão único e direto que conclui a etapa atual e conduz automaticamente ao próximo conteúdo — inclusive saltando para a primeira aula do próximo curso do mesmo grupo temático quando o atual chega ao fim. Por fim, ao retornar à página inicial saindo de um vídeo, a rolagem posiciona a tela diretamente sobre o cartão do curso visitado.
-
-Todos os vídeos incorporados nesta versão apontam para o link oficial do **Canal Diogo Silas**:
-`https://youtu.be/e5pV5vIsvcs?si=dMFPQnqVpap6OG_d` (incorporado via `https://www.youtube.com/embed/e5pV5vIsvcs`).
+- **Capas e banners**:
+  - **6 ilustrações pintadas** (`src/assets/images/amano_*.jpg`) em proporção vertical **3:4**, unindo motivos celestiais, astrolábios, cidadelas orbitais e formas fluidas.
+  - **2 ilustrações vetoriais em técnica mista** (`src/components/course/AmanoVectorCover.tsx`) para *IA para Áudio, Música e Audiovisual* e *Arquitetura, Desenho Técnico e Modelagem 3D*.
+- **Monograma DS (`BrandEmblem.tsx`)**: símbolo celestial com órbita dourada em bordô, azul-real e dourado, ampliado para **48×48 px** na barra superior (`Navbar.tsx`) e preservado em **32×32 px** no rodapé (`Footer.tsx`).
+- **Avatares circulares (`UserAvatar.tsx`)**: todas as fotos de perfil e iniciais de usuário são exibidas em formato estritamente circular (`rounded-full`) em **todo o site** — barra de navegação (desktop e menu móvel), slide de perfil no carrossel principal, página de Ranking, página Meu Perfil, avaliações de curso, comentários e respostas.
+- **Paleta de cores**:
+  - Fundos: preto profundo (`#050507` / `#0A0A0C`) e superfícies em cinza-chumbo (`#14161C` / `#1B1E25`).
+  - Acentos: dourado (`#C9A227` / `#DFBA46`), vermelho bordô (`#7F142B`) e azul-real (`#1D4ED8`).
+  - Tipografia principal: `#F4F4F1` (títulos e destaque) e `#C8CDD6` / `#D6DBE4` (leitura).
+- **Tipografia**: **Libre Caslon Text** nos títulos de destaque e **Plus Jakarta Sans** na leitura e nos controles de interface.
 
 ---
 
-## 3. Como funciona a arquitetura de software (pasta por pasta)
+## Experiência e Funcionalidades
 
-Para que você consiga se orientar sem esforço, imagine o código como uma casa bem dividida: há o cômodo onde moram as configurações gerais, o lugar em que se guardam as informações dos cursos, a oficina que calcula o progresso e, por último, a vitrine que desenha tudo na tela. A estrutura abaixo traduz essa organização fielmente:
+### 1. Cabeçalho e navegação global (`Navbar.tsx`)
+- Barra superior fixa com altura vertical ampliada (**76 px**) para melhor presença e leitura.
+- **Extrema esquerda**: monograma **DS** ampliado (`48×48 px`) ao lado do nome **Diogo Silas**.
+- **Centro**: cinco atalhos — **Início**, **Sobre**, **Cursos**, **Ranking** e **Meu Perfil**.
+- **Direita**: central de notificações com contador de itens não lidos, barra de pesquisa instantânea (normaliza acentos e maiúsculas, filtrando aulas, módulos e cursos; recolhe para ícone de lupa abaixo de `1120px`) e **foto de perfil circular**.
+- **Mobile (`< 960px`)**: menu em tela cheia com busca, atalhos, notificações recentes e acesso ao perfil, mantendo a mesma altura de barra (`76 px`) e logo ampliada (`48×48 px`).
+
+### 2. Página inicial (`HomePage.tsx`)
+1. **Carrossel de destaques (`LogoBanner.tsx`)**:
+   - **9 slides**: abre com uma prévia ao vivo de **Meu Perfil** (avatar circular, nome, `@handle`, patente, bio, estatísticas e barras de XP — clicável para abrir o perfil) seguida pelos 8 cursos no estilo Yoshitaka Amano.
+   - **Tempo por slide**: **4 segundos** (`SLIDE_INTERVAL_MS = 4000`), avançando automaticamente para a próxima imagem após esse intervalo.
+   - **Pausa interativa**: ao posicionar o **mouse** sobre o carrossel (`pointerType === 'mouse'`) ou **segurar com o dedo** em telas sensíveis ao toque (`onTouchStart`), a troca é pausada imediatamente; ao retirar o mouse ou soltar o dedo, a contagem de 4 segundos recomeça e o carrossel volta a avançar.
+2. **Seção Cursos (`CourseCarousel.tsx` e `CourseCard.tsx`)**:
+   - Bloco inteiro **centralizado com margens laterais simétricas** (`max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-10`).
+   - Título **Cursos** e contador alinhados à esquerda dentro do bloco centralizado.
+   - Grade responsiva equilibrada: **2 colunas** no celular, **3 colunas** no tablet e **4 colunas** no desktop (2 fileiras simétricas com os 8 cursos).
+   - Cada cartão exibe capa **3:4**, título, nota com estrela dourada, total de aulas, duração estimada e barra de progresso dourada quando há aulas concluídas.
+3. **Seção Sobre a Plataforma (`AboutSection.tsx`)**:
+   - Alinhada ao mesmo contêiner centralizado da seção de cursos (`max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-10`), criando margens laterais uniformes em toda a página.
+   - Títulos (**Sobre a Plataforma** e **Orientações de navegação**) mantidos **à esquerda**.
+   - Parágrafos de texto com **recuo/identação** na primeira linha (`indent-6 sm:indent-8`) e lista de orientações recuada (`pl-9 sm:pl-12`) com marcadores dourados.
+4. **Rodapé (`Footer.tsx`)**:
+   - Mantido no layout original em largura total, com monograma DS, descrição institucional, navegação em duas colunas e links sociais (`diogossilas`).
+
+### 3. Catálogo atual (8 cursos · 25 módulos · 178 aulas únicas)
+
+Cada vídeo do YouTube aparece uma única vez em todo o catálogo, sem repetições entre cursos ou módulos.
+
+| # | Curso | Módulos | Aulas | Duração | Idioma |
+| :-: | :--- | :-: | :-: | :-: | :-: |
+| 1 | **Empreendedorismo, Marketing e Gestão de Empresas** | 2 | 15 | 12h 10m | PT-BR / EN |
+| 2 | **Obsidian: Do Básico ao Terminal com IA** | 2 | 14 | 8h 55m | EN |
+| 3 | **Engenharia Aeroespacial, Propulsão e Mecha** | 6 | 48 | 29h 15m | PT-BR / EN |
+| 4 | **Relações Internacionais e Ciência Política** | 5 | 34 | 36h 45m | PT-BR / EN |
+| 5 | **IA para Áudio, Música e Audiovisual** | 2 | 16 | 4h 10m | PT-BR / EN |
+| 6 | **Inteligência Artificial: Fundamentos e Agentes** | 2 | 20 | 19h 55m | EN |
+| 7 | **Astropolítica e Futurismo Espacial** | 4 | 26 | 17h 50m | EN |
+| 8 | **Arquitetura, Desenho Técnico e Modelagem 3D** | 2 | 5 | 7h 40m | EN |
+
+### 4. Sala de aula (`CoursePage.tsx` e `components/video/`)
+- **Reprodutor 16:9 (`VideoFrame.tsx`)** com URLs incorporadas normalizadas por `toYouTubeEmbedUrl`.
+- **Cabeçalho da aula (`VideoHeader.tsx`)** com título, canal em dourado, duração, idioma e botão **Concluir aula / Concluída**.
+- **Descrição e navegação (`CourseDescription.tsx` e `LessonNavigation.tsx`)** com botões **Aula anterior** e **Próxima aula**.
+- **Barra lateral de módulos (`LessonSidebar.tsx` e `ModuleAccordion.tsx`)** com todos os módulos abertos por padrão, progresso dourado, conclusão individual ou por módulo e botão único de avanço na base.
+- **Avaliações e comentários (`RatingSection.tsx` e `CommentSection.tsx`)**: exibem o **avatar circular** (`UserAvatar`) e a patente atual ao lado de cada autor em avaliações, comentários principais e respostas aninhadas. Ao publicar um novo item, o avatar atual do perfil é salvo junto ao registro.
+
+### 5. Ranking e 17 patentes (`RankingPage.tsx`)
+- Painel de evolução (`RankProgressPanel.tsx`) + tabela classificatória com **avatares circulares**, horas estimadas, sequência diária (`streakDays`) e XP total.
+- **Regras de XP (`XP_RULES`)**:
+  - **+100 XP** por aula concluída;
+  - **+500 XP** por curso concluído;
+  - **+20 XP** por comentário ou resposta publicada (bônus).
+- **17 patentes** de **Recruta** (nível 1) a **Marechal** (nível 17), com equivalências de Exército, Marinha e Força Aérea e XP máximo base calculado dinamicamente (**21.800 XP** no catálogo atual).
+
+### 6. Meu Perfil (`ProfilePage.tsx`)
+- Capa panorâmica, **avatar circular sobreposto** com botão circular de troca de foto, nome, `@handle`, patente/nível, localidade, bio (até `240` caracteres) e estatísticas em linha.
+- Três abas: **Visão Geral**, **Patentes** e **Editar Dados** (upload de PNG, JPG ou WebP até 2 MB salvo em base64, restauração de avatar padrão e edição de dados cadastrais).
+
+---
+
+## Estrutura de Pastas
 
 ```text
 /
+├── README.md                             # Visão geral atualizada da plataforma
 ├── docs/
-│   └── ARQUITETURA.md                # Resumo técnico rápido de referência
+│   └── ARQUITETURA.md                    # Referência técnica complementar
 ├── public/
-│   └── assets/
-│       └── aistudio/                 # Imagens estáticas (emblema e capas padrão)
-├── index.html                        # Documento HTML raiz e carregamento das fontes
-├── package.json                      # Dependências e comandos de execução
-├── vite.config.ts                    # Configuração do empacotador Vite
+│   └── assets/aistudio/                  # Monograma DS, emblemas e avatar padrão
+├── index.html                            # HTML raiz, metadados e Google Fonts
+├── package.json                          # Dependências e scripts npm
+├── tsconfig.json                         # Configuração TypeScript
+├── vite.config.ts                        # Configuração Vite + cópia de src/assets no build
 └── src/
-    ├── main.tsx                      # Porta de entrada que inicia a aplicação React
-    ├── index.css                     # Estilos globais, Tailwind v4 e barra de rolagem
-    ├── App.tsx                       # Maestro que alterna entre Início, Aula e Perfil
-    │
-    ├── config/                       # Regras e valores centralizados do sistema
-    │   ├── assets.ts                 # Caminhos das imagens e logotipos
-    │   ├── constants.ts              # Textos da interface e chaves do navegador
-    │   ├── theme.ts                  # Definições de cores, fontes e superfícies
-    │   └── index.ts                  # Ponto único de exportação das configurações
-    │
-    ├── types/                        # Contratos TypeScript (formato dos dados)
-    │   ├── course.types.ts           # Define o que é um curso, módulo, aula e perfil
-    │   └── index.ts
-    │
-    ├── data/                         # Onde residem os cursos e módulos exibidos
-    │   ├── localCourses.ts           # Catálogo dos 4 temas, 12 cursos e vídeo oficial
-    │   ├── youtubeCourses.ts         # Espaço reservado caso deseje separar fontes futuras
-    │   └── index.ts
-    │
-    ├── utils/                        # Ferramentas puras de cálculo e pesquisa
-    │   ├── courseHelpers.ts          # Progresso, média das notas e busca sem acentos
-    │   └── index.ts
-    │
-    ├── hooks/                        # Memória e lógica reativa da aplicação
-    │   ├── useCourses.ts             # Gerencia catálogo, curso/aula ativa e salvamento
-    │   ├── useVideoProgress.ts       # Controla conclusões, comentários e avaliações
-    │   ├── useProfile.ts             # Guarda nome, e-mail, endereço, bio e foto
-    │   ├── useCarousel.ts            # Orienta a rolagem horizontal dos cartões
-    │   └── index.ts
-    │
-    ├── pages/                        # As três grandes telas vistas pelo visitante
-    │   ├── HomePage.tsx              # Página inicial com emblema, temas e seção Sobre
-    │   ├── CoursePage.tsx            # Sala de aula com player de vídeo e lista lateral
-    │   ├── ProfilePage.tsx           # Espaço pessoal editável do aluno
-    │   └── index.ts
-    │
-    └── components/                   # Peças menores que compõem a interface visual
-        ├── layout/                   # Estrutura presente em todas as páginas
-        │   ├── Navbar.tsx            # Barra superior, busca suspensa e menu em tela cheia
-        │   ├── LogoBanner.tsx        # Emblema central de boas-vindas
-        │   ├── AboutSection.tsx      # Apresentação institucional da plataforma
-        │   ├── ColorCustomizer.tsx   # Módulo de paleta reservado para uso futuro
-        │   ├── Footer.tsx            # Marca Diogo Silas, links sociais e direitos autorais
-        │   └── index.ts
-        │
-        ├── course/                   # Blocos responsáveis pelo catálogo de cursos
-        │   ├── CourseCard.tsx        # Cartão 3:4 com capa inteira e avaliação dourada
-        │   ├── CourseCarousel.tsx    # Faixa horizontal navegável por setas e gesto
-        │   └── index.ts
-        │
-        └── video/                    # Blocos que formam a experiência dentro da aula
-            ├── VideoFrame.tsx        # Janela do reprodutor 16:9 do YouTube
-            ├── VideoHeader.tsx       # Título dourado, nome da aula branco e botão concluir
-            ├── CourseDescription.tsx # Resumo textual do curso
-            ├── ProgressBar.tsx       # Barra fina dourada e botão Recolher/Abrir tudo
-            ├── ModuleAccordion.tsx   # Módulos expansíveis com corrente vertical de progresso
-            ├── LessonSidebar.tsx     # Coluna lateral com botão único de avanço
-            ├── RatingSection.tsx     # Estrelas douradas e formulário bordô de avaliação
-            ├── CommentSection.tsx    # Espaço de comentários com botão azul de envio
-            ├── VideoPlayerView.tsx   # Integra todas as peças da página de vídeo
-            └── index.ts
+    ├── main.tsx                          # Ponto de entrada React
+    ├── index.css                         # Tailwind CSS v4, tokens e utilitários
+    ├── App.tsx                           # Orquestração de views, scroll e lazy loading
+    ├── assets/images/                    # Capas e banners locais (estilo Yoshitaka Amano)
+    ├── config/                           # Constantes, assets, tema e patentes
+    ├── types/                            # Contratos TypeScript (incl. avatarUrl em comentários/avaliações)
+    ├── services/                         # Persistência localStorage e sequência diária
+    ├── utils/                            # Funções puras (progresso, busca, XP, @handle)
+    ├── data/catalog/                     # Os 8 cursos, seções, slides do banner e helpers
+    ├── hooks/                            # useCourses, useProfile, useNotifications, useVideoProgress
+    ├── pages/                            # HomePage, CoursePage, RankingPage, ProfilePage
+    └── components/
+        ├── layout/                       # Navbar, LogoBanner, AboutSection, Footer
+        ├── navigation/                   # NotificationsList, SearchResultsList
+        ├── course/                       # AmanoVectorCover, CourseCard, CourseCarousel
+        ├── ranking/                      # RankProgressPanel
+        ├── profile/                      # ProfileHeader, ProfileOverviewTab, ProfileRanksTab, ProfileEditForm
+        ├── shared/                       # BrandEmblem, UserAvatar (circular), PageLoader
+        └── video/                        # Player, cabeçalho, navegação, módulos, avaliações e comentários
 ```
 
-### Entendendo o papel da camada de interface (`components` e `pages`)
-
-À medida que você explora a pasta `src/`, vale notar uma divisão intencional entre **páginas** e **componentes**. Enquanto as *páginas* (`src/pages/`) determinam o cenário completo que o usuário vê em determinado momento — por exemplo, o catálogo inicial ou a sala de vídeo —, os *componentes* (`src/components/`) atuam como blocos independentes que podem ser aprimorados sem comprometer o restante do sistema. Por conseguinte, quando se deseja alterar apenas a aparência de um cartão ou o botão de recolher módulos, basta intervir no arquivo correspondente (`CourseCard.tsx` ou `ProgressBar.tsx`), preservando intactas todas as demais áreas.
-
-### Entendendo o papel da camada lógica (`data`, `utils`, `hooks` e `config`)
-
-Do outro lado dessa arquitetura, a lógica mantém-se desacoplada do visual. Os arquivos de `src/config/` centralizam rótulos e constantes, evitando repetições; já `src/data/localCourses.ts` concentra todo o conteúdo pedagógico e o link oficial do vídeo do **Canal Diogo Silas**. As funções em `src/utils/courseHelpers.ts` cuidam de tarefas objetivas, como normalizar acentos na busca e calcular a média das avaliações. Por sua vez, os *hooks* em `src/hooks/` funcionam como a memória viva do site, comunicando-se com o armazenamento local do navegador (`localStorage`) para que o usuário não perca o progresso das aulas, os comentários nem os dados preenchidos no perfil ao fechar a janela.
-
 ---
 
-## 4. Persistência de dados no navegador
+## Persistência Local (`localStorage`)
 
-Como a plataforma privilegia simplicidade e funcionamento imediato sem exigir criação de conta ou servidor externo, as informações ficam gravadas diretamente no navegador de quem a utiliza, por meio de três chaves distintas:
-
-| Chave no `localStorage` | Finalidade |
+| Chave | Conteúdo |
 | :--- | :--- |
-| `ds_courses_v4` | Registra aulas marcadas como concluídas, avaliações e comentários de cada curso. |
-| `ds_profile_v1` | Conserva nome, e-mail, endereço, breve bio e imagem de perfil enviada pelo usuário. |
-| `ds_theme_v3` | Mantém as preferências visuais padrão (títulos e cartões em branco). |
-
-Dessa maneira, se algum dia você alterar a lista inicial de cursos em `src/data/localCourses.ts` e quiser que navegadores antigos recebam imediatamente a novidade, basta incrementar o número da constante `storageKey` em `src/config/constants.ts`.
-
----
-
-## 5. Tecnologias que sustentam o projeto
-
-No tocante à base técnica, a aplicação apoia-se em ferramentas consolidadas e leves, capazes de garantir carregamento ágil e manutenção descomplicada:
-
-- **React 19** — organiza a interface em componentes reutilizáveis e atualiza apenas o que muda na tela.
-- **TypeScript** — confere segurança aos dados e ajuda a evitar erros antes mesmo de o site entrar no ar.
-- **Vite** — acelera o ambiente de desenvolvimento e prepara o pacote final otimizado.
-- **Tailwind CSS v4** — possibilita estilizar cores, espaçamentos, responsividade e tipografia de modo consistente.
-- **Lucide React** — fornece ícones limpos e uniformes para botões, pesquisa, setas e redes sociais.
+| `ds_courses_v8` | Catálogo dos 8 cursos, aulas concluídas, avaliações e comentários (com `avatarUrl`) |
+| `ds_profile_v4` | Nome, e-mail, localidade, bio e foto em base64 |
+| `ds_theme_v4` | Preferências visuais de cor (`titleColor` e `courseColor`) |
+| `ds_notifications_v4` | Notificações lidas e não lidas (até 25 itens recentes) |
+| `ds_login_streak_v1` | Registro diário da sequência de acessos consecutivos |
 
 ---
 
-## 6. Como executar o projeto no seu computador
+## Tecnologias e Comandos
 
-Caso deseje testar ou personalizar a plataforma localmente, o processo exige apenas três passos simples no terminal, dentro da pasta principal do projeto:
+- **React 19** · **TypeScript** · **Vite 8** · **Tailwind CSS v4** · **Lucide React** · **Google Fonts** (*Libre Caslon Text* e *Plus Jakarta Sans*).
 
-1. **Instale as dependências necessárias:**
-   ```bash
-   npm install
-   ```
-2. **Inicie o servidor local de desenvolvimento:**
-   ```bash
-   npm run dev
-   ```
-3. **Abra no navegador o endereço indicado**, normalmente `http://localhost:3000`.
+```bash
+# Instalar dependências
+npm install
 
-Se precisar gerar a versão final pronta para publicação, execute `npm run build`. Além disso, para conferir rapidamente se não existe nenhum erro de digitação ou tipagem no código, recorra ao comando `npm run lint`.
+# Rodar em desenvolvimento (http://localhost:3000)
+npm run dev
+
+# Build de produção
+npm run build
+
+# Pré-visualizar build
+npm run preview
+
+# Verificação de tipos TypeScript
+npm run lint
+```
 
 ---
 
-## 7. Como personalizar cursos, vídeos e redes sociais
+## Personalização Rápida
 
-Ao longo do tempo, é natural que você deseje incluir novos temas ou substituir algum vídeo. Para isso, proceda da seguinte forma:
-
-- **Trocar ou adicionar aulas e vídeos**: edite `src/data/localCourses.ts`, respeitando a estrutura de `COURSE_SECTIONS` e usando sempre o formato de incorporação `https://www.youtube.com/embed/CODIGO_DO_VIDEO`.
-- **Atualizar a foto de capa ou o emblema**: substitua os caminhos em `src/config/assets.ts` e posicione os arquivos dentro de `public/assets/aistudio/`.
-- **Ajustar links das redes sociais**: modifique a lista `SOCIAL_LINKS` em `src/components/layout/Footer.tsx`, atualmente configurada para Facebook, Instagram, X, LinkedIn, Threads e YouTube com o identificador `/diogossilas` e assinatura final `@diogossilas`.
-
-Para uma visão sintética e direta de referência rápida, consulte também o arquivo [docs/ARQUITETURA.md](docs/ARQUITETURA.md).
+- **Cursos e aulas**: edite ou adicione arquivos em `src/data/catalog/`, normalize links com `toYouTubeEmbedUrl`, registre em `CATALOG_COURSES` (`src/data/catalog/index.ts`), atualize `sections.ts`/`heroSlides.ts` e incremente `APP_CONFIG.storageKey` em `src/config/constants.ts`.
+- **Artes e emblemas**: adicione imagens em `src/assets/images/` (ou `public/assets/aistudio/`) e atualize `src/config/assets.ts`.
+- **Redes sociais do rodapé**: altere `SOCIAL_LINKS` em `src/components/layout/Footer.tsx`.

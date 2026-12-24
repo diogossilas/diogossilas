@@ -1,16 +1,13 @@
 import React, { type MouseEvent } from 'react';
-import { Check, CheckCircle2, Circle, ChevronDown, ChevronUp, Play, Clock } from 'lucide-react';
+import { Check, ChevronDown, ChevronUp } from 'lucide-react';
 import type { Module } from '../../types';
+import { UI_LABELS } from '../../config';
 
 interface ModuleAccordionProps {
   module: Module;
   isOpen: boolean;
   onToggleOpen: () => void;
   currentLessonId: string;
-  isFirstModule: boolean;
-  isLastModule: boolean;
-  prevModuleLastCompleted: boolean;
-  nextModuleFirstCompleted: boolean;
   onSelectLesson: (lessonId: string) => void;
   onToggleComplete: (lessonId: string, e: MouseEvent) => void;
   onToggleModuleComplete: (moduleId: string, e: MouseEvent) => void;
@@ -21,10 +18,6 @@ export const ModuleAccordion: React.FC<ModuleAccordionProps> = ({
   isOpen,
   onToggleOpen,
   currentLessonId,
-  isFirstModule,
-  isLastModule,
-  prevModuleLastCompleted,
-  nextModuleFirstCompleted,
   onSelectLesson,
   onToggleComplete,
   onToggleModuleComplete,
@@ -32,137 +25,159 @@ export const ModuleAccordion: React.FC<ModuleAccordionProps> = ({
   const completedCount = module.lessons.filter((l) => l.completed).length;
   const totalCount = module.lessons.length;
   const isModuleDone = totalCount > 0 && completedCount === totalCount;
+  const hasLessons = totalCount > 0;
+  const showTimeline = isOpen && hasLessons;
+  const firstLessonCompleted = Boolean(module.lessons[0]?.completed);
 
   return (
-    <div className="border border-white/12 rounded-md overflow-hidden bg-black/50">
-      <div
-        role="button"
-        tabIndex={0}
-        onClick={onToggleOpen}
-        onKeyDown={(e) => {
-          if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            onToggleOpen();
-          }
-        }}
-        className="w-full px-3.5 py-2.5 bg-white/[0.04] border-b border-white/10 flex items-center justify-between gap-2 cursor-pointer select-none"
-      >
-        <div className="flex items-center gap-2 min-w-0">
+    <div
+      className={`border rounded-[3px] bg-[#14161c] p-4 ${
+        module.isBonus ? 'border-[#c9a227]/60' : 'border-[#333846]'
+      }`}
+    >
+      <div className="flex items-stretch justify-between gap-2">
+        <div className="flex items-stretch gap-3 min-w-0 flex-1">
+          <div className="w-6 shrink-0 flex flex-col items-center">
+            <button
+              type="button"
+              onClick={(e) => onToggleModuleComplete(module.id, e)}
+              aria-label={
+                isModuleDone ? 'Desmarcar módulo' : 'Concluir módulo inteiro'
+              }
+              className={`relative z-10 w-6 h-6 rounded-[2px] border-2 flex items-center justify-center shrink-0 transition-colors cursor-pointer ${
+                isModuleDone
+                  ? 'border-[#c9a227] bg-[#c9a227] text-[#0a0a0c]'
+                  : 'border-[#c9a227] bg-[#14161c] hover:bg-[#252933]'
+              }`}
+            >
+              {isModuleDone && <Check className="w-3.5 h-3.5 stroke-[3]" />}
+            </button>
+
+            {showTimeline && (
+              <span
+                aria-hidden="true"
+                className={`w-[2px] flex-1 min-h-3 transition-colors ${
+                  isModuleDone || firstLessonCompleted
+                    ? 'bg-[#c9a227]'
+                    : 'bg-[#333846]'
+                }`}
+              />
+            )}
+          </div>
+
           <button
             type="button"
-            onClick={(e) => onToggleModuleComplete(module.id, e)}
-            aria-label={
-              isModuleDone ? 'Desmarcar módulo' : 'Concluir módulo inteiro'
-            }
-            title={isModuleDone ? 'Módulo concluído' : 'Marcar módulo como concluído'}
-            className="shrink-0 cursor-pointer"
+            onClick={onToggleOpen}
+            className={`min-w-0 flex-1 text-left cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#c9a227] rounded-[3px] ${
+              showTimeline ? 'pb-3' : ''
+            }`}
           >
-            {isModuleDone ? (
-              <CheckCircle2 className="w-4 h-4 text-[#d4af37]" />
-            ) : (
-              <Circle className="w-4 h-4 text-white/50 hover:text-white" />
-            )}
+            <h3 className="text-[13px] font-semibold text-[#f4f4f1] leading-snug">
+              {module.title}
+            </h3>
+            <p className="text-xs text-[#98a1b2] tabular-nums mt-0.5">
+              {completedCount}/{totalCount} {totalCount === 1 ? 'aula' : 'aulas'}
+              {module.isBonus ? ' · Bônus' : ''}
+            </p>
           </button>
-          <span className="text-xs font-semibold text-white truncate">
-            {module.title}
-          </span>
         </div>
 
-        <div className="flex items-center gap-1.5 shrink-0">
-          <span className="text-[11px] text-white/70 tabular-nums">
-            {completedCount}/{totalCount}
-          </span>
+        <button
+          type="button"
+          onClick={onToggleOpen}
+          aria-label={
+            isOpen
+              ? UI_LABELS.video.collapseModule
+              : UI_LABELS.video.expandModule
+          }
+          className="self-start p-1 rounded-[3px] text-[#98a1b2] hover:text-white hover:bg-[#252933] transition-colors shrink-0 cursor-pointer"
+        >
           {isOpen ? (
-            <ChevronUp className="w-3.5 h-3.5 text-white/60" />
+            <ChevronUp className="w-4 h-4" />
           ) : (
-            <ChevronDown className="w-3.5 h-3.5 text-white/60" />
+            <ChevronDown className="w-4 h-4" />
           )}
-        </div>
+        </button>
       </div>
 
-      {isOpen && (
-        <div className="py-1">
+      {showTimeline && (
+        <div>
           {module.lessons.map((lesson, idx) => {
             const isCurrent = lesson.id === currentLessonId;
             const isFirst = idx === 0;
             const isLast = idx === module.lessons.length - 1;
-
-            const showTopLine = !(isFirstModule && isFirst);
-            const showBottomLine = !(isLastModule && isLast);
-
             const prevCompleted = isFirst
-              ? prevModuleLastCompleted
+              ? isModuleDone || lesson.completed
               : Boolean(module.lessons[idx - 1]?.completed);
             const nextCompleted = isLast
-              ? nextModuleFirstCompleted
+              ? false
               : Boolean(module.lessons[idx + 1]?.completed);
 
             return (
-              <div
-                key={lesson.id}
-                onClick={() => onSelectLesson(lesson.id)}
-                className={`relative px-3.5 py-2.5 flex items-center justify-between gap-2.5 cursor-pointer transition-colors ${
-                  isCurrent ? 'bg-white/[0.08]' : 'hover:bg-white/[0.04]'
-                }`}
-              >
-                <div className="flex items-center gap-3 overflow-hidden min-w-0">
-                  {/* Nó circular conectado continuamente como uma corrente */}
-                  <div className="relative self-stretch w-5 flex items-center justify-center shrink-0">
-                    {showTopLine && (
-                      <span
-                        aria-hidden="true"
-                        className={`absolute -top-2.5 bottom-1/2 left-1/2 -translate-x-1/2 w-[1.5px] transition-colors ${
-                          prevCompleted && lesson.completed
-                            ? 'bg-[#d4af37]'
-                            : 'bg-white/25'
-                        }`}
-                      />
-                    )}
-                    {showBottomLine && (
-                      <span
-                        aria-hidden="true"
-                        className={`absolute top-1/2 -bottom-2.5 left-1/2 -translate-x-1/2 w-[1.5px] transition-colors ${
-                          lesson.completed && nextCompleted
-                            ? 'bg-[#d4af37]'
-                            : 'bg-white/25'
-                        }`}
-                      />
-                    )}
-                    <button
-                      type="button"
-                      onClick={(e) => onToggleComplete(lesson.id, e)}
-                      aria-label={lesson.completed ? 'Desmarcar aula' : 'Concluir aula'}
-                      className={`relative z-10 w-4 h-4 rounded-full flex items-center justify-center transition-colors cursor-pointer ${
-                        lesson.completed
-                          ? 'bg-[#d4af37] text-black border border-[#d4af37]'
-                          : isCurrent
-                            ? 'bg-[#0c0c10] border-2 border-[#d4af37]'
-                            : 'bg-[#0c0c10] border-[1.5px] border-white/50 hover:border-white'
-                      }`}
-                    >
-                      {lesson.completed && <Check className="w-2.5 h-2.5 stroke-[3]" />}
-                    </button>
-                  </div>
-
-                  <div className="overflow-hidden min-w-0 py-0.5">
+              <div key={lesson.id} className="flex items-stretch gap-3 group">
+                <div className="relative w-6 shrink-0 flex items-center justify-center">
+                  <span
+                    aria-hidden="true"
+                    className={`absolute top-0 bottom-1/2 left-1/2 -translate-x-1/2 w-[2px] ${
+                      prevCompleted && lesson.completed
+                        ? 'bg-[#c9a227]'
+                        : 'bg-[#333846]'
+                    }`}
+                  />
+                  {!isLast && (
                     <span
-                      className={`text-xs block truncate ${
-                        isCurrent ? 'text-white font-semibold' : 'text-white/90'
+                      aria-hidden="true"
+                      className={`absolute top-1/2 bottom-0 left-1/2 -translate-x-1/2 w-[2px] ${
+                        lesson.completed && nextCompleted
+                          ? 'bg-[#c9a227]'
+                          : 'bg-[#333846]'
                       }`}
-                    >
-                      {lesson.title}
-                    </span>
-                    <span className="text-[11px] text-white/65 flex items-center gap-1 tabular-nums mt-0.5">
-                      <Clock className="w-3 h-3 text-white/50" /> {lesson.duration}
-                    </span>
-                  </div>
+                    />
+                  )}
+
+                  <button
+                    type="button"
+                    onClick={(e) => onToggleComplete(lesson.id, e)}
+                    aria-label={
+                      lesson.completed ? 'Desmarcar aula' : 'Concluir aula'
+                    }
+                    className="relative z-10 w-6 h-6 flex items-center justify-center cursor-pointer rounded-[2px]"
+                  >
+                    {lesson.completed && isCurrent ? (
+                      <span className="w-4 h-4 rounded-[2px] bg-[#c9a227] text-[#0a0a0c] flex items-center justify-center">
+                        <Check className="w-2.5 h-2.5 stroke-[3]" />
+                      </span>
+                    ) : lesson.completed ? (
+                      <span className="w-4 h-4 rounded-[2px] bg-[#14161c] flex items-center justify-center">
+                        <Check className="w-3.5 h-3.5 text-[#c9a227] stroke-[3]" />
+                      </span>
+                    ) : isCurrent ? (
+                      <span className="w-3.5 h-3.5 rounded-[2px] bg-[#14161c] border-2 border-[#c9a227] flex items-center justify-center">
+                        <span className="w-1.5 h-1.5 rounded-[2px] bg-[#c9a227]" />
+                      </span>
+                    ) : (
+                      <span className="w-2.5 h-2.5 rounded-[2px] bg-[#14161c] border border-[#6d7688] group-hover:border-white" />
+                    )}
+                  </button>
                 </div>
 
-                <Play
-                  className={`w-3.5 h-3.5 shrink-0 ${
-                    isCurrent ? 'text-[#d4af37] fill-[#d4af37]' : 'text-white/30'
-                  }`}
-                />
+                <button
+                  type="button"
+                  onClick={() => onSelectLesson(lesson.id)}
+                  className="flex-1 min-w-0 py-2 text-left cursor-pointer rounded-[3px]"
+                >
+                  <span
+                    className={`block text-[13px] leading-snug transition-colors ${
+                      isCurrent
+                        ? 'text-[#dfba46] font-semibold'
+                        : lesson.completed
+                          ? 'text-[#f4f4f1] group-hover:text-white'
+                          : 'text-[#c8cdd6] group-hover:text-white'
+                    }`}
+                  >
+                    {lesson.title}
+                  </span>
+                </button>
               </div>
             );
           })}

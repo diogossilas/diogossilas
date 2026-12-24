@@ -1,11 +1,15 @@
-import React, { useState, useMemo, useRef, useEffect } from 'react';
-import { useCourses, useProfile } from './hooks';
-import { HomePage, CoursePage, ProfilePage } from './pages';
+import React, { Suspense, useState, useMemo, useRef, useEffect } from 'react';
+import { useCourses, useProfile, useNotifications } from './hooks';
+import { HomePage } from './pages/HomePage';
+import { PageLoader } from './components/shared';
+
+const CoursePage = React.lazy(() => import('./pages/CoursePage'));
+const RankingPage = React.lazy(() => import('./pages/RankingPage'));
+const ProfilePage = React.lazy(() => import('./pages/ProfilePage'));
 
 export default function App() {
   const {
     courses,
-    groupedSections,
     selectedCourse,
     selectedLessonId,
     searchQuery,
@@ -16,9 +20,20 @@ export default function App() {
   } = useCourses();
 
   const { profile, updateProfile, themePrefs } = useProfile();
+  const {
+    notifications,
+    unreadCount,
+    addNotification,
+    markAsRead,
+    markAllAsRead,
+  } = useNotifications();
 
-  const [isProfileOpen, setIsProfileOpen] = useState(false);
-  const [highlightedCourseId, setHighlightedCourseId] = useState<string | null>(null);
+  const [activeOverlayPage, setActiveOverlayPage] = useState<
+    'none' | 'ranking' | 'profile'
+  >('none');
+  const [highlightedCourseId, setHighlightedCourseId] = useState<string | null>(
+    null
+  );
   const lastCourseIdRef = useRef<string | null>(null);
   const highlightTimerRef = useRef<number | null>(null);
 
@@ -32,12 +47,9 @@ export default function App() {
 
   const nextCourseInGroup = useMemo(() => {
     if (!selectedCourse) return null;
-    const groupCourses = courses.filter(
-      (c) => c.category === selectedCourse.category
-    );
-    const idx = groupCourses.findIndex((c) => c.id === selectedCourse.id);
-    if (idx >= 0 && idx + 1 < groupCourses.length) {
-      return groupCourses[idx + 1];
+    const idx = courses.findIndex((c) => c.id === selectedCourse.id);
+    if (idx >= 0 && idx + 1 < courses.length) {
+      return courses[idx + 1];
     }
     return null;
   }, [courses, selectedCourse]);
@@ -65,7 +77,7 @@ export default function App() {
     const courseToReturn = selectedCourse?.id || lastCourseIdRef.current;
     const wasInCourse = Boolean(selectedCourse);
 
-    setIsProfileOpen(false);
+    setActiveOverlayPage('none');
     clearSelectedCourse();
 
     if (returnToCourseCard && wasInCourse && courseToReturn) {
@@ -83,26 +95,32 @@ export default function App() {
   };
 
   const handleHomeClick = () => {
-    navigateHomeAndScroll(undefined, true);
-  };
-
-  const handleCoursesClick = () => {
-    navigateHomeAndScroll('cursos', true);
+    navigateHomeAndScroll(undefined, false);
   };
 
   const handleAboutClick = () => {
     navigateHomeAndScroll('sobre', false);
   };
 
+  const handleCoursesClick = () => {
+    navigateHomeAndScroll('cursos', true);
+  };
+
+  const handleRankingClick = () => {
+    clearSelectedCourse();
+    setActiveOverlayPage('ranking');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   const handleProfileClick = () => {
     clearSelectedCourse();
-    setIsProfileOpen(true);
+    setActiveOverlayPage('profile');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const handleSelectCourse = (courseId: string, lessonId?: string) => {
     lastCourseIdRef.current = courseId;
-    setIsProfileOpen(false);
+    setActiveOverlayPage('none');
     selectCourse(courseId, lessonId);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -119,56 +137,123 @@ export default function App() {
     }
   };
 
-  if (isProfileOpen) {
+  const handleMilestoneReached = (event: {
+    type: 'lesson' | 'module' | 'course';
+    label: string;
+    courseId: string;
+    lessonId?: string;
+  }) => {
+    if (event.type === 'course') {
+      addNotification({
+        title: `Curso concluído: +500 XP`,
+        description: `Você finalizou todas as aulas de "${event.label}".`,
+        kind: 'achievement',
+        courseId: event.courseId,
+        lessonId: event.lessonId,
+      });
+    } else if (event.type === 'module') {
+      addNotification({
+        title: `Módulo finalizado: +150 XP`,
+        description: `Conquista desbloqueada ao concluir "${event.label}".`,
+        kind: 'achievement',
+        courseId: event.courseId,
+        lessonId: event.lessonId,
+      });
+    }
+  };
+
+  if (activeOverlayPage === 'ranking') {
     return (
-      <ProfilePage
-        profile={profile}
-        allCourses={courses}
-        searchQuery={searchQuery}
-        setSearchQuery={setSearchQuery}
-        onSelectSearchResult={handleSelectCourse}
-        onSaveProfile={updateProfile}
-        onHomeClick={handleHomeClick}
-        onCoursesClick={handleCoursesClick}
-        onAboutClick={handleAboutClick}
-      />
+      <Suspense fallback={<PageLoader label="Carregando Ranking..." />}>
+        <RankingPage
+          profile={profile}
+          allCourses={courses}
+          notifications={notifications}
+          unreadCount={unreadCount}
+          searchQuery={searchQuery}
+          setSearchQuery={setSearchQuery}
+          onMarkNotificationRead={markAsRead}
+          onMarkAllNotificationsRead={markAllAsRead}
+          onSelectSearchResult={handleSelectCourse}
+          onHomeClick={handleHomeClick}
+          onAboutClick={handleAboutClick}
+          onCoursesClick={handleCoursesClick}
+          onProfileClick={handleProfileClick}
+        />
+      </Suspense>
+    );
+  }
+
+  if (activeOverlayPage === 'profile') {
+    return (
+      <Suspense fallback={<PageLoader label="Carregando Perfil..." />}>
+        <ProfilePage
+          profile={profile}
+          allCourses={courses}
+          notifications={notifications}
+          unreadCount={unreadCount}
+          searchQuery={searchQuery}
+          setSearchQuery={setSearchQuery}
+          onMarkNotificationRead={markAsRead}
+          onMarkAllNotificationsRead={markAllAsRead}
+          onSelectSearchResult={handleSelectCourse}
+          onSelectCourse={handleSelectCourse}
+          onSaveProfile={updateProfile}
+          onHomeClick={handleHomeClick}
+          onAboutClick={handleAboutClick}
+          onCoursesClick={handleCoursesClick}
+          onRankingClick={handleRankingClick}
+        />
+      </Suspense>
     );
   }
 
   if (selectedCourse) {
     return (
-      <CoursePage
-        course={selectedCourse}
-        initialLessonId={selectedLessonId}
-        allCourses={courses}
-        nextCourse={nextCourseInGroup}
-        profile={profile}
-        searchQuery={searchQuery}
-        setSearchQuery={setSearchQuery}
-        onSelectSearchResult={handleSelectCourse}
-        onHomeClick={handleHomeClick}
-        onCoursesClick={handleCoursesClick}
-        onAboutClick={handleAboutClick}
-        onProfileClick={handleProfileClick}
-        onUpdateCourse={updateCourse}
-        onAdvanceToNextCourse={handleAdvanceToNextCourse}
-      />
+      <Suspense fallback={<PageLoader label="Carregando curso..." />}>
+        <CoursePage
+          course={selectedCourse}
+          initialLessonId={selectedLessonId}
+          allCourses={courses}
+          nextCourse={nextCourseInGroup}
+          profile={profile}
+          notifications={notifications}
+          unreadCount={unreadCount}
+          searchQuery={searchQuery}
+          setSearchQuery={setSearchQuery}
+          onMarkNotificationRead={markAsRead}
+          onMarkAllNotificationsRead={markAllAsRead}
+          onSelectSearchResult={handleSelectCourse}
+          onHomeClick={handleHomeClick}
+          onAboutClick={handleAboutClick}
+          onCoursesClick={handleCoursesClick}
+          onRankingClick={handleRankingClick}
+          onProfileClick={handleProfileClick}
+          onUpdateCourse={updateCourse}
+          onAdvanceToNextCourse={handleAdvanceToNextCourse}
+          onMilestoneReached={handleMilestoneReached}
+        />
+      </Suspense>
     );
   }
 
   return (
     <HomePage
       allCourses={courses}
-      groupedSections={groupedSections}
       profile={profile}
       themePrefs={themePrefs}
+      notifications={notifications}
+      unreadCount={unreadCount}
       searchQuery={searchQuery}
       setSearchQuery={setSearchQuery}
       highlightedCourseId={highlightedCourseId}
+      onMarkNotificationRead={markAsRead}
+      onMarkAllNotificationsRead={markAllAsRead}
       onSelectSearchResult={handleSelectCourse}
       onHomeClick={handleHomeClick}
-      onCoursesClick={handleCoursesClick}
       onAboutClick={handleAboutClick}
+      onCoursesClick={handleCoursesClick}
+      onRankingClick={handleRankingClick}
       onProfileClick={handleProfileClick}
       onSelectCourse={handleSelectCourse}
     />

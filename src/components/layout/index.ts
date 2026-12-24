@@ -1,5 +1,4 @@
-export { Navbar } from './Navbar';
-export { Footer } from './Footer';
-export { LogoBanner } from './LogoBanner';
-export { AboutSection } from './AboutSection';
-export { ColorCustomizer } from './ColorCustomizer';
+export * from './Navbar';
+export * from './LogoBanner';
+export * from './AboutSection';
+export * from './Footer';
