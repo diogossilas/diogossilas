@@ -2,5 +2,7 @@
   "name": "Diogo Silas - Plataforma de Cursos",
   "description": "Plataforma educacional Diogo Silas com curadoria de cursos, aulas do YouTube, ranking e perfil.",
   "requestFramePermissions": [],
-  "majorCapabilities": []
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
 }
