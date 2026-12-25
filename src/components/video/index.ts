@@ -8,3 +8,4 @@ export { LessonSidebar } from './LessonSidebar';
 export { RatingSection } from './RatingSection';
 export { CommentSection } from './CommentSection';
 export { VideoPlayerView } from './VideoPlayerView';
+export { PersistentVideoHost } from './PersistentVideoHost';

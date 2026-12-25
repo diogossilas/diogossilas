@@ -12,16 +12,41 @@ export interface GroupedCourseSection {
 
 export function useCourses() {
   const [courses, setCourses] = useState<Course[]>(() => {
-    const saved = readStorage<Course[]>(APP_CONFIG.storageKey, INITIAL_COURSES);
-    const catalogMap = new Map(INITIAL_COURSES.map((c) => [c.id, c]));
-    return saved.map((course) => {
-      const fresh = catalogMap.get(course.id);
-      if (!fresh) return course;
+    const saved = readStorage<Course[] | null>(APP_CONFIG.storageKey, null);
+    if (!saved || !Array.isArray(saved)) return INITIAL_COURSES;
+
+    const savedMap = new Map(saved.map((c) => [c.id, c]));
+    return INITIAL_COURSES.map((fresh) => {
+      const stored = savedMap.get(fresh.id);
+      if (!stored) return fresh;
+
+      const completedByLessonId = new Map<string, boolean>();
+      stored.modules.forEach((mod) => {
+        mod.lessons.forEach((lesson) => {
+          if (lesson.completed) {
+            completedByLessonId.set(lesson.id, true);
+          }
+        });
+      });
+
+      const mergedModules = fresh.modules.map((mod) => ({
+        ...mod,
+        lessons: mod.lessons.map((lesson) => ({
+          ...lesson,
+          completed: completedByLessonId.get(lesson.id) ?? Boolean(lesson.completed),
+        })),
+      }));
+
+      const hasStoredReviews =
+        Array.isArray(stored.reviews) && stored.reviews.length > 0;
+
       return {
-        ...course,
-        imageUrl: fresh.imageUrl,
-        heroImageUrl: fresh.heroImageUrl,
-        altText: fresh.altText,
+        ...fresh,
+        modules: mergedModules,
+        reviews: hasStoredReviews ? stored.reviews : fresh.reviews,
+        comments: Array.isArray(stored.comments) ? stored.comments : fresh.comments,
+        rating: hasStoredReviews ? stored.rating : fresh.rating,
+        totalReviews: hasStoredReviews ? stored.totalReviews : fresh.totalReviews,
       };
     });
   });

@@ -4,17 +4,17 @@ import { toYouTubeEmbedUrl } from './helpers';
 
 export const relacoesInternacionaisCourse: Course = {
   id: 'relacoes-internacionais-geopolitica-politica',
-  title: 'Relações Internacionais e Ciência Política',
+  title: 'Relações Internacionais e Política',
   category: 'relacoes-internacionais',
   language: 'PT-BR / EN',
   imageUrl: ASSETS.covers.relacoesInternacionais,
   heroImageUrl: ASSETS.heroSlides.geopolitica,
-  altText: 'Capa do curso Relações Internacionais e Ciência Política',
+  altText: 'Capa do curso Relações Internacionais e Política',
   duration: '36h 45m',
   rating: 4.9,
   totalReviews: 211,
   description:
-    'Este curso oferece formação abrangente em geopolítica, ordem multipolar, BRICS e ciência política. Além das análises de Professor HOC e Oliver Stuenkel, reúnem-se conferências de Yale, Harvard, UChicago, Stanford e Columbia; por fim, acrescentam-se aulas do Professor Dr. Sidney Ferreira Leite e exposições da ONU (UNOOSA) sem nenhuma repetição de vídeo.',
+    'Este curso reúne formação em geopolítica, ordem multipolar, BRICS e ciência política. A trilha combina análises de Professor HOC, Oliver Stuenkel e Sidney Ferreira Leite com conferências de Yale, Harvard, UChicago, Stanford, Columbia e ONU.',
   resources: [],
   modules: [
     {
@@ -30,7 +30,7 @@ export const relacoesInternacionaisCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('ALFYCUKB42s'),
           channelName: 'Professor HOC (Heni Ozi Cukier)',
           description:
-            'Examina-se a geografia estratégica e a projeção naval que sustentam a política externa norte-americana. Assim, estabelecem-se os conceitos centrais do módulo.',
+            'A aula examina a geografia estratégica e a projeção naval que sustentam a política externa americana. Esses elementos apresentam os conceitos de base do módulo.',
           completed: false,
         },
         {
@@ -41,7 +41,7 @@ export const relacoesInternacionaisCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('SDtZWsE9ZnQ'),
           channelName: 'Professor HOC',
           description:
-            'Avalia-se a rivalidade tecnológica, comercial e militar entre Washington e Pequim. Desse modo, delineiam-se os principais vetores de disputa do século XXI.',
+            'O vídeo avalia a rivalidade tecnológica, comercial e militar entre Washington e Pequim. A análise identifica os principais eixos de disputa no cenário atual.',
           completed: false,
         },
         {
@@ -52,7 +52,7 @@ export const relacoesInternacionaisCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('qnbM3KZHhYA'),
           channelName: 'Professor HOC',
           description:
-            'O estudo trata de operações de guerra híbrida e sabotagens no continente europeu. Por conseguinte, analisa-se a resposta estratégica da OTAN.',
+            'Professor HOC trata de ações de guerra híbrida e sabotagens no continente europeu. A exposição examina a resposta estratégica da OTAN diante desse tipo de ameaça.',
           completed: false,
         },
         {
@@ -63,7 +63,7 @@ export const relacoesInternacionaisCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('yi8WVAChhjw'),
           channelName: 'Professor HOC',
           description:
-            'Discutem-se divergências internas da Aliança Atlântica e garantias de defesa europeia. Logo, questiona-se a coesão futura do sistema de segurança coletiva.',
+            'O vídeo discute divergências internas da Aliança Atlântica e limites das garantias de defesa europeia. O debate esclarece os dilemas do sistema de segurança coletiva.',
           completed: false,
         },
         {
@@ -74,7 +74,7 @@ export const relacoesInternacionaisCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('j1KI2gIxEV8'),
           channelName: 'Professor HOC',
           description:
-            'Analisa-se o não alinhamento pragmático de Nova Délhi entre três grandes potências. Dessa forma, evidencia-se a autonomia crescente dos países emergentes.',
+            'A aula analisa o não alinhamento pragmático de Nova Délhi diante das três grandes potências. O caso ilustra o peso crescente da autonomia estratégica de países emergentes.',
           completed: false,
         },
         {
@@ -85,7 +85,7 @@ export const relacoesInternacionaisCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('3w64BcpoUIA'),
           channelName: 'Professor HOC',
           description:
-            'A aula examina o dilema militar imposto por conflitos simultâneos no Leste Europeu, no Indo-Pacífico e no Oriente Médio.',
+            'A análise aborda o desafio militar imposto por crises simultâneas na Europa, no Indo-Pacífico e no Oriente Médio. O vídeo mostra como frentes múltiplas pressionam recursos aliados.',
           completed: false,
         },
         {
@@ -96,7 +96,7 @@ export const relacoesInternacionaisCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('xu-aVrELYc4'),
           channelName: 'Professor HOC · Market Makers #424',
           description:
-            'Neste debate extenso, relacionam-se riscos geopolíticos, semicondutores e BRICS ao posicionamento estratégico do Brasil.',
+            'O debate relaciona riscos geopolíticos, cadeias de semicondutores e expansão dos BRICS ao papel do Brasil. A conversa oferece uma leitura integrada do momento internacional.',
           completed: false,
         },
       ],
@@ -114,7 +114,7 @@ export const relacoesInternacionaisCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('62TZRFMtLTk'),
           channelName: 'Casa do Saber · Oliver Stuenkel',
           description:
-            'Revisam-se as origens, a expansão recente e o alcance institucional dos BRICS na governança econômica mundial.',
+            'Oliver Stuenkel revisa as origens, a ampliação recente e o alcance dos BRICS na economia global. A aula define com clareza o papel institucional do bloco.',
           completed: false,
         },
         {
@@ -125,7 +125,7 @@ export const relacoesInternacionaisCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('qjOUuNgLQ-A'),
           channelName: 'Oliver Stuenkel · Os Sócios',
           description:
-            'Trata-se de exposição abrangente acerca da transição multipolar, das cadeias de suprimento e dos debates sobre desdolarização.',
+            'A conversa analisa a transição multipolar, a disputa por suprimentos e os debates sobre desdolarização. O formato longo permite aprofundar impactos econômicos e diplomáticos.',
           completed: false,
         },
         {
@@ -136,7 +136,7 @@ export const relacoesInternacionaisCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('3o3aGP4Go6c'),
           channelName: 'Oliver Stuenkel · Inteligência Ltda',
           description:
-            'Avaliam-se cenários regionais e oportunidades diplomáticas latino-americanas sob a ótica do não alinhamento ativo.',
+            'Oliver Stuenkel avalia cenários da América Latina e alternativas diplomáticas para o Brasil. O argumento parte da política de não alinhamento ativo.',
           completed: false,
         },
         {
@@ -147,7 +147,7 @@ export const relacoesInternacionaisCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('Tn0ebk15OF8'),
           channelName: 'Oliver Stuenkel · Flow Podcast',
           description:
-            'Examina-se a competição tecnológica sino-americana e seus desdobramentos sobre cadeias industriais globais.',
+            'O episódio examina a competição tecnológica entre Estados Unidos e China e seus efeitos na indústria mundial. Os exemplos mostram como a política influencia o comércio de chips.',
           completed: false,
         },
         {
@@ -158,7 +158,7 @@ export const relacoesInternacionaisCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('Y8qLz56az98'),
           channelName: 'Oliver Stuenkel · Flow Podcast',
           description:
-            'Apresenta-se um panorama das frentes atuais de instabilidade internacional, apontando os limites da dissuasão contemporânea.',
+            'A entrevista mapeia as principais frentes de instabilidade internacional. A exposição destaca os limites atuais da dissuasão e da diplomacia de crise.',
           completed: false,
         },
         {
@@ -169,7 +169,7 @@ export const relacoesInternacionaisCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('DJCWFlu92S4'),
           channelName: 'Oliver Stuenkel · Inteligência Ltda',
           description:
-            'Analisam-se transformações na política externa norte-americana e seus efeitos sobre o Sul Global.',
+            'O debate analisa mudanças recentes na política externa dos Estados Unidos. Também avalia as consequências dessas decisões para os países do Sul Global.',
           completed: false,
         },
         {
@@ -180,7 +180,7 @@ export const relacoesInternacionaisCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('o3nf0mcLXJs'),
           channelName: 'Oliver Stuenkel · Inteligência Ltda',
           description:
-            'O debate discorre sobre o equilíbrio diplomático brasileiro entre Washington e Pequim em um ambiente de crescente polarização.',
+            'A conversa discorre sobre o equilíbrio diplomático brasileiro entre Washington e Pequim. O foco recai sobre os custos e ganhos de manter diálogo aberto com ambos.',
           completed: false,
         },
       ],
@@ -198,7 +198,7 @@ export const relacoesInternacionaisCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('bSj__Vo1pOU'),
           channelName: 'Yale University · John Mearsheimer',
           description:
-            'Na primeira conferência da série Henry L. Stimson, John Mearsheimer examina as origens da hegemonia liberal após a Guerra Fria.',
+            'John Mearsheimer examina as origens da hegemonia liberal adotada após a Guerra Fria. A conferência abre a série apresentando a estrutura teórica realista.',
           completed: false,
         },
         {
@@ -209,7 +209,7 @@ export const relacoesInternacionaisCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('ESwIVY2oimI'),
           channelName: 'Yale University · John Mearsheimer',
           description:
-            'Desenvolve-se uma crítica realista às intervenções externas e aos limites estruturais da promoção unilateral de regimes políticos.',
+            'A palestra desenvolve uma crítica às intervenções externas e à tentativa de impor regimes políticos. O argumento aponta limites estruturais dessa estratégia.',
           completed: false,
         },
         {
@@ -220,7 +220,7 @@ export const relacoesInternacionaisCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('TsonzzAW3Mk'),
           channelName: 'Yale University · John Mearsheimer',
           description:
-            'Propõe-se uma estratégia realista de contenção, pautada pelo equilíbrio de poder entre grandes potências.',
+            'John Mearsheimer propõe uma política externa de contenção orientada pelo equilíbrio de poder. A aula fecha o ciclo em Yale com alternativas viáveis à expansão militar.',
           completed: false,
         },
         {
@@ -231,7 +231,7 @@ export const relacoesInternacionaisCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('8r_NU-1oUUU'),
           channelName: 'University of Chicago · John Mearsheimer',
           description:
-            'A palestra sintetiza dois séculos e meio de doutrinas estratégicas norte-americanas, articulando história e teoria realista.',
+            'A palestra resume dois séculos e meio de estratégia externa norte-americana. O percurso articula eventos históricos e fundamentos da teoria realista.',
           completed: false,
         },
         {
@@ -242,7 +242,7 @@ export const relacoesInternacionaisCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('BDqvzFY72mg'),
           channelName: 'YaleCourses',
           description:
-            'Ian Shapiro analisa poder, instituições democráticas e transformações na ordem internacional contemporânea.',
+            'Ian Shapiro analisa poder, instituições democráticas e mudanças na ordem global. A aula relaciona decisões domésticas às pressões internacionais contemporâneas.',
           completed: false,
         },
         {
@@ -253,7 +253,7 @@ export const relacoesInternacionaisCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('sAlp7NQV_E4'),
           channelName: 'Harvard Institute of Politics',
           description:
-            'Abordam-se as tensões entre soberania estatal, direitos humanos e governança multilateral em crises atuais.',
+            'O debate aborda as tensões entre soberania estatal, direitos humanos e ação multilateral. Casos recentes ilustram os limites jurídicos e políticos dessas decisões.',
           completed: false,
         },
         {
@@ -264,7 +264,7 @@ export const relacoesInternacionaisCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('xNfAveOZnnI'),
           channelName: 'Harvard Belfer · Presidential Lecture',
           description:
-            'Graham Allison aplica a tese da Armadilha de Tucídides à rivalidade estrutural entre Estados Unidos e China.',
+            'Graham Allison aplica o conceito da Armadilha de Tucídides à disputa entre Estados Unidos e China. A comparação histórica aponta riscos e caminhos para evitar o conflito aberto.',
           completed: false,
         },
         {
@@ -275,7 +275,7 @@ export const relacoesInternacionaisCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('XrXt8WCuF-U'),
           channelName: 'Stanford Hoover · Stephen Kotkin',
           description:
-            'Stephen Kotkin oferece uma leitura histórico-estratégica do reequilíbrio americano, das contradições chinesas e da estagnação europeia.',
+            'Stephen Kotkin oferece uma análise histórica do reequilíbrio americano, das contradições chinesas e da estagnação europeia. A fala conecta economia interna e peso geopolítico.',
           completed: false,
         },
         {
@@ -286,7 +286,7 @@ export const relacoesInternacionaisCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('f6lYTZ7qcyY'),
           channelName: 'Hoover Institution · Stephen Kotkin',
           description:
-            'A conferência discute como a própria hegemonia do pós-Guerra Fria gerou custos fiscais e novos dilemas estratégicos.',
+            'A conferência discute os custos fiscais e estratégicos produzidos pela própria hegemonia do pós-Guerra Fria. A visão destaca os desafios de sustentar compromissos globais.',
           completed: false,
         },
       ],
@@ -304,7 +304,7 @@ export const relacoesInternacionaisCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('kcwab3uCevA'),
           channelName: 'Professor HOC · Inteligência Ltda',
           description:
-            'A aula magna examina os ativos estratégicos brasileiros, a vizinhança sul-americana e as opções de inserção diplomática.',
+            'A aula examina os ativos estratégicos brasileiros, a vizinhança sul-americana e as opções de política externa. O debate situa o país no cenário internacional atual.',
           completed: false,
         },
         {
@@ -315,7 +315,7 @@ export const relacoesInternacionaisCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('-s3qq7gks2Q'),
           channelName: 'Oliver Stuenkel · Inteligência Ltda',
           description:
-            'O debate estendido percorre as alianças transatlânticas, o sistema multilateral e o reposicionamento das grandes potências.',
+            'Oliver Stuenkel analisa as alianças transatlânticas, os órgãos multilaterais e o reposicionamento das potências. A conversa aponta tendências que podem redefinir a década.',
           completed: false,
         },
         {
@@ -326,7 +326,7 @@ export const relacoesInternacionaisCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('jH_D-3u2ZEA'),
           channelName: 'SDSN · Jeffrey Sachs',
           description:
-            'Jeffrey Sachs expõe uma leitura macro-histórica sobre diplomacia preventiva, tratados de segurança e mediação de conflitos.',
+            'Jeffrey Sachs defende a diplomacia preventiva, os tratados de segurança e a mediação negociada. A palestra oferece uma leitura histórica sobre a origem de grandes conflitos.',
           completed: false,
         },
         {
@@ -337,7 +337,7 @@ export const relacoesInternacionaisCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('8GYePkuNbKQ'),
           channelName: 'London School of Economics · Jeffrey Sachs',
           description:
-            'Analisa-se a influência da geografia física e das rotas marítimas sobre o desenvolvimento econômico das nações.',
+            'A aula examina o peso da geografia física e das rotas marítimas no desenvolvimento econômico. Exemplos globais mostram como o território condiciona oportunidades comerciais.',
           completed: false,
         },
         {
@@ -348,7 +348,7 @@ export const relacoesInternacionaisCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('8ewOU8hLws8'),
           channelName: 'GIBS · Jeffrey Sachs',
           description:
-            'Discute-se o deslocamento do eixo econômico para a Ásia e suas repercussões geopolíticas sobre o Sul Global.',
+            'Jeffrey Sachs discute o deslocamento do crescimento econômico para a Ásia e a fragmentação do comércio. A fala avalia os efeitos dessa mudança sobre os países emergentes.',
           completed: false,
         },
         {
@@ -359,7 +359,7 @@ export const relacoesInternacionaisCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('P5T8f2DsJM8'),
           channelName: 'All-In Summit · Graham Allison',
           description:
-            'O painel examina pontos críticos de tensão nuclear e as mudanças recentes na arquitetura global de poder.',
+            'O painel analisa focos críticos de tensão nuclear e mudanças na distribuição global de poder. O formato direto ajuda a identificar os riscos mais imediatos.',
           completed: false,
         },
       ],
@@ -377,7 +377,7 @@ export const relacoesInternacionaisCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('kqwACzpMG3k'),
           channelName: 'CNN Brasil · Prof. Dr. Sidney Ferreira Leite',
           description:
-            'O professor Sidney Ferreira Leite analisa os desdobramentos estratégicos no Oriente Médio. Assim, evidencia como fatores regionais repercutem nas alianças globais.',
+            'Sidney Ferreira Leite analisa os desdobramentos políticos e militares no Oriente Médio. A fala mostra como tensões regionais repercutem diretamente nas alianças globais.',
           completed: false,
         },
         {
@@ -388,7 +388,7 @@ export const relacoesInternacionaisCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('G-Jomcofp4o'),
           channelName: 'Jornal da Gazeta · Prof. Dr. Sidney Ferreira Leite',
           description:
-            'Na entrevista, Sidney Leite contextualiza tensões diplomáticas contemporâneas sob rigor historiográfico. Desse modo, oferece parâmetros claros para interpretar o noticiário internacional.',
+            'A entrevista contextualiza disputas diplomáticas recentes com base em rigor histórico. O comentário oferece critérios objetivos para interpretar o noticiário internacional.',
           completed: false,
         },
         {
@@ -399,7 +399,7 @@ export const relacoesInternacionaisCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('MdiP8IPrqpo'),
           channelName: 'USP / NUPRI · Prof. Dr. Sidney Ferreira Leite',
           description:
-            'Por meio da análise do filme Parasita, o professor examina a ascensão dos Tigres Asiáticos e suas desigualdades estruturais. Logo, integra-se cultura audiovisual à economia política internacional.',
+            'A partir do filme Parasita, o professor analisa a ascensão dos Tigres Asiáticos e suas desigualdades sociais. A aula aproxima cinema e economia política internacional.',
           completed: false,
         },
         {
@@ -410,7 +410,7 @@ export const relacoesInternacionaisCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('s1xKDpdrlVk'),
           channelName: 'United Nations · UNOOSA',
           description:
-            'O Escritório das Nações Unidas para Assuntos do Espaço Exterior expõe como a cooperação multilateral organiza serviços essenciais e previne disputas orbitais.',
+            'O escritório da ONU para assuntos espaciais explica como a cooperação internacional organiza serviços orbitais. O vídeo destaca ações voltadas à prevenção de conflitos no espaço.',
           completed: false,
         },
         {
@@ -421,7 +421,7 @@ export const relacoesInternacionaisCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('Ak0SuIzNwtQ'),
           channelName: 'United Nations · UNOOSA',
           description:
-            'Encerrando o módulo, apresentam-se os tratados internacionais que regem a exploração pacífica do espaço exterior. Por conseguinte, articula-se o direito internacional às novas fronteiras tecnológicas.',
+            'A aula encerra o curso apresentando os tratados que regem o uso pacífico do espaço exterior. O tema conecta o direito internacional às novas disputas tecnológicas.',
           completed: false,
         },
       ],

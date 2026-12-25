@@ -12,5 +12,6 @@ export function formatUserHandle(name: string): string {
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, '')
     .trim();
-  return slug ? `@${slug}` : '@diogossilas';
+  if (!slug || slug === 'diogosilas') return '@diogossilas';
+  return `@${slug}`;
 }

@@ -4,57 +4,64 @@ export const COURSE_SECTIONS: CourseSectionConfig[] = [
   {
     id: 'empreendedorismo-marketing-gestao',
     category: 'empreendedorismo',
-    title: 'Empreendedorismo, Marketing e Gestão de Empresas',
+    title: 'Marketing e Gestão de Empresas',
     subtitle:
-      'Aulas públicas sobre negócios com IA, conversão e escala com Alan Nicolas, Bruno Picinini e Alex Hormozi.',
+      'Aulas públicas voltadas aos negócios com inteligência artificial e ao crescimento sustentável.',
   },
   {
     id: 'obsidian-basico-ao-terminal',
     category: 'obsidian',
-    title: 'Obsidian: Do Básico ao Terminal com IA',
+    title: 'Obsidian: Aplicativo de Gestão',
     subtitle:
-      'Da organização de cofres e consultas com Dataview ao uso avançado do Claude Code e Segundo Cérebro.',
+      'Da organização de cofres e notas conectadas ao uso integrado com inteligência artificial no terminal.',
   },
   {
     id: 'engenharia-aeroespacial-propulsao',
     category: 'aeroespacial',
-    title: 'Engenharia Aeroespacial, Propulsão e Mecha',
+    title: 'Engenharia Aeroespacial',
     subtitle:
-      'Abertura com Gundam Hathaway, sistemas do MIT, SpaceX, ESA, The Planetary Society e desenho em AutoCAD e Blender.',
+      'Sistemas orbitais e propulsão espacial reunidos junto ao desenho técnico e à abertura temática.',
   },
   {
     id: 'relacoes-internacionais-geopolitica',
     category: 'relacoes-internacionais',
-    title: 'Relações Internacionais e Ciência Política',
+    title: 'Relações Internacionais e Política',
     subtitle:
-      'Análises estratégicas com Professor HOC, Oliver Stuenkel, Professor Sidney Ferreira Leite, ONU e universidades norte-americanas.',
+      'Análises estratégicas e conferências universitárias sobre geopolítica contemporânea.',
   },
   {
     id: 'audiovisual-voz-musica-ia',
     category: 'audiovisual-ia',
-    title: 'IA para Áudio, Música e Audiovisual',
+    title: 'Áudio e Música com IA',
     subtitle:
-      'Criação sonora e visual com ElevenLabs, Sora e Suno AI, acompanhada do acervo completo de estudos do canal Arrodes JP.',
+      'Criação sonora e produção musical apoiadas por inteligência artificial.',
   },
   {
     id: 'inteligencia-artificial-agentes',
     category: 'inteligencia-artificial',
-    title: 'Inteligência Artificial: Fundamentos e Agentes',
+    title: 'Inteligência Artificial e Agentes',
     subtitle:
-      'De redes neurais com 3Blue1Brown, Karpathy, Andrew Ng e Lex Fridman à automação de agentes em produção.',
+      'Dos fundamentos de redes neurais à construção de agentes autônomos em produção.',
   },
   {
     id: 'astropolitics-space-futurism',
     category: 'astropolitica',
-    title: 'Astropolítica e Futurismo Espacial',
+    title: 'Astropolítica e Espaço',
     subtitle:
-      'Estratégia orbital, defesa espacial do Pentágono, governança da ONU e da ESA, Marte e luas oceânicas de Júpiter.',
+      'Estratégia orbital e governança internacional voltadas ao futuro da exploração espacial.',
   },
   {
     id: 'arquitetura-desenho-tecnico-modelagem-3d',
     category: 'arquitetura-cad',
-    title: 'Arquitetura, Desenho Técnico e Modelagem 3D',
+    title: 'Arquitetura e Modelagem 3D',
     subtitle:
-      'Fundamentos práticos de Revit (BIM), SketchUp, Blender e representação gráfica técnica para projetos espaciais e arquitetônicos.',
+      'Fundamentos essenciais de representação gráfica técnica para projetos espaciais e arquitetônicos.',
+  },
+  {
+    id: 'tickle-your-brain',
+    category: 'tickle-your-brain',
+    title: 'Tickle Your Brain',
+    subtitle:
+      'Seleção pessoal de vídeos, trilhas sonoras e documentários comentados a partir de pontos de vista próprios.',
   },
 ];

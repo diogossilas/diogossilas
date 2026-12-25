@@ -29,7 +29,7 @@ const INITIAL_NOTIFICATIONS: NotificationItem[] = [
     id: 'notif-arrodes-jp',
     title: 'Música com IA ampliada: repertório Arrodes JP',
     description:
-      'O módulo bônus de Audiovisual passou a reunir as faixas autorais de Arrodes JP, ampliando as referências práticas de criação musical com inteligência artificial.',
+      'O módulo bônus de Audiovisual passou a reunir as faixas autorais de Arrodes JP, ampliando as referências reais de criação musical com inteligência artificial.',
     timeLabel: 'Hoje',
     kind: 'module',
     courseId: 'audiovisual-voz-musica-ia',
@@ -58,12 +58,18 @@ const INITIAL_NOTIFICATIONS: NotificationItem[] = [
 ];
 
 export function useNotifications() {
-  const [notifications, setNotifications] = useState<NotificationItem[]>(() =>
-    readStorage<NotificationItem[]>(
+  const [notifications, setNotifications] = useState<NotificationItem[]>(() => {
+    const saved = readStorage<NotificationItem[]>(
       APP_CONFIG.notificationsStorageKey,
       INITIAL_NOTIFICATIONS
-    )
-  );
+    );
+    const freshById = new Map(INITIAL_NOTIFICATIONS.map((n) => [n.id, n]));
+    return saved.map((item) => {
+      const fresh = freshById.get(item.id);
+      if (!fresh) return item;
+      return { ...item, title: fresh.title, description: fresh.description };
+    });
+  });
 
   useEffect(() => {
     writeStorage(APP_CONFIG.notificationsStorageKey, notifications);

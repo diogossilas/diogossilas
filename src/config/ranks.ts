@@ -146,4 +146,53 @@ export const TOP_RANKING_COHORT: Omit<RankingMember, 'isCurrentUser'>[] = [
     streakDays: 3,
     xp: 14 * XP_RULES.lessonCompleted,
   },
+  ...[
+    'Ana Clara Ferreira', 'Pedro Henrique Moura', 'Larissa Mendonça', 'Thiago Barbosa',
+    'Mariana Oliveira', 'Felipe Duarte', 'Isabela Rocha', 'Gustavo Azevedo',
+    'Juliana Costa', 'Daniel Ribeiro', 'Amanda Carvalho', 'Bruno Martins',
+    'Carolina Almeida', 'Eduardo Moreira', 'Fernanda Teixeira', 'Vinícius Gomes',
+    'Patrícia Correia', 'Rodrigo Cardoso', 'Natália Barros', 'André Silveira',
+    'Letícia Araújo', 'Caio Freitas', 'Vanessa Lopes', 'Marcelo Cunha',
+    'Bianca Neres', 'Leonardo Batista', 'Jéssica Dias', 'Fábio Mendes',
+    'Renata Campos', 'Ricardo Pinto', 'Tatiana Peixoto', 'Igor Santana',
+    'Aline Farias', 'Vitor Macedo', 'Priscila Neves', 'Diego Bastos',
+    'Bruna Pacheco', 'Arthur Queiroz', 'Débora Fonseca', 'Murilo Ramos',
+    'Sabrina Soares', 'Renan Vieira', 'Cláudia Andrade', 'César Monteiro',
+    'Elaine Borges', 'Samuel Guimarães', 'Mirella Cruz', 'Hugo Figueiredo',
+    'Giovanna Torres', 'Leandro Sales', 'Raquel Melo', 'otávio Sampaio',
+    'Luana Brito', 'Alexandre Prado', 'Taís Castro', 'Bernardo Lima',
+    'Clarice Duarte', 'Guilherme Sousa', 'Simone Rocha', 'Douglas Ferraz',
+    'Manuela Pires', 'Sérgio Teixeira', 'Nicole Moraes', 'Jonas Almeida',
+    'Rafaela Cunha', 'Evandro Maia', 'Lívia Tavares', 'Tiago Nogueira',
+    'Yasmin Martins', 'Paulo Cesar Ribeiro', 'Helena Andrade', 'Caleb Costa',
+    'Ingrid Barros', 'Breno Araújo', 'Melissa Campos', 'Flávio Pinto',
+    'Daniela Mendes', 'Heitor Cardoso', 'Estela Correia', 'Maurício Lopes',
+    'Cecília Silveira', 'Victor Hugo Dias', 'Paloma Freitas', 'Davi Carvalho',
+    'Clara Moreira', 'Cauã Oliveira', 'Alice Batista', 'Ícaro Ramos',
+    'Leticia Soares', 'Enzo Ferreira',
+  ].map((rawName, index) => {
+    const name = rawName.charAt(0).toUpperCase() + rawName.slice(1);
+    const rankPos = index + 10;
+    const progressRatio = 1 - index / 89;
+    const completedLessons = Math.max(1, Math.round(1 + progressRatio * 12));
+    const completedModules = completedLessons >= 10 ? 1 : 0;
+    const comments = (89 - index) % 5;
+    const studyHours = Number((completedLessons * 0.62 + comments * 0.08).toFixed(1));
+    const streakDays = completedLessons >= 11 ? 3 : completedLessons >= 6 ? 2 : 1;
+    const xp = completedLessons * XP_RULES.lessonCompleted + comments * XP_RULES.commentPosted;
+
+    return {
+      id: `rank-${rankPos}`,
+      name,
+      role: '',
+      avatarUrl: '',
+      focusTrack: '',
+      completedLessons,
+      completedModules,
+      completedCourses: 0,
+      studyHours,
+      streakDays,
+      xp,
+    };
+  }),
 ];

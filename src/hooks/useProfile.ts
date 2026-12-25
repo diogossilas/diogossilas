@@ -3,11 +3,14 @@ import type { PaletteColorKey, ThemePreferences, UserProfile } from '../types';
 import { APP_CONFIG, ASSETS, DEFAULT_THEME_PREFERENCES } from '../config';
 import { readStorage, writeStorage } from '../services';
 
+const LEGACY_DEFAULT_BIO =
+  'Criador do Diogo Silas. Dedica-se ao estudo de empreendedorismo, Obsidian, engenharia aeroespacial, arquitetura e modelagem 3D, relações internacionais, inteligência artificial e astropolítica.';
+
 const DEFAULT_PROFILE: UserProfile = {
   name: 'Diogo Silas',
-  email: 'contato@diogossilas.com',
+  email: 'contato.diogosilas@gmail.com',
   address: 'Brasil',
-  bio: 'Criador do Diogo Silas. Dedica-se ao estudo de empreendedorismo, Obsidian, engenharia aeroespacial, arquitetura e modelagem 3D, relações internacionais, inteligência artificial e astropolítica.',
+  bio: 'Diogo Silas criou a plataforma que leva seu nome para facilitar o estudo. Suas pesquisas de seleção de temas resultaram em um ambiente em que os cursos seguem uma progressão lógica.',
   avatarUrl: ASSETS.defaultAvatar,
 };
 
@@ -18,9 +21,19 @@ export function useProfile() {
       null
     );
     if (!saved) return DEFAULT_PROFILE;
+    const resolvedEmail =
+      !saved.email || saved.email === 'contato@diogossilas.com'
+        ? DEFAULT_PROFILE.email
+        : saved.email;
+    const resolvedBio =
+      !saved.bio || saved.bio === LEGACY_DEFAULT_BIO
+        ? DEFAULT_PROFILE.bio
+        : saved.bio;
     return {
       ...DEFAULT_PROFILE,
       ...saved,
+      email: resolvedEmail,
+      bio: resolvedBio,
       avatarUrl:
         saved.avatarUrl !== undefined ? saved.avatarUrl : ASSETS.defaultAvatar,
     };

@@ -7,6 +7,7 @@ import { audiovisualIaCourse } from './audiovisualIa';
 import { inteligenciaArtificialCourse } from './inteligenciaArtificial';
 import { astropoliticaCourse } from './astropolitica';
 import { arquiteturaCadCourse } from './arquiteturaCad';
+import { tickleYourBrainCourse } from './tickleYourBrain';
 
 export { COURSE_SECTIONS } from './sections';
 export { HERO_SLIDES } from './heroSlides';
@@ -21,4 +22,5 @@ export const CATALOG_COURSES: Course[] = [
   inteligenciaArtificialCourse,
   astropoliticaCourse,
   arquiteturaCadCourse,
+  tickleYourBrainCourse,
 ];

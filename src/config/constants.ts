@@ -16,12 +16,12 @@ export const UI_LABELS = {
     about: 'Sobre',
     courses: 'Cursos',
     ranking: 'Ranking',
-    profile: 'Meu Perfil',
+    profile: 'Perfil',
     notificationsAria: 'Abrir notificações',
     searchAria: 'Pesquisar cursos, módulos e aulas',
     searchPlaceholder: 'Pesquisar cursos, módulos, aulas...',
     closeSearchAria: 'Fechar pesquisa',
-    profileAria: 'Abrir meu perfil',
+    profileAria: 'Abrir perfil',
     homeAria: 'Ir para o início',
     logoAlt: 'Monograma DS Diogo Silas',
   },
@@ -34,17 +34,17 @@ export const UI_LABELS = {
   about: {
     sectionTitle: 'Sobre a Plataforma',
     introParagraphs: [
-      'O Diogo Silas consiste em um ambiente gratuito e estruturado, voltado a quem busca aprofundar os estudos com autonomia e rigor. Por meio dessa curadoria, reunimos cursos compostos de aulas, palestras e conferências públicas do YouTube, abrangendo Empreendedorismo, Obsidian, Engenharia Aeroespacial, Arquitetura e Modelagem 3D, Relações Internacionais, Inteligência Artificial, Audiovisual e Astropolítica.',
-      'Além disso, todo o progresso permanece gravado localmente no seu navegador. Desse modo, você pode retomar cada aula exatamente do ponto em que interrompeu, sem depender de cadastros complexos.',
+      'A plataforma Diogo Silas é um ambiente gratuito que apoia o estudo autônomo e rigoroso. Cada trilha reúne aulas públicas do YouTube, escolhidas por critério temático e por relevância formativa. Assim, o visitante amplia o próprio repertório em áreas que vão da gestão empresarial à engenharia aeroespacial, sem cadastro e sem elementos que desviem a atenção.',
+      'Além disso, o progresso fica registrado no navegador do usuário. Por essa razão, o estudo pode ser interrompido a qualquer momento e continuar do ponto exato em que parou na visita seguinte.',
     ],
     guideTitle: 'Orientações de navegação',
     guideIntro:
-      'A estrutura da plataforma foi planejada para que a experiência seja intuitiva desde o primeiro acesso. Para tanto, observe os passos a seguir:',
+      'A estrutura do site privilegia a clareza e permite que o primeiro acesso ocorra sem dificuldade. O percurso recomendado segue quatro etapas.',
     guideSteps: [
-      'Em primeiro lugar, na página inicial, avance até a seção Cursos e selecione a capa desejada para ingressar na sala de aula, onde os módulos aparecem em ordem progressiva.',
-      'Em seguida, caso deseje localizar uma aula ou temática específica, utilize a barra de pesquisa no topo da tela e clique diretamente no resultado correspondente.',
-      'Dentro do curso, após assistir ao vídeo, pressione Concluir aula para registrar o seu avanço e seguir, de forma contínua, à etapa seguinte.',
-      'Por fim, recorra ao menu superior para consultar o Ranking, que reúne a sua pontuação e a evolução de patentes, ou acesse Meu Perfil, onde é possível atualizar a foto, editar informações pessoais e acompanhar cada curso em andamento.',
+      'Escolha do curso. Na seção Cursos da página inicial, selecione a capa correspondente ao tema desejado. A sala de aula apresenta então os módulos em ordem progressiva.',
+      'Busca direta. O campo de pesquisa, no topo da tela, localiza uma aula específica e exibe um painel imediato, sem interromper a leitura.',
+      'Registro do avanço. Ao final de cada vídeo, o botão de conclusão atualiza o progresso e encaminha o usuário à etapa seguinte.',
+      'Acompanhamento. O menu superior dá acesso ao Ranking e ao Perfil. No Perfil, o usuário altera a fotografia e avalia o andamento de cada trilha.',
     ],
   },
   ranking: {
@@ -88,7 +88,7 @@ export const UI_LABELS = {
   },
   footer: {
     tagline:
-      'O Diogo Silas dedica-se ao aprendizado contínuo em negócios, Obsidian, engenharia aeroespacial, arquitetura e modelagem 3D, relações internacionais, inteligência artificial e astropolítica.',
+      'Esta plataforma promove o estudo contínuo por meio de trilhas organizadas conforme o tempo disponível de quem aprende. Com isso, o conhecimento científico e aplicado permanece concentrado em um único espaço e favorece a investigação e a descoberta a cada visita.',
     navigationTitle: 'Navegação',
     copyrightSuffix: 'Todos os direitos reservados.',
   },
@@ -105,7 +105,7 @@ export const UI_LABELS = {
     ratingPlaceholder: 'Compartilhe uma análise respeitosa e objetiva sobre o curso...',
     ratingTitlePlaceholder: 'Título opcional da avaliação',
     ratingSubmit: 'Publicar avaliação',
-    commentsTitle: 'Discussão e Anotações',
+    commentsTitle: 'Comentários',
     commentPlaceholder: 'Registre uma dúvida, reflexão ou anotação pertinente...',
     replyPlaceholder: 'Redija uma resposta...',
     commentSendAria: 'Enviar comentário',

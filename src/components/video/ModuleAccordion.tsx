@@ -44,7 +44,7 @@ export const ModuleAccordion: React.FC<ModuleAccordionProps> = ({
               aria-label={
                 isModuleDone ? 'Desmarcar módulo' : 'Concluir módulo inteiro'
               }
-              className={`relative z-10 w-6 h-6 rounded-[2px] border-2 flex items-center justify-center shrink-0 transition-colors cursor-pointer ${
+              className={`relative z-10 w-6 h-6 rounded-full border-2 flex items-center justify-center shrink-0 transition-colors cursor-pointer ${
                 isModuleDone
                   ? 'border-[#c9a227] bg-[#c9a227] text-[#0a0a0c]'
                   : 'border-[#c9a227] bg-[#14161c] hover:bg-[#252933]'
@@ -141,22 +141,22 @@ export const ModuleAccordion: React.FC<ModuleAccordionProps> = ({
                     aria-label={
                       lesson.completed ? 'Desmarcar aula' : 'Concluir aula'
                     }
-                    className="relative z-10 w-6 h-6 flex items-center justify-center cursor-pointer rounded-[2px]"
+                    className="relative z-10 w-6 h-6 flex items-center justify-center cursor-pointer rounded-full"
                   >
                     {lesson.completed && isCurrent ? (
-                      <span className="w-4 h-4 rounded-[2px] bg-[#c9a227] text-[#0a0a0c] flex items-center justify-center">
+                      <span className="w-4 h-4 rounded-full bg-[#c9a227] text-[#0a0a0c] flex items-center justify-center">
                         <Check className="w-2.5 h-2.5 stroke-[3]" />
                       </span>
                     ) : lesson.completed ? (
-                      <span className="w-4 h-4 rounded-[2px] bg-[#14161c] flex items-center justify-center">
+                      <span className="w-4 h-4 rounded-full bg-[#14161c] flex items-center justify-center">
                         <Check className="w-3.5 h-3.5 text-[#c9a227] stroke-[3]" />
                       </span>
                     ) : isCurrent ? (
-                      <span className="w-3.5 h-3.5 rounded-[2px] bg-[#14161c] border-2 border-[#c9a227] flex items-center justify-center">
-                        <span className="w-1.5 h-1.5 rounded-[2px] bg-[#c9a227]" />
+                      <span className="w-3.5 h-3.5 rounded-full bg-[#14161c] border-2 border-[#c9a227] flex items-center justify-center">
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#c9a227]" />
                       </span>
                     ) : (
-                      <span className="w-2.5 h-2.5 rounded-[2px] bg-[#14161c] border border-[#6d7688] group-hover:border-white" />
+                      <span className="w-2.5 h-2.5 rounded-full bg-[#14161c] border border-[#6d7688] group-hover:border-white" />
                     )}
                   </button>
                 </div>

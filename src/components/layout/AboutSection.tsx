@@ -25,7 +25,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ themePrefs }) => {
 
           <div className="space-y-4 text-[15px] sm:text-base text-[#c8cdd6] leading-relaxed">
             {UI_LABELS.about.introParagraphs.map((paragraph, idx) => (
-              <p key={idx} className="indent-6 sm:indent-8">
+              <p key={idx}>
                 {paragraph}
               </p>
             ))}
@@ -38,7 +38,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ themePrefs }) => {
             <h3 className="font-display text-xl sm:text-2xl font-bold text-[#f4f4f1] text-left">
               {UI_LABELS.about.guideTitle}
             </h3>
-            <p className="text-sm sm:text-[15px] text-[#c8cdd6] leading-relaxed indent-6 sm:indent-8">
+            <p className="text-sm sm:text-[15px] text-[#c8cdd6] leading-relaxed">
               {UI_LABELS.about.guideIntro}
             </p>
           </div>

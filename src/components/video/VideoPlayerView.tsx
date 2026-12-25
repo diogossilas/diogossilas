@@ -1,6 +1,7 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import type { Course } from '../../types';
 import { useVideoProgress } from '../../hooks';
+import { useVideoPlayer } from '../../context';
 import { VideoFrame } from './VideoFrame';
 import { VideoHeader } from './VideoHeader';
 import { CourseDescription } from './CourseDescription';
@@ -62,6 +63,14 @@ export const VideoPlayerView: React.FC<VideoPlayerViewProps> = ({
     onMilestoneReached,
   });
 
+  const { setActiveLesson } = useVideoPlayer();
+
+  useEffect(() => {
+    if (currentLesson) {
+      setActiveLesson(course.id, course.title, currentLesson);
+    }
+  }, [course.id, course.title, currentLesson, setActiveLesson]);
+
   const handleCompleteCourseAndNext = () => {
     completeAndAdvance();
     onAdvanceToNextCourse();
@@ -96,13 +105,15 @@ export const VideoPlayerView: React.FC<VideoPlayerViewProps> = ({
           onNextLesson={goToNextLesson}
         />
 
-        <RatingSection
-          rating={course.rating}
-          reviews={course.reviews || []}
-          currentUserName={authorName}
-          currentUserAvatarUrl={authorAvatarUrl}
-          onAddReview={addReview}
-        />
+        {!hasNextLesson && (
+          <RatingSection
+            rating={course.rating}
+            reviews={course.reviews || []}
+            currentUserName={authorName}
+            currentUserAvatarUrl={authorAvatarUrl}
+            onAddReview={addReview}
+          />
+        )}
 
         <CommentSection
           comments={course.comments || []}

@@ -4,17 +4,17 @@ import { toYouTubeEmbedUrl } from './helpers';
 
 export const obsidianCourse: Course = {
   id: 'obsidian-basico-ao-terminal-ia',
-  title: 'Obsidian: Do Básico ao Terminal com IA',
+  title: 'Obsidian: Aplicativo de Gestão',
   category: 'obsidian',
   language: 'EN',
   imageUrl: ASSETS.covers.obsidian,
   heroImageUrl: ASSETS.covers.obsidian,
-  altText: 'Capa do curso Obsidian: Do Básico ao Terminal com IA',
+  altText: 'Capa do curso Obsidian: Aplicativo de Gestão',
   duration: '8h 55m',
   rating: 4.9,
   totalReviews: 162,
   description:
-    'Esta trilha, integralmente em inglês, conduz o estudante dos fundamentos do Obsidian à integração avançada com inteligência artificial no terminal. Em primeiro lugar, aborda-se a organização de cofres, pastas e consultas com Dataview e Templater; por conseguinte, aprofunda-se a gestão do Segundo Cérebro ao lado de Nick Milo e Tiago Forte.',
+    'Esta trilha em inglês apresenta o uso do Obsidian da organização inicial do cofre à integração com inteligência artificial no terminal. O conteúdo reúne aulas sobre pastas, Dataview, Templater e gestão do conhecimento com Nick Milo e Tiago Forte.',
   resources: [],
   modules: [
     {
@@ -30,7 +30,7 @@ export const obsidianCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('z4AbijUCoKU'),
           channelName: 'Linking Your Thinking (Nick Milo)',
           description:
-            'A aula apresenta a criação ágil do primeiro cofre em Markdown. Assim, estabelecem-se conexões internas e o pensamento em rede desde o início.',
+            'A aula mostra como criar o primeiro cofre em Markdown e ligar notas entre si. Assim, o usuário inicia uma estrutura em rede sem etapas desnecessárias.',
           completed: false,
         },
         {
@@ -41,7 +41,7 @@ export const obsidianCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('RNH4zpVUm3E'),
           channelName: 'Linking Your Thinking (Nick Milo)',
           description:
-            'Discute-se o equilíbrio entre hierarquias enxutas de pastas e mapas de conteúdo (MOCs). Dessa forma, evita-se rigidez excessiva na organização das notas.',
+            'O vídeo examina o equilíbrio entre pastas simples e mapas de conteúdo. Essa escolha evita estruturas rígidas que dificultam a consulta futura das notas.',
           completed: false,
         },
         {
@@ -52,7 +52,7 @@ export const obsidianCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('G8eOF61wmzI'),
           channelName: 'Danny Hatcher',
           description:
-            'O tutorial explica propriedades YAML e consultas dinâmicas com o plugin Dataview. Por meio dele, listas e tabelas se atualizam automaticamente em todo o cofre.',
+            'O tutorial explica propriedades YAML e consultas dinâmicas com o plugin Dataview. Com esse recurso, listas e tabelas se atualizam conforme o cofre cresce.',
           completed: false,
         },
         {
@@ -63,7 +63,7 @@ export const obsidianCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('A3vIrh3s1H4'),
           channelName: 'Scott Novis',
           description:
-            'Combinam-se modelos reutilizáveis, datas dinâmicas e painéis de acompanhamento. Por conseguinte, mantém-se consistência editorial em notas diárias e projetos.',
+            'A aula combina modelos reutilizáveis, datas automáticas e painéis de acompanhamento. Esse fluxo mantém padrão claro em registros diários e páginas de projeto.',
           completed: false,
         },
         {
@@ -74,7 +74,7 @@ export const obsidianCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('dYoURx8GhNQ'),
           channelName: 'AI Dev Log',
           description:
-            'Demonstra-se a instalação no terminal, a autenticação e a criação do arquivo CLAUDE.md. Assim, o uso em diretórios locais ocorre com clareza e segurança.',
+            'O guia cobre a instalação no terminal, a autenticação e a criação do arquivo CLAUDE.md. Isso prepara o diretório local para interagir com o assistente com segurança.',
           completed: false,
         },
         {
@@ -85,7 +85,7 @@ export const obsidianCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('q8XybdZf5cI'),
           channelName: 'Mitch Koko',
           description:
-            'Exploram-se comandos práticos de terminal e gestão de contexto. Ademais, o vídeo exibe rotinas para refatoração e curadoria automatizada de arquivos Markdown.',
+            'O vídeo apresenta comandos de terminal e diretrizes eficazes de gestão de contexto. Ele também mostra rotinas para revisar e organizar arquivos Markdown em lote.',
           completed: false,
         },
         {
@@ -96,7 +96,7 @@ export const obsidianCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('Kd-dyhODoks'),
           channelName: 'Curiosa Felicitas',
           description:
-            'Integra-se o Claude Code diretamente ao cofre local. Desse modo, a inteligência artificial sintetiza ideias preservando a integridade dos vínculos entre notas.',
+            'A demonstração conecta o Claude Code diretamente a um cofre local do Obsidian. A ferramenta sintetiza rascunhos e preserva os vínculos existentes entre as notas.',
           completed: false,
         },
         {
@@ -107,7 +107,7 @@ export const obsidianCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('C9gKWTzRukM'),
           channelName: 'KJ Rainey',
           description:
-            'Trata-se de uma aula completa dedicada a fluxos autônomos de pesquisa pessoal. Com isso, o Obsidian e ferramentas de terminal passam a operar em conjunto.',
+            'O curso reúne fluxos completos para organizar pesquisa pessoal com auxílio de IA no terminal. A integração permite tratar o cofre como base ativa de consulta e escrita.',
           completed: false,
         },
         {
@@ -118,7 +118,7 @@ export const obsidianCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('rRa9td4oe7k'),
           channelName: 'Nick Milo (Linking Your Thinking)',
           description:
-            'Nick Milo demonstra como estruturar um sistema operacional pessoal apoiado em arquivos locais. Logo, tarefas, notas e sínteses convergem em um único espaço.',
+            'Nick Milo exibe uma rotina pessoal estruturada em arquivos locais e revisões assistidas. Tarefas, anotações e sínteses ficam reunidas no mesmo ambiente.',
           completed: false,
         },
         {
@@ -129,7 +129,7 @@ export const obsidianCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('jbHB-rzKBAs'),
           channelName: 'AI Workflows',
           description:
-            'Exibe-se o emprego combinado do Claude Code e do Obsidian em mapas mentais e pesquisa estruturada. Assim, acelera-se a produção de notas duradouras.',
+            'O tutorial aplica o Obsidian e o Claude Code na criação de mapas mentais e sínteses de leitura. O método acelera o registro de conexões entre temas distintos.',
           completed: false,
         },
         {
@@ -140,7 +140,7 @@ export const obsidianCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('s3ccD6m6WKc'),
           channelName: 'PKM Lab',
           description:
-            'Um roteiro prático orienta a criação de um segundo cérebro persistente. Por meio de instruções objetivas, conecta-se o cofre Markdown ao assistente no terminal.',
+            'A aula organiza os passos iniciais para ligar o cofre Markdown ao assistente no terminal. Instruções diretas ajudam o usuário a manter um arquivo pessoal persistente.',
           completed: false,
         },
       ],
@@ -158,7 +158,7 @@ export const obsidianCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('nz99I7apNLI'),
           channelName: 'Tiago Forte',
           description:
-            'Tiago Forte dialoga com Nick Milo sobre como evoluir do uso básico ao domínio avançado. Assim, combinam-se clareza metodológica e flexibilidade criativa.',
+            'Tiago Forte e Nick Milo discutem a passagem do uso simples para rotinas avançadas no Obsidian. A conversa equilibra clareza de método e liberdade na escrita.',
           completed: false,
         },
         {
@@ -169,7 +169,7 @@ export const obsidianCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('uoD6oURbRsc'),
           channelName: 'Tiago Forte',
           description:
-            'O episódio analisa estratégias para transformar anotações esparsas em projetos concretos. Dessa maneira, o cofre deixa de ser apenas arquivo e torna-se ferramenta produtiva.',
+            'O episódio mostra critérios para converter anotações soltas em entregas concretas. Com isso, o cofre apoia projetos em andamento em vez de acumular arquivos parados.',
           completed: false,
         },
         {
@@ -180,7 +180,7 @@ export const obsidianCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('PwUGO74DYJQ'),
           channelName: 'Tiago Forte',
           description:
-            'A análise diagnóstica revisa um cofre real em funcionamento. Por conseguinte, revelam-se ajustes simples capazes de melhorar a navegação e a recuperação de ideias.',
+            'Nick Milo revisa um cofre em uso real e aponta ajustes de estrutura. As recomendações facilitam a navegação e tornam a busca por ideias mais eficiente.',
           completed: false,
         },
       ],

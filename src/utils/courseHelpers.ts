@@ -21,6 +21,7 @@ const CATEGORY_LABELS: Record<CourseCategory, string> = {
   'inteligencia-artificial': 'Inteligência Artificial e Agentes',
   astropolitica: 'Astropolítica e Futurismo Espacial',
   'arquitetura-cad': 'Arquitetura, Desenho Técnico e Modelagem 3D',
+  'tickle-your-brain': 'Tickle Your Brain',
 };
 
 export function normalizeSearchText(text: string): string {

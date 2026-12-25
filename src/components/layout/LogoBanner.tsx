@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { ArrowRight, MapPin, Shield } from 'lucide-react';
+import { ArrowRight, MapPin } from 'lucide-react';
 import type { Course, HeroSlide, UserProfile } from '../../types';
 import { calculateUserXpSummary, formatUserHandle } from '../../utils';
 import { AmanoVectorCover, getAmanoVectorVariant } from '../course';
@@ -102,17 +102,17 @@ export const LogoBanner: React.FC<LogoBannerProps> = ({
                   <div className="relative z-10 h-full w-full flex flex-col justify-between p-5 sm:p-9 lg:p-12">
                     <div className="flex items-center justify-between gap-4">
                       <span className="text-xs font-medium tracking-wide text-[#dfba46]">
-                        Visão Geral · Meu Perfil
+                        Visão Geral · Perfil
                       </span>
                       <span className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[3px] border border-[#c9a227] bg-[#0a0a0c]/75 text-xs font-semibold text-[#f4f4f1] group-hover:bg-[#7f142b] transition-colors whitespace-nowrap">
-                        <span>Abrir Meu Perfil</span>
+                        <span>Abrir Perfil</span>
                         <ArrowRight className="w-3.5 h-3.5 text-[#dfba46]" />
                       </span>
                     </div>
 
-                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-end my-auto py-3">
-                      {/* Cópia ao vivo do cabeçalho de Meu Perfil */}
-                      <div className="lg:col-span-7 flex flex-col gap-3.5 min-w-0">
+                    <div className="max-w-3xl my-auto py-3">
+                      {/* Cópia ao vivo do cabeçalho de Perfil */}
+                      <div className="flex flex-col gap-3.5 min-w-0">
                         <div className="flex items-center gap-4">
                           <UserAvatar
                             src={profile.avatarUrl}
@@ -131,26 +131,14 @@ export const LogoBanner: React.FC<LogoBannerProps> = ({
                               </span>
                             </div>
 
-                            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-[#c8cdd6]">
-                              <span className="inline-flex items-center gap-1.5 text-[#dfba46] font-medium">
-                                <Shield className="w-3.5 h-3.5 shrink-0" />
-                                <span>
-                                  {userSummary.currentRank.title} · Nível{' '}
-                                  {userSummary.currentRank.level}
+                            {profile.address && (
+                              <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-[#c8cdd6]">
+                                <span className="inline-flex items-center gap-1">
+                                  <MapPin className="w-3.5 h-3.5 text-[#98a1b2] shrink-0" />
+                                  <span>{profile.address}</span>
                                 </span>
-                              </span>
-                              {profile.address && (
-                                <>
-                                  <span aria-hidden="true" className="text-[#4b5263]">
-                                    ·
-                                  </span>
-                                  <span className="inline-flex items-center gap-1">
-                                    <MapPin className="w-3.5 h-3.5 text-[#98a1b2] shrink-0" />
-                                    <span>{profile.address}</span>
-                                  </span>
-                                </>
-                              )}
-                            </div>
+                              </div>
+                            )}
                           </div>
                         </div>
 
@@ -184,64 +172,6 @@ export const LogoBanner: React.FC<LogoBannerProps> = ({
                               {userSummary.xp.toLocaleString('pt-BR')}
                             </span>
                             <span className="text-[#98a1b2]">XP</span>
-                          </div>
-                        </div>
-                      </div>
-
-                      {/* Painel compacto de evolução de patente (espelha a aba Visão Geral) */}
-                      <div className="lg:col-span-5 rounded-[3px] border border-[#333846] bg-[#14161c]/88 backdrop-blur-sm p-4 sm:p-5 space-y-3.5">
-                        <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-[#252933]">
-                          <div>
-                            <div className="text-[11px] text-[#98a1b2] tabular-nums">
-                              Patente {userSummary.currentRank.level} de 17
-                            </div>
-                            <div className="font-display text-lg font-bold text-[#f4f4f1]">
-                              {userSummary.currentRank.title}
-                            </div>
-                          </div>
-                          <div className="text-right tabular-nums">
-                            <div className="font-display text-lg font-bold text-[#dfba46]">
-                              {userSummary.xp.toLocaleString('pt-BR')} XP
-                            </div>
-                            <div className="text-[11px] text-[#98a1b2]">
-                              {userSummary.completedLessons}/{userSummary.totalLessons} aulas
-                            </div>
-                          </div>
-                        </div>
-
-                        <div className="space-y-1.5">
-                          <div className="flex items-center justify-between text-[11px]">
-                            <span className="text-[#c8cdd6]">
-                              {userSummary.nextRank
-                                ? `Próximo: ${userSummary.nextRank.title}`
-                                : 'Patente máxima alcançada'}
-                            </span>
-                            <span className="text-[#dfba46] font-semibold tabular-nums">
-                              {userSummary.progressToNextPercent}%
-                            </span>
-                          </div>
-                          <div className="h-2 w-full rounded-[2px] bg-[#0a0a0c] overflow-hidden border border-[#333846]">
-                            <div
-                              className="h-full bg-[#1d4ed8] transition-all duration-300"
-                              style={{ width: `${userSummary.progressToNextPercent}%` }}
-                            />
-                          </div>
-                        </div>
-
-                        <div className="space-y-1.5">
-                          <div className="flex items-center justify-between text-[11px]">
-                            <span className="text-[#c8cdd6]">
-                              Base até {userSummary.maxRank.title}
-                            </span>
-                            <span className="text-[#dfba46] font-semibold tabular-nums">
-                              {userSummary.progressToMaxPercent}%
-                            </span>
-                          </div>
-                          <div className="h-2 w-full rounded-[2px] bg-[#0a0a0c] overflow-hidden border border-[#333846]">
-                            <div
-                              className="h-full bg-[#c9a227] transition-all duration-300"
-                              style={{ width: `${userSummary.progressToMaxPercent}%` }}
-                            />
                           </div>
                         </div>
                       </div>

@@ -4,17 +4,17 @@ import { toYouTubeEmbedUrl } from './helpers';
 
 export const audiovisualIaCourse: Course = {
   id: 'audiovisual-voz-musica-ia',
-  title: 'IA para Áudio, Música e Audiovisual',
+  title: 'Áudio e Música com IA',
   category: 'audiovisual-ia',
   language: 'PT-BR / EN',
   imageUrl: ASSETS.covers.audiovisualIa,
   heroImageUrl: ASSETS.covers.audiovisualIa,
-  altText: 'Capa do curso IA para Áudio, Música e Audiovisual',
+  altText: 'Capa do curso Áudio e Música com IA',
   duration: '4h 10m',
   rating: 4.9,
   totalReviews: 193,
   description:
-    'Este curso percorre as principais etapas da criação sonora e audiovisual com inteligência artificial. Inicialmente, estudam-se voz e efeitos sonoros no ElevenLabs, vídeo no Sora e composição no Suno AI; em seguida, o módulo bônus analisa todas as faixas selecionadas do canal Arrodes JP, além das obras de MF Noctis.',
+    'Este curso aborda as etapas essenciais da produção sonora e audiovisual com inteligência artificial. A trilha inclui narração e efeitos no ElevenLabs, vídeo no Sora e música no Suno AI, seguidos por faixas de referência dos canais Arrodes JP e MF Noctis.',
   resources: [],
   modules: [
     {
@@ -30,7 +30,7 @@ export const audiovisualIaCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('yDTbAxJ3sKI'),
           channelName: 'Kevin Stratvert',
           description:
-            'A lição conduz o estudante desde o cadastro até a primeira narração profissional. Assim, demonstram-se ajustes de estabilidade, clareza e estilo vocal.',
+            'O tutorial acompanha o processo da criação da conta à primeira narração em áudio. Também explica os ajustes de estabilidade, clareza e estilo vocal.',
           completed: false,
         },
         {
@@ -41,7 +41,7 @@ export const audiovisualIaCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('6AvhJHQ6SqI'),
           channelName: 'Moe Lueker',
           description:
-            'Apresentam-se boas práticas de captação de amostras para clonagem vocal. Por conseguinte, alcança-se entonação natural e coerente em projetos narrativos.',
+            'A aula reúne cuidados essenciais para captar amostras usadas na clonagem de voz. Essas etapas resultam em entonação mais natural em projetos de narração.',
           completed: false,
         },
         {
@@ -52,7 +52,7 @@ export const audiovisualIaCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('zu5oRhejSr4'),
           channelName: 'AI2Play',
           description:
-            'Explora-se a geração de efeitos sonoros, ambiências e foley por meio de descrições textuais. Dessa maneira, enriquece-se a imersão de vídeos e podcasts.',
+            'O vídeo demonstra a criação de efeitos sonoros e ambiências a partir de descrições em texto. O recurso amplia o acabamento de vídeos e podcasts.',
           completed: false,
         },
         {
@@ -63,7 +63,7 @@ export const audiovisualIaCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('i8_Pz7sBp_M'),
           channelName: 'Kevin Stratvert',
           description:
-            'O guia demonstra como orientar enquadramento, iluminação e movimento de câmera no Sora. Com isso, obtêm-se sequências visuais mais consistentes e expressivas.',
+            'O guia mostra como definir enquadramento, iluminação e movimento de câmera no Sora. Com instruções precisas, as sequências ganham maior coerência visual.',
           completed: false,
         },
         {
@@ -74,7 +74,7 @@ export const audiovisualIaCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('MI6vwl_ZHN8'),
           channelName: 'Simon Crowe',
           description:
-            'Introduz-se a geração de faixas completas e a exportação de stems independentes. Logo, o aluno conquista maior controle durante a edição musical.',
+            'A aula introduz a geração de faixas completas e a exportação de stems separados. Esse processo oferece maior controle na edição e na mixagem final.',
           completed: false,
         },
         {
@@ -85,7 +85,7 @@ export const audiovisualIaCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('YWBy8Lhizlw'),
           channelName: 'Phylux Express',
           description:
-            'Abordam-se a marcação de versos, refrões e pontes instrumentais. Ademais, esclarecem-se os parâmetros essenciais relacionados ao licenciamento comercial.',
+            'O vídeo explica como organizar versos, refrões e trechos instrumentais nas instruções. Também esclarece as regras básicas de uso comercial das faixas geradas.',
           completed: false,
         },
         {
@@ -96,7 +96,7 @@ export const audiovisualIaCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('Qf6vt4tF5Zo'),
           channelName: 'AI With TechZnap',
           description:
-            'Examinam-se técnicas refinadas para combinação de timbres e progressão dinâmica. Assim, garante-se maior coesão estética entre diferentes faixas de um álbum.',
+            'A aula trata da combinação de timbres e da variação de intensidade ao longo da música. A técnica favorece a unidade estética entre faixas de um mesmo projeto.',
           completed: false,
         },
       ],
@@ -115,7 +115,7 @@ export const audiovisualIaCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('QsDs2Lk_Zws'),
           channelName: 'Arrodes JP',
           description:
-            'A faixa evidencia narrativa musical e atmosfera temática apurada. Por meio dela, observa-se como a letra orienta o clima instrumental.',
+            'A faixa articula letra narrativa e clima instrumental bem definido. O exemplo mostra como o texto pode orientar a escolha de arranjo e timbre.',
           completed: false,
         },
         {
@@ -126,7 +126,7 @@ export const audiovisualIaCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('DTQdn-uXRN4'),
           channelName: 'Arrodes JP',
           description:
-            'Destacam-se a cadência rítmica e o arranjo coral dramático. Desse modo, percebe-se a construção gradual de tensão ao longo da obra.',
+            'A composição apoia-se em ritmo marcado e arranjo coral dramático. A progressão constrói tensão gradual do início ao desfecho.',
           completed: false,
         },
         {
@@ -137,7 +137,7 @@ export const audiovisualIaCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('Tv52qZ51QwU'),
           channelName: 'Arrodes JP',
           description:
-            'Em registro mais leve e irônico, a composição mostra versatilidade estilística. Assim, evidencia-se que a IA também comporta humor e contraste tonal.',
+            'A música adota tom leve e irônico para explorar outro registro estilístico. O resultado demonstra que ferramentas de IA também atendem a propostas de humor.',
           completed: false,
         },
         {
@@ -148,7 +148,7 @@ export const audiovisualIaCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('k9GcOxixTwA'),
           channelName: 'Arrodes JP',
           description:
-            'A percussão vigorosa e a ambiência orquestral sustentam um caráter épico. Portanto, trata-se de excelente referência para trilhas de confronto.',
+            'A percussão forte e a base orquestral sustentam um caráter épico. A faixa serve como boa referência para trilhas de ação e confronto.',
           completed: false,
         },
         {
@@ -159,7 +159,7 @@ export const audiovisualIaCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('AEmHi7-jXjI'),
           channelName: 'Arrodes JP',
           description:
-            'A obra articula imponência melódica e progressão narrativa ligada ao personagem. Desse modo, exemplifica-se a caracterização sonora de figuras históricas ou ficcionais.',
+            'O arranjo une melodia solene e narrativa ligada à trajetória do personagem. Assim, ilustra a criação de identidade sonora para figuras ficcionais.',
           completed: false,
         },
         {
@@ -170,7 +170,7 @@ export const audiovisualIaCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('pGN2Tm6r0Vo'),
           channelName: 'Arrodes JP',
           description:
-            'O arranjo equilibra mistério, solenidade e reviravoltas rítmicas. Logo, o estudante observa como camadas sonoras reforçam a dualidade da letra.',
+            'A faixa alterna mistério, solenidade e mudanças sutis de andamento. O estudante observa como as camadas sonoras acompanham a dualidade da letra.',
           completed: false,
         },
         {
@@ -181,7 +181,7 @@ export const audiovisualIaCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('R60Zsky83wg'),
           channelName: 'Arrodes JP',
           description:
-            'Com estética grandiosa e coral denso, a composição encerra o ciclo de estudos do canal Arrodes JP. Assim, sintetizam-se as técnicas de direção musical aplicadas ao longo do módulo.',
+            'Com coral denso e escala ampla, a obra encerra a seleção do canal Arrodes JP. Ela sintetiza os recursos de direção musical presentes no módulo.',
           completed: false,
         },
         {
@@ -192,7 +192,7 @@ export const audiovisualIaCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('8jWc6gCFi6Y'),
           channelName: 'MF Noctis',
           description:
-            'A faixa privilegia minimalismo solene e desenho vocal etéreo. Por conseguinte, ilustra bem o uso econômico de instrumentos para gerar impacto.',
+            'A faixa privilegia arranjo contido e voz suave para criar atmosfera própria. O exemplo mostra o impacto obtido com poucos elementos bem posicionados.',
           completed: false,
         },
         {
@@ -203,7 +203,7 @@ export const audiovisualIaCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('h_pkLaojcxE'),
           channelName: 'MF Noctis',
           description:
-            'Por fim, apresenta-se uma referência de escala ampla e harmonia majestosa. Desse modo, conclui-se o panorama de possibilidades estéticas da música gerada com IA.',
+            'A última obra apresenta harmonia aberta e sonoridade majestosa. O encerramento amplia o repertório estético disponível na produção musical com IA.',
           completed: false,
         },
       ],

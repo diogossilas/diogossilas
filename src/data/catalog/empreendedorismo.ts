@@ -4,17 +4,17 @@ import { toYouTubeEmbedUrl } from './helpers';
 
 export const empreendedorismoCourse: Course = {
   id: 'empreendedorismo-marketing-gestao-empresas',
-  title: 'Empreendedorismo, Marketing e Gestão de Empresas',
+  title: 'Marketing e Gestão de Empresas',
   category: 'empreendedorismo',
   language: 'PT-BR / EN',
   imageUrl: ASSETS.covers.empreendedorismo,
   heroImageUrl: ASSETS.heroSlides.negocios,
-  altText: 'Capa do curso Empreendedorismo, Marketing e Gestão de Empresas',
+  altText: 'Capa do curso Marketing e Gestão de Empresas',
   duration: '12h 10m',
   rating: 4.9,
   totalReviews: 184,
   description:
-    'Este curso reúne fundamentos práticos de empreendedorismo digital, marketing de escala e gestão enxuta apoiada por inteligência artificial. Em primeiro lugar, estudam-se operações e automação com Alan Nicolas e Otávio Passos; em seguida, ampliam-se as referências com aulas de Bruno Picinini, Alex Hormozi e Stanford / Y Combinator.',
+    'Este curso reúne fundamentos de empreendedorismo digital, marketing e gestão apoiada por inteligência artificial. A trilha combina aulas sobre operação e automação com referências de Bruno Picinini, Alex Hormozi e Stanford.',
   resources: [],
   modules: [
     {
@@ -30,7 +30,7 @@ export const empreendedorismoCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('BkCpwAu85k8'),
           channelName: 'Felipe Gobbi & Alan Nicolas',
           description:
-            'A aula examina como estruturar produtos e serviços escaláveis. Assim, demonstra-se de modo concreto a alavancagem operacional obtida por meio da inteligência artificial.',
+            'A aula examina como estruturar produtos e serviços com potencial de escala. O exemplo mostra de forma concreta o ganho operacional obtido com inteligência artificial.',
           completed: false,
         },
         {
@@ -41,7 +41,7 @@ export const empreendedorismoCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('zT5sCVP8NdM'),
           channelName: 'Academia Lendária',
           description:
-            'Mapeiam-se cinco modelos de receita enxutos e de baixa fricção. Desse modo, o estudante avalia qual estrutura melhor se ajusta aos seus recursos atuais.',
+            'O vídeo compara cinco modelos de receita enxutos e de baixa barreira de entrada. Assim, o aluno avalia qual formato se ajusta melhor aos recursos disponíveis.',
           completed: false,
         },
         {
@@ -52,7 +52,7 @@ export const empreendedorismoCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('dVo1tlWaZ5s'),
           channelName: 'Otávio Passos · Kiwicast',
           description:
-            'Trata-se de um estudo de caso aprofundado sobre aquisição e retenção. Por conseguinte, destacam-se funis de conversão, ofertas consistentes e indicadores essenciais de crescimento.',
+            'Otávio Passos analisa um caso real de aquisição e retenção no mercado digital. A conversa detalha funis de venda, construção de oferta e métricas de crescimento.',
           completed: false,
         },
         {
@@ -63,7 +63,7 @@ export const empreendedorismoCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('OIHYA_xXyuY'),
           channelName: 'Alan Nicolas',
           description:
-            'O conteúdo aborda o desenho de fluxos para redação persuasiva, pesquisa de mercado e distribuição. Dessa forma, sistemas especializados ampliam a produtividade da equipe.',
+            'A aula mostra como organizar fluxos para redação, pesquisa de mercado e distribuição de conteúdo. Esse arranjo amplia a capacidade de entrega da equipe.',
           completed: false,
         },
         {
@@ -74,7 +74,7 @@ export const empreendedorismoCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('x8Qyp0us3yM'),
           channelName: 'Alan Nicolas',
           description:
-            'Examinam-se princípios de automação voltados a vendas e atendimento ao cliente. Com isso, reduzem-se gargalos operacionais ao mesmo tempo em que se preserva a margem.',
+            'O vídeo trata da automação aplicada a vendas e atendimento ao cliente. A abordagem reduz gargalos na rotina comercial e ajuda a preservar a margem do negócio.',
           completed: false,
         },
         {
@@ -85,7 +85,7 @@ export const empreendedorismoCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('xSwWjoo8C5Y'),
           channelName: 'Alan Nicolas',
           description:
-            'A exposição concentra-se na documentação de processos e na divisão clara de atribuições. Logo, torna-se viável orquestrar assistentes digitais em operações de alto volume.',
+            'Alan Nicolas destaca a documentação de processos e a divisão clara de tarefas. Essa base permite coordenar assistentes digitais em operações com grande volume.',
           completed: false,
         },
         {
@@ -96,7 +96,7 @@ export const empreendedorismoCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('hn1YCG9ZK9o'),
           channelName: 'Alan Nicolas',
           description:
-            'Apresenta-se um método gradual para superar protótipos isolados. Por meio dele, constroem-se rotinas repetíveis, bem documentadas e integradas à estratégia empresarial.',
+            'A aula apresenta um percurso gradual para ir além de testes isolados. O método orienta a criação de rotinas repetíveis e integradas à estratégia da empresa.',
           completed: false,
         },
         {
@@ -107,7 +107,7 @@ export const empreendedorismoCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('D_B7cZap7aU'),
           channelName: 'Alan Nicolas',
           description:
-            'O vídeo compara, de maneira objetiva, diferentes modelos de linguagem sob a ótica executiva. Assim, facilita-se a escolha da ferramenta mais adequada a cada demanda.',
+            'O vídeo compara modelos de linguagem a partir de critérios objetivos de gestão. A análise facilita a escolha da ferramenta mais adequada a cada demanda.',
           completed: false,
         },
         {
@@ -118,7 +118,7 @@ export const empreendedorismoCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('7CClWrGvKNY'),
           channelName: 'Alan Nicolas',
           description:
-            'Discutem-se práticas indispensáveis de segurança e proteção de dados corporativos. Ademais, destacam-se critérios de auditoria para mitigar riscos em projetos automatizados.',
+            'A exposição aborda cuidados básicos de segurança e proteção de dados corporativos. Também indica critérios de revisão para reduzir riscos em processos automatizados.',
           completed: false,
         },
         {
@@ -129,7 +129,7 @@ export const empreendedorismoCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('CBYhVcO4WgI'),
           channelName: 'Y Combinator · Sam Altman',
           description:
-            'Nesta aula inaugural da série CS183F de Stanford, analisam-se os pilares de uma startup: ideia, produto, equipe e execução. Desse modo, estabelecem-se bases sólidas para empresas escaláveis.',
+            'A aula inaugural do curso CS183F examina os quatro pilares de uma startup: ideia, produto, equipe e execução. O conteúdo oferece base sólida para empresas em estágio inicial.',
           completed: false,
         },
       ],
@@ -147,7 +147,7 @@ export const empreendedorismoCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('1VDcke66TRE'),
           channelName: 'Bruno Picinini',
           description:
-            'Bruno Picinini expõe como estruturar comandos precisos voltados ao mercado digital. Por conseguinte, o profissional aplica a inteligência artificial de maneira sistemática na criação de ativos comerciais.',
+            'Bruno Picinini mostra como redigir comandos precisos voltados ao marketing digital. Essa técnica ajuda a produzir ativos comerciais com maior consistência.',
           completed: false,
         },
         {
@@ -158,7 +158,7 @@ export const empreendedorismoCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('AqzF_M2mM04'),
           channelName: 'Bruno Picinini',
           description:
-            'A lição analisa ajustes diretos em roteiros e páginas de apresentação de oferta. Dessa maneira, amplia-se a clareza da mensagem e eleva-se a taxa de conversão.',
+            'A aula analisa ajustes objetivos em roteiros e páginas de apresentação de oferta. As mudanças reforçam a clareza da proposta e favorecem a conversão.',
           completed: false,
         },
         {
@@ -169,7 +169,7 @@ export const empreendedorismoCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('fj5uxdv_j5Y'),
           channelName: 'Alex Hormozi',
           description:
-            'De forma concisa, Alex Hormozi sintetiza princípios de geração de valor, precificação e aquisição de clientes. Assim, oferece um mapa mental claro para decisões comerciais.',
+            'Alex Hormozi resume princípios de geração de valor, precificação e aquisição de clientes. O vídeo serve como síntese direta para apoiar decisões comerciais.',
           completed: false,
         },
         {
@@ -180,7 +180,7 @@ export const empreendedorismoCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('AN2KpRBsmRY'),
           channelName: 'Alex Hormozi',
           description:
-            'Nesta aula extensa, descreve-se passo a passo a construção de um negócio sustentável desde os primeiros clientes até a expansão estruturada. Ademais, abordam-se erros recorrentes de gestão.',
+            'A aula descreve as etapas de construção de um negócio dos primeiros clientes à expansão organizada. Também aponta erros recorrentes que comprometem o crescimento.',
           completed: false,
         },
         {
@@ -191,7 +191,7 @@ export const empreendedorismoCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('VBoRLJimVzc'),
           channelName: 'Alex Hormozi',
           description:
-            'A apresentação examina o ciclo emocional enfrentado por empreendedores durante a validação de ideias. Por fim, propõe critérios práticos para manter a consistência na execução.',
+            'O vídeo descreve o ciclo enfrentado por empreendedores durante a validação de novas ideias. Ao final, propõe critérios objetivos para sustentar a execução.',
           completed: false,
         },
       ],

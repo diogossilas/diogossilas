@@ -4,17 +4,17 @@ import { toYouTubeEmbedUrl } from './helpers';
 
 export const inteligenciaArtificialCourse: Course = {
   id: 'inteligencia-artificial-modelos-agentes',
-  title: 'Inteligência Artificial: Fundamentos e Agentes',
+  title: 'Inteligência Artificial e Agentes',
   category: 'inteligencia-artificial',
   language: 'EN',
   imageUrl: ASSETS.covers.inteligenciaArtificial,
   heroImageUrl: ASSETS.covers.inteligenciaArtificial,
-  altText: 'Capa do curso Inteligência Artificial: Fundamentos e Agentes',
+  altText: 'Capa do curso Inteligência Artificial e Agentes',
   duration: '19h 55m',
   rating: 5.0,
   totalReviews: 234,
   description:
-    'Este curso abrange desde os fundamentos matemáticos de redes neurais e arquiteturas Transformer até o desenvolvimento de agentes autônomos em produção. Além das aulas clássicas de 3Blue1Brown e Andrej Karpathy, incorporam-se exposições de Andrew Ng (Stanford) e Lex Fridman (MIT), bem como oficinas da Anthropic, do Google e de automação com n8n.',
+    'Este curso percorre dos fundamentos matemáticos de redes neurais e Transformers à construção de agentes autônomos em produção. A trilha reúne aulas de 3Blue1Brown, Andrej Karpathy, Andrew Ng e Lex Fridman, além de oficinas da Anthropic, do Google e de automação com n8n.',
   resources: [],
   modules: [
     {
@@ -30,7 +30,7 @@ export const inteligenciaArtificialCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('aircAruvnKk'),
           channelName: '3Blue1Brown',
           description:
-            'A exposição oferece intuição visual clara sobre neurônios, pesos, vieses e descida do gradiente. Assim, prepara-se a base para compreender modelos profundos.',
+            'A aula oferece intuição visual sobre neurônios, pesos, vieses e descida do gradiente. Esse repertório prepara a base necessária para entender redes profundas.',
           completed: false,
         },
         {
@@ -41,7 +41,7 @@ export const inteligenciaArtificialCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('wjZofJX0v4M'),
           channelName: '3Blue1Brown',
           description:
-            'Apresentam-se tokens, embeddings e a arquitetura Transformer. Por conseguinte, torna-se compreensível o funcionamento interno dos grandes modelos de linguagem.',
+            'O vídeo apresenta tokens, embeddings e a estrutura geral da arquitetura Transformer. A explicação visual esclarece como operam os grandes modelos de linguagem.',
           completed: false,
         },
         {
@@ -52,7 +52,7 @@ export const inteligenciaArtificialCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('eMlx5fFNoYc'),
           channelName: '3Blue1Brown',
           description:
-            'As matrizes query, key e value são explicadas passo a passo. Dessa maneira, o estudante visualiza com precisão o mecanismo de atenção múltipla.',
+            'A apresentação explica as matrizes query, key e value etapa por etapa. Com isso, o estudante acompanha com precisão o funcionamento do mecanismo de atenção.',
           completed: false,
         },
         {
@@ -63,7 +63,7 @@ export const inteligenciaArtificialCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('zjkBMFhNj_g'),
           channelName: 'Andrej Karpathy',
           description:
-            'Andrej Karpathy traça um panorama completo de pré-treinamento, ajuste fino e alinhamento. Ademais, introduz o uso de ferramentas externas por modelos de linguagem.',
+            'Andrej Karpathy traça um panorama de pré-treinamento, ajuste fino e alinhamento de modelos. A palestra também introduz a integração de LLMs com ferramentas externas.',
           completed: false,
         },
         {
@@ -74,7 +74,7 @@ export const inteligenciaArtificialCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('EWvNQjAaOHw'),
           channelName: 'Andrej Karpathy',
           description:
-            'Trata-se de um guia prático abrangente sobre janelas de contexto, pesquisa fundamentada e execução de código. Logo, facilita-se a aplicação cotidiana dessas ferramentas.',
+            'O guia direto explica o uso de janelas de contexto, pesquisa fundamentada e execução de código. As demonstrações orientam a aplicação desses modelos no trabalho diário.',
           completed: false,
         },
         {
@@ -85,7 +85,7 @@ export const inteligenciaArtificialCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('7xTGNNLPyMI'),
           channelName: 'Andrej Karpathy',
           description:
-            'A aula aprofunda tokenização, pós-treinamento e aprendizado por reforço. Desse modo, elucida-se o processo que sustenta o raciocínio em modelos modernos.',
+            'A aula aprofunda tokenização, pós-treinamento e aprendizado por reforço. O percurso detalha as etapas que sustentam o raciocínio em modelos recentes.',
           completed: false,
         },
         {
@@ -96,7 +96,7 @@ export const inteligenciaArtificialCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('bZQun8Y4L2A'),
           channelName: 'Microsoft Developer · Andrej Karpathy',
           description:
-            'O keynote percorre todas as etapas do treinamento até o RLHF. Por fim, propõe modelos mentais eficazes para a formulação de instruções.',
+            'A apresentação percorre o ciclo completo de treinamento até o ajuste por feedback humano. Ao final, propõe critérios objetivos para redigir instruções mais eficazes.',
           completed: false,
         },
         {
@@ -107,7 +107,7 @@ export const inteligenciaArtificialCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('kCc8FmEb1nY'),
           channelName: 'Andrej Karpathy',
           description:
-            'Constrói-se, em PyTorch, um modelo GPT funcional a partir do zero. Com isso, a teoria estudada anteriormente ganha expressão concreta em código.',
+            'Andrej Karpathy constrói um modelo GPT funcional do zero em PyTorch. O exercício transforma os conceitos teóricos do módulo em código executável.',
           completed: false,
         },
         {
@@ -118,7 +118,7 @@ export const inteligenciaArtificialCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('VMj-3S1tku0'),
           channelName: 'Andrej Karpathy',
           description:
-            'A retropropagação e a diferenciação automática são implementadas em Python. Dessa forma, consolida-se a base algébrica essencial do aprendizado profundo.',
+            'A aula implementa retropropagação e diferenciação automática diretamente em Python. O exercício consolida o entendimento algébrico do aprendizado profundo.',
           completed: false,
         },
         {
@@ -129,7 +129,7 @@ export const inteligenciaArtificialCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('UzxYlbK2c7E'),
           channelName: 'Stanford · Andrew Ng',
           description:
-            'Andrew Ng inaugura o clássico curso CS229 definindo aprendizado supervisionado e não supervisionado. Assim, estabelece-se rigor conceitual complementar às aulas de Karpathy.',
+            'Andrew Ng abre o curso CS229 com as definições de aprendizado supervisionado e não supervisionado. A aula acrescenta rigor acadêmico ao estudo dos modelos modernos.',
           completed: false,
         },
         {
@@ -140,7 +140,7 @@ export const inteligenciaArtificialCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('OIoG-1gBMBw'),
           channelName: 'MIT · Lex Fridman',
           description:
-            'Lex Fridman apresenta uma visão panorâmica do aprendizado profundo e de suas aplicações em visão e linguagem. Por conseguinte, ampliam-se as referências acadêmicas do módulo.',
+            'Lex Fridman apresenta uma visão geral do aprendizado profundo em visão computacional e linguagem. A palestra amplia as referências universitárias reunidas no módulo.',
           completed: false,
         },
       ],
@@ -158,7 +158,7 @@ export const inteligenciaArtificialCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('0aXXIYtSIAQ'),
           channelName: 'Hyperautomation Labs',
           description:
-            'Examina-se, de modo visual, a arquitetura de ciclos de raciocínio e saídas estruturadas. Além disso, abordam-se chamadas seguras a APIs externas.',
+            'O vídeo descreve ciclos de raciocínio e geração de saídas estruturadas em modelos de linguagem. Também mostra como realizar chamadas seguras a APIs externas.',
           completed: false,
         },
         {
@@ -169,7 +169,7 @@ export const inteligenciaArtificialCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('ysPbXH0LpIE'),
           channelName: 'Anthropic',
           description:
-            'A oficina oficial demonstra estruturação em XML, exemplos orientadores e avaliação sistemática. Desse modo, aprimora-se a confiabilidade das respostas geradas.',
+            'A oficina oficial ensina a organizar instruções em XML, incluir exemplos e avaliar resultados. Esse método aumenta a previsibilidade das respostas do modelo.',
           completed: false,
         },
         {
@@ -180,7 +180,7 @@ export const inteligenciaArtificialCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('W5vC905Z9Zs'),
           channelName: 'AI Guide',
           description:
-            'O guia percorre recursos centrais do Claude, como Projects e Artifacts. Portanto, facilita a adoção organizada em fluxos de estudo e trabalho.',
+            'O guia percorre os recursos centrais do Claude, com foco em Projects e Artifacts. As demonstrações facilitam o uso organizado do sistema em estudos e tarefas.',
           completed: false,
         },
         {
@@ -191,7 +191,7 @@ export const inteligenciaArtificialCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('PDMcpthR88U'),
           channelName: 'Kevin Stratvert',
           description:
-            'Apresentam-se aplicações multimodais envolvendo texto, documentos e imagens. Assim, integra-se o uso de IA às rotinas de produtividade digital.',
+            'O tutorial explora recursos multimodais aplicados a texto, documentos e imagens. O vídeo mostra como integrar o Gemini à rotina digital de produtividade.',
           completed: false,
         },
         {
@@ -202,7 +202,7 @@ export const inteligenciaArtificialCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('s-Mc26Ytz10'),
           channelName: "Teacher's Tech",
           description:
-            'Introduz-se a programação assistida por agentes diretamente no terminal. Com isso, o estudante acompanha a criação gradual de uma primeira aplicação.',
+            'A aula introduz a programação apoiada por agentes no terminal. O estudante acompanha cada etapa da criação de uma primeira aplicação funcional.',
           completed: false,
         },
         {
@@ -213,7 +213,7 @@ export const inteligenciaArtificialCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('zJ5b712oai0'),
           channelName: 'Anthropic',
           description:
-            'A demonstração detalha padrões avançados, memória em CLAUDE.md e atalhos de produtividade. Por conseguinte, consolida-se o uso confiável do agente em projetos reais.',
+            'A demonstração detalha padrões avançados, memória em CLAUDE.md e atalhos de produtividade. Esse conjunto apoia o uso consistente do agente em projetos reais.',
           completed: false,
         },
         {
@@ -224,7 +224,7 @@ export const inteligenciaArtificialCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('A6yWYh_yckQ'),
           channelName: 'ChapFrame',
           description:
-            'Sintetizam-se padrões arquiteturais essenciais, como encadeamento, roteamento e paralelização. Logo, torna-se mais simples escolher a arquitetura adequada a cada problema.',
+            'O vídeo resume padrões de arquitetura como encadeamento, roteamento e paralelização. A síntese ajuda a escolher a estrutura compatível com cada problema.',
           completed: false,
         },
         {
@@ -235,7 +235,7 @@ export const inteligenciaArtificialCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('D7_ipDqhtwk'),
           channelName: 'AI Engineer',
           description:
-            'Nesta palestra do AI Engineer Summit, compartilham-se lições práticas de agentes em produção. Ademais, enfatiza-se a simplicidade como princípio de engenharia.',
+            'Barry Zhang compartilha aprendizados reais sobre agentes em ambiente de produção. A palestra defende a simplicidade como critério central de projeto.',
           completed: false,
         },
         {
@@ -246,7 +246,7 @@ export const inteligenciaArtificialCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('CWxoDT05ED0'),
           channelName: 'Metics Media',
           description:
-            'Por fim, constrói-se uma esteira de automação conectando webhooks, bancos de dados e agentes inteligentes. Desse modo, unem-se teoria e aplicação empresarial.',
+            'O tutorial monta uma esteira de automação ligando webhooks, bancos de dados e agentes inteligentes. A aula encerra o curso com uma aplicação voltada a operações reais.',
           completed: false,
         },
       ],

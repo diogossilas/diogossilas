@@ -6,7 +6,8 @@ export type CourseCategory =
   | 'audiovisual-ia'
   | 'inteligencia-artificial'
   | 'astropolitica'
-  | 'arquitetura-cad';
+  | 'arquitetura-cad'
+  | 'tickle-your-brain';
 
 export interface CourseSectionConfig {
   id: string;

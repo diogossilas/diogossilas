@@ -1,13 +1,15 @@
 import React, { Suspense, useState, useMemo, useRef, useEffect } from 'react';
 import { useCourses, useProfile, useNotifications } from './hooks';
+import { VideoPlayerProvider, useVideoPlayer } from './context';
 import { HomePage } from './pages/HomePage';
 import { PageLoader } from './components/shared';
+import { PersistentVideoHost } from './components/video';
 
 const CoursePage = React.lazy(() => import('./pages/CoursePage'));
 const RankingPage = React.lazy(() => import('./pages/RankingPage'));
 const ProfilePage = React.lazy(() => import('./pages/ProfilePage'));
 
-export default function App() {
+function AppContent() {
   const {
     courses,
     selectedCourse,
@@ -27,6 +29,12 @@ export default function App() {
     markAsRead,
     markAllAsRead,
   } = useNotifications();
+
+  const {
+    handleLeaveCoursePage,
+    prepareForCourseNavigation,
+    prepareForRedock,
+  } = useVideoPlayer();
 
   const [activeOverlayPage, setActiveOverlayPage] = useState<
     'none' | 'ranking' | 'profile'
@@ -77,6 +85,10 @@ export default function App() {
     const courseToReturn = selectedCourse?.id || lastCourseIdRef.current;
     const wasInCourse = Boolean(selectedCourse);
 
+    if (wasInCourse) {
+      handleLeaveCoursePage();
+    }
+
     setActiveOverlayPage('none');
     clearSelectedCourse();
 
@@ -107,18 +119,33 @@ export default function App() {
   };
 
   const handleRankingClick = () => {
+    if (selectedCourse) {
+      handleLeaveCoursePage();
+    }
     clearSelectedCourse();
     setActiveOverlayPage('ranking');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const handleProfileClick = () => {
+    if (selectedCourse) {
+      handleLeaveCoursePage();
+    }
     clearSelectedCourse();
     setActiveOverlayPage('profile');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const handleSelectCourse = (courseId: string, lessonId?: string) => {
+    prepareForCourseNavigation();
+    lastCourseIdRef.current = courseId;
+    setActiveOverlayPage('none');
+    selectCourse(courseId, lessonId);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleReturnToFloatingLesson = (courseId: string, lessonId: string) => {
+    prepareForRedock();
     lastCourseIdRef.current = courseId;
     setActiveOverlayPage('none');
     selectCourse(courseId, lessonId);
@@ -126,6 +153,7 @@ export default function App() {
   };
 
   const handleAdvanceToNextCourse = () => {
+    prepareForCourseNavigation();
     if (nextCourseInGroup) {
       lastCourseIdRef.current = nextCourseInGroup.id;
       selectCourse(nextCourseInGroup.id);
@@ -162,9 +190,11 @@ export default function App() {
     }
   };
 
+  let activeView: React.ReactNode;
+
   if (activeOverlayPage === 'ranking') {
-    return (
-      <Suspense fallback={<PageLoader label="Carregando Ranking..." />}>
+    activeView = (
+      <Suspense fallback={<PageLoader label="Carregando página" />}>
         <RankingPage
           profile={profile}
           allCourses={courses}
@@ -182,11 +212,9 @@ export default function App() {
         />
       </Suspense>
     );
-  }
-
-  if (activeOverlayPage === 'profile') {
-    return (
-      <Suspense fallback={<PageLoader label="Carregando Perfil..." />}>
+  } else if (activeOverlayPage === 'profile') {
+    activeView = (
+      <Suspense fallback={<PageLoader label="Carregando página" />}>
         <ProfilePage
           profile={profile}
           allCourses={courses}
@@ -206,11 +234,9 @@ export default function App() {
         />
       </Suspense>
     );
-  }
-
-  if (selectedCourse) {
-    return (
-      <Suspense fallback={<PageLoader label="Carregando curso..." />}>
+  } else if (selectedCourse) {
+    activeView = (
+      <Suspense fallback={<PageLoader label="Carregando página" />}>
         <CoursePage
           course={selectedCourse}
           initialLessonId={selectedLessonId}
@@ -235,27 +261,42 @@ export default function App() {
         />
       </Suspense>
     );
+  } else {
+    activeView = (
+      <HomePage
+        allCourses={courses}
+        profile={profile}
+        themePrefs={themePrefs}
+        notifications={notifications}
+        unreadCount={unreadCount}
+        searchQuery={searchQuery}
+        setSearchQuery={setSearchQuery}
+        highlightedCourseId={highlightedCourseId}
+        onMarkNotificationRead={markAsRead}
+        onMarkAllNotificationsRead={markAllAsRead}
+        onSelectSearchResult={handleSelectCourse}
+        onHomeClick={handleHomeClick}
+        onAboutClick={handleAboutClick}
+        onCoursesClick={handleCoursesClick}
+        onRankingClick={handleRankingClick}
+        onProfileClick={handleProfileClick}
+        onSelectCourse={handleSelectCourse}
+      />
+    );
   }
 
   return (
-    <HomePage
-      allCourses={courses}
-      profile={profile}
-      themePrefs={themePrefs}
-      notifications={notifications}
-      unreadCount={unreadCount}
-      searchQuery={searchQuery}
-      setSearchQuery={setSearchQuery}
-      highlightedCourseId={highlightedCourseId}
-      onMarkNotificationRead={markAsRead}
-      onMarkAllNotificationsRead={markAllAsRead}
-      onSelectSearchResult={handleSelectCourse}
-      onHomeClick={handleHomeClick}
-      onAboutClick={handleAboutClick}
-      onCoursesClick={handleCoursesClick}
-      onRankingClick={handleRankingClick}
-      onProfileClick={handleProfileClick}
-      onSelectCourse={handleSelectCourse}
-    />
+    <>
+      {activeView}
+      <PersistentVideoHost onReturnToLesson={handleReturnToFloatingLesson} />
+    </>
+  );
+}
+
+export default function App() {
+  return (
+    <VideoPlayerProvider>
+      <AppContent />
+    </VideoPlayerProvider>
   );
 }

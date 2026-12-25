@@ -4,17 +4,17 @@ import { toYouTubeEmbedUrl } from './helpers';
 
 export const aeroespacialCourse: Course = {
   id: 'engenharia-aeroespacial-propulsao',
-  title: 'Engenharia Aeroespacial, Propulsão e Mecha',
+  title: 'Engenharia Aeroespacial',
   category: 'aeroespacial',
   language: 'PT-BR / EN',
   imageUrl: ASSETS.covers.aeroespacial,
   heroImageUrl: ASSETS.heroSlides.aeroespacial,
-  altText: 'Capa do curso Engenharia Aeroespacial, Propulsão e Mecha',
-  duration: '29h 15m',
+  altText: 'Capa do curso Engenharia Aeroespacial',
+  duration: '38h 40m',
   rating: 5.0,
   totalReviews: 248,
   description:
-    'Este curso inicia-se com as faixas oficiais de Mobile Suit Gundam: Hathaway e avança para a introdução à exploração espacial. Em seguida, aprofunda engenharia de sistemas no MIT, motores de foguete, missões da SpaceX, palestras da ESA e da The Planetary Society, além de um módulo dedicado ao desenho técnico e à modelagem arquitetônica em AutoCAD e Blender.',
+    'Este curso abre com as trilhas de Mobile Suit Gundam: Hathaway e avança para os fundamentos da exploração espacial. A programação reúne engenharia de sistemas no MIT, motores de foguete, voos da SpaceX, palestras da ESA e da The Planetary Society, desenho técnico em AutoCAD e Blender e um módulo de defesa espacial com Isaac Arthur e Professor HOC.',
   resources: [],
   modules: [
     {
@@ -30,7 +30,7 @@ export const aeroespacialCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('OTttxLeOdYA'),
           channelName: 'GUNDAM CHANNEL INTL',
           description:
-            'A abertura do curso dá-se com a versão internacional de encerramento de Mobile Suit Gundam: Hathaway. Assim, estabelece-se desde o primeiro instante a atmosfera estética e orbital do percurso.',
+            'A primeira faixa apresenta a versão internacional do encerramento de Mobile Suit Gundam: Hathaway. O vídeo abre o curso definindo o tema visual e espacial da trilha.',
           completed: false,
         },
         {
@@ -41,7 +41,7 @@ export const aeroespacialCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('9AVujlNBFbs'),
           channelName: 'Universal Music Japan International',
           description:
-            'Na segunda faixa inaugural, apresenta-se a versão oficial de Hathaway em parceria com a banda Guns N’ Roses. Desse modo, conclui-se o preâmbulo sonoro que antecede a introdução espacial.',
+            'A segunda abertura traz a versão oficial de Hathaway interpretada por Guns N’ Roses. O trecho completa a introdução antes das aulas técnicas de exploração espacial.',
           completed: false,
         },
         {
@@ -52,7 +52,7 @@ export const aeroespacialCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('veEEG6boAZY'),
           channelName: 'Em Poucas Palavras – Kurzgesagt',
           description:
-            'A exposição introduz, em português, o potencial econômico da mineração de asteroides. Por conseguinte, evidencia-se como a exploração orbital pode reduzir a dependência de recursos terrestres.',
+            'O vídeo apresenta em português o potencial econômico da mineração de asteroides. A explicação mostra como recursos orbitais podem ampliar a capacidade industrial humana.',
           completed: false,
         },
         {
@@ -63,7 +63,7 @@ export const aeroespacialCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('T8aeudInStw'),
           channelName: 'Em Poucas Palavras – Kurzgesagt',
           description:
-            'Analisam-se os desafios físicos, energéticos e biológicos de estabelecer presença humana permanente em Marte. Assim, compreendem-se os limites práticos da colonização interplanetária.',
+            'A aula avalia os obstáculos físicos, energéticos e biológicos de viver em Marte. O conteúdo esclarece as exigências reais de uma base interplanetária permanente.',
           completed: false,
         },
         {
@@ -74,7 +74,7 @@ export const aeroespacialCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('tTuVwaFGzKs'),
           channelName: 'Em Poucas Palavras – Kurzgesagt',
           description:
-            'O vídeo examina métodos de defesa planetária e rastreamento orbital. Ademais, apresenta estratégias reais para o desvio de corpos em rota de colisão.',
+            'O vídeo analisa técnicas de rastreamento orbital e defesa planetária. Também apresenta métodos reais usados para desviar corpos em rota de colisão.',
           completed: false,
         },
         {
@@ -85,7 +85,7 @@ export const aeroespacialCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('DPrJm6lOOGE'),
           channelName: 'Em Poucas Palavras – Kurzgesagt',
           description:
-            'Exploram-se, de maneira visual, a mecânica orbital, o limite de Roche e as forças de maré. Logo, reforça-se a intuição física sobre a interação entre corpos celestes.',
+            'A animação demonstra conceitos de mecânica orbital, limite de Roche e forças de maré. Os exemplos visuais reforçam a compreensão física da interação entre corpos celestes.',
           completed: false,
         },
         {
@@ -96,7 +96,7 @@ export const aeroespacialCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('NtQkz0aRDe8'),
           channelName: 'Kurzgesagt – In a Nutshell',
           description:
-            'Em inglês, detalham-se alternativas de engenharia modular e logística para erguer uma base lunar com tecnologia contemporânea. Dessa forma, aproximam-se teoria e execução.',
+            'A aula descreve opções de engenharia modular e logística para instalar uma base lunar com tecnologia atual. A exposição aproxima conceitos teóricos de um plano viável.',
           completed: false,
         },
         {
@@ -107,7 +107,7 @@ export const aeroespacialCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('qPQQwqGWktE'),
           channelName: 'Kurzgesagt – In a Nutshell',
           description:
-            'A aula avalia a física estrutural dos nanotubos de carbono e os requisitos de um elevador espacial. Com isso, discute-se o acesso à órbita sem foguetes químicos.',
+            'O vídeo avalia os requisitos de materiais e a física estrutural de um elevador espacial. O tema discute formas de alcançar a órbita sem depender apenas de foguetes químicos.',
           completed: false,
         },
         {
@@ -118,7 +118,7 @@ export const aeroespacialCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('dqwpQarrDwk'),
           channelName: 'Kurzgesagt – In a Nutshell',
           description:
-            'Apresenta-se o Skyhook como alternativa viável ao elevador espacial. Por meio de cabos rotativos, acelera-se a inserção de cargas em órbita baixa.',
+            'A apresentação mostra o Skyhook como alternativa mais simples ao elevador espacial. Cabos rotativos em órbita aceleram a inserção de cargas com menor gasto energético.',
           completed: false,
         },
         {
@@ -129,7 +129,7 @@ export const aeroespacialCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('sIlNIVXpIns'),
           channelName: 'Kurzgesagt – In a Nutshell',
           description:
-            'Analisa-se a Síndrome de Kessler e o acúmulo crescente de detritos orbitais. Assim, evidenciam-se os riscos do congestionamento para futuras missões espaciais.',
+            'O vídeo explica a Síndrome de Kessler e os efeitos do acúmulo de detritos em órbita baixa. A análise alerta para os riscos do congestionamento espacial.',
           completed: false,
         },
         {
@@ -140,7 +140,7 @@ export const aeroespacialCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('HpcTJW4ur54'),
           channelName: 'Kurzgesagt – In a Nutshell',
           description:
-            'Por fim, examinam-se hipóteses de engenharia planetária em larga escala aplicadas a Marte. Desse modo, encerra-se o módulo introdutório com visão de longo prazo.',
+            'A aula examina hipóteses de engenharia planetária aplicadas a Marte em escala futura. O vídeo encerra o módulo introdutório com uma perspectiva de longo prazo.',
           completed: false,
         },
       ],
@@ -158,7 +158,7 @@ export const aeroespacialCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('iiYhQtGpRhc'),
           channelName: 'MIT OpenCourseWare',
           description:
-            'A aula do MIT expõe fundamentos rigorosos de engenharia de sistemas espaciais. Por conseguinte, destacam-se compromissos de massa, estrutura e confiabilidade em missões tripuladas.',
+            'A aula do MIT apresenta os fundamentos da engenharia de sistemas espaciais. O conteúdo destaca escolhas de massa, estrutura e confiabilidade em missões tripuladas.',
           completed: false,
         },
         {
@@ -169,7 +169,7 @@ export const aeroespacialCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('Owji-ukVt9M'),
           channelName: 'Everyday Astronaut',
           description:
-            'Comparam-se os principais ciclos de motores de combustível líquido, culminando no full-flow staged combustion do Raptor. Assim, clarificam-se ganhos de eficiência e pressão.',
+            'O vídeo compara os principais ciclos de motores de combustível líquido até o ciclo fechado do Raptor. A explicação esclarece ganhos de pressão e eficiência propulsiva.',
           completed: false,
         },
         {
@@ -180,7 +180,7 @@ export const aeroespacialCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('1nLHIM2IPRY'),
           channelName: 'Smarter Every Day',
           description:
-            'Um engenheiro veterano do programa Apollo detalha os motores F-1, os tanques e os estágios do Saturn V. Dessa maneira, resgatam-se lições clássicas de projeto.',
+            'Um engenheiro do programa Apollo detalha os motores F-1, os tanques e os estágios do Saturn V. A entrevista recupera soluções clássicas do projeto lunar.',
           completed: false,
         },
         {
@@ -191,7 +191,7 @@ export const aeroespacialCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('cUkbdqw9pBk'),
           channelName: 'Smarter Every Day',
           description:
-            'Na entrevista estendida, aprofundam-se o controle de vibração e as margens de segurança estrutural. Logo, o estudante acompanha decisões de engenharia sob alta complexidade.',
+            'A continuação aprofunda o controle de vibrações e as margens de segurança estrutural. O relato mostra como decisões de engenharia respondem a limites físicos severos.',
           completed: false,
         },
         {
@@ -202,7 +202,7 @@ export const aeroespacialCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('zGtU3vnNeEk'),
           channelName: 'NASA Archive',
           description:
-            'Registros históricos da NASA documentam testes estáticos e dinâmica estrutural da propulsão pesada. Com isso, observa-se o método experimental aplicado a grandes foguetes.',
+            'Os registros históricos da NASA mostram testes estáticos e ensaios estruturais de propulsão pesada. O material ilustra o rigor experimental exigido em grandes lançadores.',
           completed: false,
         },
         {
@@ -213,7 +213,7 @@ export const aeroespacialCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('EVwlTsa9oMM'),
           channelName: 'Real Engineering',
           description:
-            'Discutem-se conceitos históricos e atuais de propulsão nuclear térmica e elétrica. Por conseguinte, avalia-se o impacto dessa tecnologia no tempo de trânsito interplanetário.',
+            'O vídeo discute projetos históricos e atuais de propulsão nuclear térmica e elétrica. A análise mede o impacto dessa tecnologia na duração das viagens a Marte.',
           completed: false,
         },
         {
@@ -224,7 +224,7 @@ export const aeroespacialCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('eaFyTIsowqY'),
           channelName: 'Real Engineering',
           description:
-            'A análise aborda reentrada atmosférica, proteção térmica e reutilização integral de estágios orbitais. Assim, conectam-se aerodinâmica extrema e viabilidade econômica.',
+            'A exposição aborda reentrada atmosférica, proteção térmica e reutilização de estágios orbitais. O conteúdo liga aerodinâmica de alta velocidade à redução de custos.',
           completed: false,
         },
         {
@@ -235,7 +235,7 @@ export const aeroespacialCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('mgLBOujwkBs'),
           channelName: 'Kurzgesagt – In a Nutshell',
           description:
-            'Versão original em inglês dedicada à infraestrutura de extração de metais raros em órbita. Ademais, serve de referência vocabular técnica para estudos internacionais.',
+            'A versão original em inglês trata da infraestrutura necessária para extrair metais em órbita. O vídeo também amplia o vocabulário técnico para leitura de literatura internacional.',
           completed: false,
         },
       ],
@@ -253,7 +253,7 @@ export const aeroespacialCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('O5bTbVbe4e4'),
           channelName: 'SpaceX',
           description:
-            'O registro oficial documenta a primeira recuperação vertical de um propulsor de classe orbital. Assim, marca-se a inflexão econômica da indústria espacial contemporânea.',
+            'A transmissão oficial registra a primeira recuperação vertical de um estágio de classe orbital. O evento marca uma virada econômica na indústria aeroespacial.',
           completed: false,
         },
         {
@@ -264,7 +264,7 @@ export const aeroespacialCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('t705r8ICkRw'),
           channelName: 'Everyday Astronaut',
           description:
-            'A visita técnica percorre a infraestrutura e a logística industrial da Starbase, no Texas. Desse modo, evidencia-se a filosofia de iteração rápida adotada em fábrica.',
+            'A visita percorre as instalações e a logística industrial da Starbase, no Texas. O diálogo evidencia o ritmo de testes e revisão rápida adotado pela equipe.',
           completed: false,
         },
         {
@@ -275,7 +275,7 @@ export const aeroespacialCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('SA8ZBJWo73E'),
           channelName: 'Everyday Astronaut',
           description:
-            'Examina-se em pormenor a fabricação do motor Raptor e a simplificação de seus componentes. Por conseguinte, compreendem-se os ganhos de confiabilidade térmica.',
+            'A segunda parte detalha a fabricação do motor Raptor e a simplificação de suas peças. As explicações mostram como o projeto busca maior durabilidade térmica.',
           completed: false,
         },
         {
@@ -286,7 +286,7 @@ export const aeroespacialCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('9Zlnbs-NBUI'),
           channelName: 'Everyday Astronaut',
           description:
-            'Detalha-se a arquitetura da mesa orbital, dos tanques criogênicos e dos braços mecânicos de captura. Logo, integra-se a engenharia de solo ao desempenho do lançador.',
+            'O episódio examina a mesa orbital, os tanques criogênicos e os braços de captura da torre. O conjunto mostra a dependência direta entre engenharia de solo e desempenho do voo.',
           completed: false,
         },
         {
@@ -297,7 +297,7 @@ export const aeroespacialCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('aFqjoCbZ4ik'),
           channelName: 'Everyday Astronaut',
           description:
-            'A apresentação mostra a linha de montagem em série do Starship e a evolução do escudo térmico. Assim, evidencia-se a transição de protótipo artesanal para escala industrial.',
+            'O tour apresenta a linha de montagem do Starship e melhorias no escudo térmico. As imagens evidenciam a passagem de protótipos isolados para produção seriada.',
           completed: false,
         },
         {
@@ -308,7 +308,7 @@ export const aeroespacialCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('hI9HQfCAw64'),
           channelName: 'SpaceX',
           description:
-            'A transmissão integral registra o quinto voo integrado e a primeira captura do estágio Super Heavy pela torre. Trata-se de marco inédito na engenharia de reutilização.',
+            'O vídeo documenta o quinto voo integrado e a primeira captura do propulsor Super Heavy pela torre. A manobra abre uma nova etapa para a reutilização pesada.',
           completed: false,
         },
         {
@@ -319,7 +319,7 @@ export const aeroespacialCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('CMGiNKcVSek'),
           channelName: 'SpaceX',
           description:
-            'O sexto voo avalia reignição em órbita e resistência estrutural sob ângulos severos de reentrada. Por conseguinte, consolida os testes rumo à operação comercial.',
+            'O sexto voo testa a reignição em órbita e a resistência da nave sob ângulos severos de reentrada. Os dados coletados apoiam os avanços para operação regular.',
           completed: false,
         },
         {
@@ -330,7 +330,7 @@ export const aeroespacialCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('lCZOrZDBMM4'),
           channelName: 'Scott Manley',
           description:
-            'Scott Manley analisa a inspeção pós-voo e os requisitos técnicos para voos consecutivos rápidos. Dessa maneira, contextualiza-se o desafio real de reuso total.',
+            'Scott Manley avalia a inspeção após o voo e os requisitos para novos lançamentos em curto prazo. O comentário contextualiza os desafios técnicos do reuso completo.',
           completed: false,
         },
         {
@@ -341,7 +341,7 @@ export const aeroespacialCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('H7Uyfqi_TE8'),
           channelName: 'SpaceX',
           description:
-            'Nesta conferência histórica no Congresso Astronáutico Internacional, apresenta-se a visão arquitetural de longo prazo para estabelecer presença autossustentável em Marte.',
+            'A palestra no Congresso Astronáutico Internacional apresenta a arquitetura inicial pensada para missões a Marte. O discurso expõe as bases logísticas da estratégia multiplanetária.',
           completed: false,
         },
         {
@@ -352,7 +352,7 @@ export const aeroespacialCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('IwYtjbOY2WQ'),
           channelName: 'SpaceX',
           description:
-            'A síntese técnica detalha o perfil de missão, a trajetória de reentrada e os procedimentos de recuperação do sistema Starship.',
+            'A síntese técnica detalha o perfil de missão, a trajetória de reentrada e a sequência de recuperação do Starship. O vídeo facilita a leitura visual das fases críticas do voo.',
           completed: false,
         },
         {
@@ -363,7 +363,7 @@ export const aeroespacialCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('R19FrlmQu7I'),
           channelName: 'SpaceX · NASA',
           description:
-            'Acompanha-se a operação orbital de realocação da cápsula Crew Dragon na Estação Espacial Internacional. Com isso, ilustram-se protocolos de encontro e acoplagem tripulada.',
+            'A transmissão acompanha a realocação orbital da cápsula Crew Dragon na Estação Espacial Internacional. O procedimento ilustra rotinas reais de encontro e acoplagem tripulada.',
           completed: false,
         },
       ],
@@ -381,7 +381,7 @@ export const aeroespacialCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('kq6hz0GFEO4'),
           channelName: 'European Space Agency (ESA)',
           description:
-            'A Agência Espacial Europeia demonstra o papel do Módulo de Serviço Europeu na propulsão e no suporte vital da missão Artemis II rumo à Lua.',
+            'A ESA apresenta as funções do Módulo de Serviço Europeu na propulsão e no suporte vital da missão Artemis II. O vídeo destaca a cooperação técnica no retorno à Lua.',
           completed: false,
         },
         {
@@ -392,7 +392,7 @@ export const aeroespacialCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('cqx8H0RW76o'),
           channelName: 'European Space Agency (ESA)',
           description:
-            'A conferência expõe as diretrizes europeias para missões robóticas e humanas em Marte. Ademais, ressalta a cooperação científica internacional.',
+            'A palestra resume as diretrizes europeias para missões robóticas e humanas em Marte. O encontro reforça o papel das parcerias científicas internacionais.',
           completed: false,
         },
         {
@@ -403,7 +403,7 @@ export const aeroespacialCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('wXf6fD76U0w'),
           channelName: 'European Space Agency (ESA)',
           description:
-            'O lançamento do Ariane 6 evidencia a estratégia europeia de autonomia de acesso ao espaço e capacidade de inserção de cargas pesadas.',
+            'O lançamento do Ariane 6 ilustra a estratégia europeia de autonomia no acesso ao espaço. A transmissão acompanha a inserção de cargas pesadas em órbita.',
           completed: false,
         },
         {
@@ -414,7 +414,7 @@ export const aeroespacialCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('ORQNgKnKVvM'),
           channelName: 'The Planetary Society · Bill Nye',
           description:
-            'Bill Nye explica os princípios físicos da navegação por vela solar no projeto LightSail 2. Assim, apresenta-se uma alternativa de propulsão sem propelente químico.',
+            'Bill Nye explica o princípio da vela solar aplicado ao projeto LightSail 2. A técnica oferece uma alternativa de propulsão sem uso de combustível químico.',
           completed: false,
         },
         {
@@ -425,7 +425,7 @@ export const aeroespacialCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('uF3HGdDLiKY'),
           channelName: 'The Planetary Society',
           description:
-            'A palestra investiga as transições climáticas de Marte ao longo da história geológica. Desse modo, fundamenta-se a busca por vestígios de habitabilidade.',
+            'A conferência analisa as mudanças climáticas sofridas por Marte ao longo da história geológica. O estudo fundamenta a pesquisa por sinais de habitabilidade passada.',
           completed: false,
         },
         {
@@ -436,7 +436,7 @@ export const aeroespacialCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('D3eVaW4ytZA'),
           channelName: 'Free Documentary - Space',
           description:
-            'O documentário aborda engenharia de prospecção de asteroides próximos à Terra e aproveitamento de recursos locais (ISRU).',
+            'O documentário explora a engenharia de prospecção de asteroides próximos à Terra. Também explica o aproveitamento local de recursos para sustentar missões longas.',
           completed: false,
         },
         {
@@ -447,7 +447,7 @@ export const aeroespacialCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('9N6YEUOv-dA'),
           channelName: 'BBC News',
           description:
-            'Traça-se um panorama objetivo dos sistemas antissatélite e da crescente disputa estratégica em órbita baixa.',
+            'A reportagem apresenta um panorama dos sistemas antissatélite e da disputa estratégica em órbita baixa. O conteúdo liga tecnologia orbital à segurança internacional.',
           completed: false,
         },
         {
@@ -458,7 +458,7 @@ export const aeroespacialCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('pP44EPBMb8A'),
           channelName: 'Kurzgesagt – In a Nutshell',
           description:
-            'Analisa-se a hipótese de coleta energética em escala estelar por meio de enxame solar automatizado.',
+            'A aula examina a hipótese de captar energia em escala estelar com um enxame de coletores solares. O exercício amplia a noção de engenharia aplicada ao espaço profundo.',
           completed: false,
         },
         {
@@ -469,7 +469,7 @@ export const aeroespacialCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('rhFK5_Nx9xY'),
           channelName: 'Kurzgesagt – In a Nutshell',
           description:
-            'A aula expõe a classificação energética de civilizações proposta por Nikolai Kardashev, situando o estágio atual da humanidade.',
+            'O vídeo apresenta a escala de Kardashev, que classifica civilizações pelo consumo energético. A comparação situa o estágio atual da humanidade em perspectiva cósmica.',
           completed: false,
         },
         {
@@ -480,7 +480,7 @@ export const aeroespacialCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('7sIzlwwPwjQ'),
           channelName: 'Em Poucas Palavras – Kurzgesagt',
           description:
-            'Explica-se, em português, a extração teórica de energia rotacional de buracos negros segundo o processo de Penrose.',
+            'A animação explica em português a extração teórica de energia rotacional de buracos negros. O modelo apoia-se no processo físico proposto por Roger Penrose.',
           completed: false,
         },
         {
@@ -491,7 +491,7 @@ export const aeroespacialCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('epCryFsisEY'),
           channelName: 'Em Poucas Palavras – Kurzgesagt',
           description:
-            'Compara-se a escala física dos maiores buracos negros supermassivos observados pela astrofísica contemporânea.',
+            'O vídeo compara as dimensões dos maiores buracos negros supermassivos observados. A escala visual ajuda a dimensionar esses objetos em relação ao Sistema Solar.',
           completed: false,
         },
         {
@@ -502,7 +502,7 @@ export const aeroespacialCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('AQUZlXpG3eE'),
           channelName: 'Em Poucas Palavras – Kurzgesagt',
           description:
-            'O estudo compara dimensões e estágios evolutivos das maiores estrelas conhecidas no cosmos.',
+            'A apresentação contrasta o tamanho e o ciclo de vida das maiores estrelas conhecidas. O conteúdo reforça noções básicas de evolução estelar.',
           completed: false,
         },
         {
@@ -513,7 +513,7 @@ export const aeroespacialCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('udFxKZ_ENEg'),
           channelName: 'Kurzgesagt – In a Nutshell',
           description:
-            'Examinam-se a densidade nuclear e os campos magnéticos extremos característicos das estrelas de nêutrons.',
+            'O vídeo examina a densidade nuclear e os campos magnéticos intensos das estrelas de nêutrons. Os dados ilustram os limites extremos da matéria no universo.',
           completed: false,
         },
       ],
@@ -531,7 +531,7 @@ export const aeroespacialCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('VtLXKU1PpRU'),
           channelName: 'freeCodeCamp.org',
           description:
-            'Por meio de uma aula universitária completa, aprendem-se fundamentos do desenho técnico 2D em AutoCAD. Tais habilidades aplicam-se diretamente à representação de habitats e estruturas.',
+            'O curso ensina os fundamentos do desenho técnico bidimensional no AutoCAD. Essas técnicas apoiam a representação precisa de estruturas e módulos espaciais.',
           completed: false,
         },
         {
@@ -542,7 +542,7 @@ export const aeroespacialCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('p5q_P8WQegQ'),
           channelName: 'Blender Guru',
           description:
-            'A lição demonstra modelagem espacial precisa em Blender para ambientes arquitetônicos. Dessa forma, facilita-se a visualização de interiores de naves e bases.',
+            'A primeira parte demonstra a modelagem de interiores arquitetônicos no Blender. O exercício ajuda a estruturar visualizações de cabines e bases espaciais.',
           completed: false,
         },
         {
@@ -553,7 +553,201 @@ export const aeroespacialCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('I685JGTCpCU'),
           channelName: 'Blender Guru',
           description:
-            'Na segunda etapa, aprofundam-se iluminação, materiais e composição realista. Logo, o aluno conclui uma cena arquitetônica com acabamento profissional.',
+            'A segunda parte aprofunda iluminação, materiais e enquadramento realista. O exercício encerra o módulo com uma cena pronta para apresentação técnica.',
+          completed: false,
+        },
+      ],
+    },
+    {
+      id: 'aero-mod-6',
+      title: 'Módulo 6: Defesa Aeroespacial, Armas Orbitais e Geopolítica Alienígena',
+      coverVariant: 'bordeaux-gold',
+      lessons: [
+        {
+          id: 'aero-def-1',
+          title: '6.1 Space Warfare (Isaac Arthur)',
+          duration: '31 min',
+          language: 'EN',
+          videoUrl: toYouTubeEmbedUrl('xvs_f5MwT04'),
+          channelName: 'Isaac Arthur',
+          description:
+            'Isaac Arthur analisa a física, as distâncias e os mitos mais comuns sobre combates fora da atmosfera. A aula estabelece a base de armas, sensores e defesa em ambiente espacial.',
+          completed: false,
+        },
+        {
+          id: 'aero-def-2',
+          title: '6.2 Interplanetary Warfare (Isaac Arthur)',
+          duration: '28 min',
+          language: 'EN',
+          videoUrl: toYouTubeEmbedUrl('Mg8eJZ08_0Q'),
+          channelName: 'Isaac Arthur',
+          description:
+            'O episódio examina como conflitos militares funcionariam em um sistema solar colonizado. A análise destaca tempos de trânsito, logística orbital e emprego de energia cinética.',
+          completed: false,
+        },
+        {
+          id: 'aero-def-3',
+          title: '6.3 The First Interplanetary War: Tactics in the Solar System (Isaac Arthur)',
+          duration: '23 min',
+          language: 'EN',
+          videoUrl: toYouTubeEmbedUrl('oGLnL0Fqluk'),
+          channelName: 'Isaac Arthur',
+          description:
+            'A aula avalia táticas realistas para uma disputa inicial entre assentamentos humanos na Lua e em Marte. O foco recai sobre proteção de infraestrutura crítica e janelas orbitais.',
+          completed: false,
+        },
+        {
+          id: 'aero-def-4',
+          title: '6.4 Interstellar Warfare (Isaac Arthur)',
+          duration: '31 min',
+          language: 'EN',
+          videoUrl: toYouTubeEmbedUrl('O_XCB08OPw8'),
+          channelName: 'Isaac Arthur',
+          description:
+            'Isaac Arthur discute os limites energéticos e estratégicos de conflitos entre sistemas estelares. O vídeo avalia armas relativísticas, detecção à distância e tempos de resposta.',
+          completed: false,
+        },
+        {
+          id: 'aero-def-5',
+          title: '6.5 Orbital Bombardment (Isaac Arthur)',
+          duration: '26 min',
+          language: 'EN',
+          videoUrl: toYouTubeEmbedUrl('LolF5iI3xEs'),
+          channelName: 'Isaac Arthur',
+          description:
+            'O episódio examina ataques a partir da órbita, incluindo projéteis cinéticos e desvio de asteroides. A exposição compara vantagens do atacante às defesas instaladas na superfície.',
+          completed: false,
+        },
+        {
+          id: 'aero-def-6',
+          title: '6.6 Planetary Assaults & Invasions (Isaac Arthur)',
+          duration: '28 min',
+          language: 'EN',
+          videoUrl: toYouTubeEmbedUrl('lwzATXm9Oso'),
+          channelName: 'Isaac Arthur',
+          description:
+            'A aula mostra por que invadir e ocupar um planeta bem defendido representa um desafio logístico extremo. O conteúdo pesa a capacidade industrial do defensor diante de frotas orbitais.',
+          completed: false,
+        },
+        {
+          id: 'aero-def-7',
+          title: '6.7 Orbital Defense Platforms (Isaac Arthur)',
+          duration: '35 min',
+          language: 'EN',
+          videoUrl: toYouTubeEmbedUrl('q5pQJD8H-oM'),
+          channelName: 'Isaac Arthur',
+          description:
+            'Isaac Arthur estuda estações pesadas de defesa projetadas para proteger planetas e colônias. O vídeo analisa armamento, blindagem, dissipação térmica e posicionamento orbital.',
+          completed: false,
+        },
+        {
+          id: 'aero-def-8',
+          title: '6.8 How Do You Defend a Space Colony? | Beyond Space Defense (Isaac Arthur)',
+          duration: '25 min',
+          language: 'EN',
+          videoUrl: toYouTubeEmbedUrl('aUEWUOIbHAM'),
+          channelName: 'Isaac Arthur',
+          description:
+            'O episódio trata da proteção de habitats e estações contra sabotagem, bloqueios e ataques diretos. A abordagem combina arquitetura estrutural e redundância de sistemas.',
+          completed: false,
+        },
+        {
+          id: 'aero-def-9',
+          title: '6.9 Asteroid Defense (Isaac Arthur)',
+          duration: '21 min',
+          language: 'EN',
+          videoUrl: toYouTubeEmbedUrl('3-msYufs3nY'),
+          channelName: 'Isaac Arthur',
+          description:
+            'A aula avalia estratégias para identificar, monitorar e desviar asteroides perigosos. O estudo liga engenharia aeroespacial à preservação de longo prazo da vida na Terra.',
+          completed: false,
+        },
+        {
+          id: 'aero-def-10',
+          title: '6.10 Orbital Rings (Isaac Arthur)',
+          duration: '31 min',
+          language: 'EN',
+          videoUrl: toYouTubeEmbedUrl('LMbI6sk-62E'),
+          channelName: 'Isaac Arthur',
+          description:
+            'Isaac Arthur explica o funcionamento físico dos anéis orbitais como megainfraestrutura de transporte e engenharia espacial. A estrutura reduz o custo de acesso à órbita e apoia sistemas de defesa.',
+          completed: false,
+        },
+        {
+          id: 'aero-def-11',
+          title: '6.11 Orbital Infrastructure (Isaac Arthur)',
+          duration: '31 min',
+          language: 'EN',
+          videoUrl: toYouTubeEmbedUrl('HkU85zKxK-s'),
+          channelName: 'Isaac Arthur',
+          description:
+            'O vídeo analisa portos, depósitos de propelente e estaleiros situados fora da atmosfera. Essa rede técnica sustenta operações civis e estratégicas em todo o sistema solar.',
+          completed: false,
+        },
+        {
+          id: 'aero-def-12',
+          title: '6.12 Invasive Aliens (Isaac Arthur)',
+          duration: '28 min',
+          language: 'EN',
+          videoUrl: toYouTubeEmbedUrl('rBFubEKHR7A'),
+          channelName: 'Isaac Arthur',
+          description:
+            'A aula examina motivações plausíveis para uma espécie extraterrestre atingir outro mundo. O argumento compara analogias biológicas aos cenários clássicos de ficção científica.',
+          completed: false,
+        },
+        {
+          id: 'aero-def-13',
+          title: '6.13 We’ve Been Invaded By Aliens... Now What? (Isaac Arthur)',
+          duration: '39 min',
+          language: 'EN',
+          videoUrl: toYouTubeEmbedUrl('8afGBtuNnFw'),
+          channelName: 'Isaac Arthur',
+          description:
+            'O episódio discute cenários de resposta, sobrevivência e adaptação após uma incursão alienígena. A análise considera diferenças tecnológicas e impactos sobre a organização social.',
+          completed: false,
+        },
+        {
+          id: 'aero-def-14',
+          title: '6.14 The 10 Best Alien Invasion Strategies (Isaac Arthur)',
+          duration: '23 min',
+          language: 'EN',
+          videoUrl: toYouTubeEmbedUrl('eD0WDRU5da8'),
+          channelName: 'Isaac Arthur',
+          description:
+            'Isaac Arthur avalia estratégias racionais que uma civilização avançada empregaria para neutralizar um planeta. O estudo contrapõe logística real a clichês cinematográficos.',
+          completed: false,
+        },
+        {
+          id: 'aero-def-15',
+          title: '6.15 The Dark Forest, Aliens, and a Hostile Galaxy (Isaac Arthur)',
+          duration: '41 min',
+          language: 'EN',
+          videoUrl: toYouTubeEmbedUrl('LlhHE2VA1ic'),
+          channelName: 'Isaac Arthur',
+          description:
+            'A aula aprofunda a hipótese da Floresta Sombria e a ideia de uma galáxia marcada pela desconfiança mútua. O vídeo examina se o sigilo absoluto é viável diante da física moderna.',
+          completed: false,
+        },
+        {
+          id: 'aero-def-16',
+          title: '6.16 First Contact (Isaac Arthur)',
+          duration: '40 min',
+          language: 'EN',
+          videoUrl: toYouTubeEmbedUrl('igZi4iyJiq0'),
+          channelName: 'Isaac Arthur',
+          description:
+            'O episódio percorre cenários possíveis para o primeiro contato com inteligência extraterrestre. A discussão aborda comunicação, protocolos científicos e repercussões históricas.',
+          completed: false,
+        },
+        {
+          id: 'aero-def-17',
+          title: '6.17 O Impacto Geopolítico da Vida Extraterrestre (Professor HOC)',
+          duration: '1h 23m',
+          language: 'PT-BR',
+          videoUrl: toYouTubeEmbedUrl('YH03Tke0Wu4'),
+          channelName: 'Professor HOC',
+          description:
+            'Professor HOC analisa como a confirmação de vida extraterrestre alteraria a soberania dos Estados e a ordem internacional. A transmissão discute cooperação global, corrida tecnológica e impactos estratégicos.',
           completed: false,
         },
       ],
@@ -572,7 +766,7 @@ export const aeroespacialCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('3GRZzBsxjeg'),
           channelName: 'Mobile Suit Gundam Archive',
           description:
-            'A Batalha de Loum serve de estudo estético e narrativo sobre estratégia militar em ambiente orbital.',
+            'A Batalha de Loum serve como referência visual e narrativa sobre tática militar em órbita. O episódio dialoga diretamente com a estética espacial do curso.',
           completed: false,
         },
         {
@@ -583,7 +777,7 @@ export const aeroespacialCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('w6LFkMniuTk'),
           channelName: 'Crunchyroll',
           description:
-            'Encerra-se o módulo bônus com a abertura clássica de Yamato 2199, marco da ficção científica espacial.',
+            'A abertura de Yamato 2199 encerra o módulo bônus como obra clássica da ficção científica espacial. O trecho retoma a inspiração estética que abriu a trilha.',
           completed: false,
         },
       ],

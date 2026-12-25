@@ -4,17 +4,17 @@ import { toYouTubeEmbedUrl } from './helpers';
 
 export const arquiteturaCadCourse: Course = {
   id: 'arquitetura-desenho-tecnico-modelagem-3d',
-  title: 'Arquitetura, Desenho Técnico e Modelagem 3D',
+  title: 'Arquitetura e Modelagem 3D',
   category: 'arquitetura-cad',
   language: 'EN',
   imageUrl: ASSETS.covers.arquiteturaCad,
   heroImageUrl: ASSETS.covers.arquiteturaCad,
-  altText: 'Capa do curso Arquitetura, Desenho Técnico e Modelagem 3D',
+  altText: 'Capa do curso Arquitetura e Modelagem 3D',
   duration: '7h 40m',
   rating: 4.9,
   totalReviews: 124,
   description:
-    'Nascido da convergência entre engenharia aeroespacial e projeto espacial, este novo curso apresenta os principais softwares de desenho arquitetônico e modelagem tridimensional em língua inglesa. Desse modo, o estudante domina fundamentos essenciais de Revit (BIM), SketchUp e Blender para conceber estruturas, plantas técnicas e ambientes complexos.',
+    'Este curso reúne aulas em inglês dedicadas ao desenho arquitetônico e à modelagem tridimensional. O percurso apresenta fundamentos de Revit, SketchUp e Blender para apoiar a criação de plantas técnicas, estruturas e ambientes completos.',
   resources: [],
   modules: [
     {
@@ -30,7 +30,7 @@ export const arquiteturaCadCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('MbJRyFumnOU'),
           channelName: 'Revit Core Training',
           description:
-            'A aula percorre a lógica BIM desde a criação de níveis e eixos até a documentação de plantas e cortes. Por conseguinte, consolida-se o padrão técnico exigido em escritórios de arquitetura.',
+            'A aula percorre a lógica BIM da criação de níveis e eixos à documentação de plantas e cortes. Assim, o estudante compreende o padrão técnico adotado em projetos arquitetônicos.',
           completed: false,
         },
         {
@@ -41,7 +41,7 @@ export const arquiteturaCadCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('HO3Ol-0_oRU'),
           channelName: 'The SketchUp Essentials',
           description:
-            'Examinam-se navegação, eixos de referência e modelagem de superfícies no SketchUp Pro. Assim, torna-se ágil a criação de estudos volumétricos claros.',
+            'O guia apresenta a navegação, os eixos de referência e a modelagem de superfícies no SketchUp Pro. Esse conjunto permite elaborar estudos volumétricos com clareza e rapidez.',
           completed: false,
         },
         {
@@ -52,7 +52,7 @@ export const arquiteturaCadCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('FHKdgzwO-sh'),
           channelName: 'The Skills Factory',
           description:
-            'De maneira objetiva, resumem-se as ferramentas de desenho, edição e aplicação de materiais. Logo, o iniciante adquire autonomia imediata no programa.',
+            'O tutorial resume as ferramentas de desenho, edição e aplicação de materiais no espaço de trabalho. Com isso, o iniciante ganha autonomia imediata para operar o programa.',
           completed: false,
         },
       ],
@@ -70,7 +70,7 @@ export const arquiteturaCadCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('B0J27sf9N1Y'),
           channelName: 'Blender Guru',
           description:
-            'A clássica aula inaugural apresenta os princípios de malha, iluminação e renderização no Blender. Desse modo, o estudante constrói repertório sólido para visualização tridimensional.',
+            'A aula explica os princípios de malha, iluminação e renderização no Blender. Esse repertório dá base segura para a visualização tridimensional de formas e cenários.',
           completed: false,
         },
         {
@@ -81,7 +81,7 @@ export const arquiteturaCadCourse: Course = {
           videoUrl: toYouTubeEmbedUrl('3ZtdpYTDVmU'),
           channelName: 'CAD & Architecture Studio',
           description:
-            'Por fim, revisam-se boas práticas de prancha técnica, hierarquia de linhas e leitura de escalas. Assim, integram-se precisão gráfica e clareza construtiva.',
+            'O vídeo revisa critérios de prancha técnica, hierarquia de linhas e leitura de escalas. O método alinha precisão gráfica à clareza construtiva do desenho.',
           completed: false,
         },
       ],

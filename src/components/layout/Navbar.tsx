@@ -143,13 +143,13 @@ export const Navbar: React.FC<NavbarProps> = ({
   }, []);
 
   const navItems: Array<{
-    key: 'inicio' | 'sobre' | 'cursos' | 'ranking' | 'perfil';
+    key: 'inicio' | 'cursos' | 'sobre' | 'ranking' | 'perfil';
     label: string;
     onClick: () => void;
   }> = [
     { key: 'inicio', label: UI_LABELS.nav.home, onClick: onHomeClick },
-    { key: 'sobre', label: UI_LABELS.nav.about, onClick: onAboutClick },
     { key: 'cursos', label: UI_LABELS.nav.courses, onClick: onCoursesClick },
+    { key: 'sobre', label: UI_LABELS.nav.about, onClick: onAboutClick },
     { key: 'ranking', label: UI_LABELS.nav.ranking, onClick: onRankingClick },
     { key: 'perfil', label: UI_LABELS.nav.profile, onClick: onProfileClick },
   ];
