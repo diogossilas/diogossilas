@@ -3,12 +3,8 @@ import React from 'react';
 export type AmanoVectorVariant = 'audiovisual-ia' | 'arquitetura-cad';
 
 export function getAmanoVectorVariant(
-  courseId?: string
+  _courseId?: string
 ): AmanoVectorVariant | null {
-  if (courseId === 'audiovisual-voz-musica-ia') return 'audiovisual-ia';
-  if (courseId === 'arquitetura-desenho-tecnico-modelagem-3d') {
-    return 'arquitetura-cad';
-  }
   return null;
 }
 

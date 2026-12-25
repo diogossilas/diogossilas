@@ -11,7 +11,7 @@ export const tickleYourBrainCourse: Course = {
   heroImageUrl: ASSETS.heroSlides.tickleYourBrain,
   altText:
     'Ilustração conceitual de constelação celestial dourada, esferas orbitais e silhueta etérea sobre fundo bordô e azul real',
-  duration: '1h 12m',
+  duration: '1h 30m',
   rating: 5.0,
   totalReviews: 94,
   description:
@@ -54,6 +54,50 @@ export const tickleYourBrainCourse: Course = {
           channelName: 'YouTube Curadoria',
           description:
             'A abertura do OVA combina traço clássico e trilha sinfônica em um registro raro na animação. Considero essa peça uma aula concisa de atmosfera e direção de arte de fantasia.',
+          completed: false,
+        },
+        {
+          id: 'tyb-9',
+          title: '1.4 Attack on Titan — Erwin Smith: Regrets (AMV/ASMV)',
+          duration: '06 min',
+          language: 'EN',
+          videoUrl: toYouTubeEmbedUrl('7rU4iTWbZ68'),
+          channelName: 'Wissemoi',
+          description:
+            'A montagem revisita o sacrifício e a culpa que acompanham o comando de Erwin Smith. Na minha visão, o corte evidencia com força rara o preço moral da liderança diante do desconhecido.',
+          completed: false,
+        },
+        {
+          id: 'tyb-10',
+          title: '1.5 The Arcane Age — Jayce Talis (AMV)',
+          duration: '04 min',
+          language: 'EN',
+          videoUrl: toYouTubeEmbedUrl('CYDIZGdg3lU'),
+          channelName: 'xSnowflakes',
+          description:
+            'A edição percorre a ascensão e as contradições de Jayce entre ciência, ambição política e poder em Piltover. Acredito que o vídeo sintetiza bem como boas intenções se desgastam no jogo institucional.',
+          completed: false,
+        },
+        {
+          id: 'tyb-11',
+          title: '1.6 The Rumbling — Attack on Titan (AMV)',
+          duration: '04 min',
+          language: 'EN',
+          videoUrl: toYouTubeEmbedUrl('aESfn-7XB9Y'),
+          channelName: 'Levi',
+          description:
+            'O ritmo pesado da trilha e a cadência dos cortes traduzem o avanço inevitável do Estrondo. Recomendo pela intensidade audiovisual e pela forma como condensa o clímax trágico da obra.',
+          completed: false,
+        },
+        {
+          id: 'tyb-12',
+          title: '1.7 Arcane: Viktor — Glorious Evolution (AMV)',
+          duration: '04 min',
+          language: 'EN',
+          videoUrl: toYouTubeEmbedUrl('IB__GskQWIY'),
+          channelName: 'SWFT',
+          description:
+            'O vídeo acompanha a transformação de Viktor da busca por cura à tentativa de impor uma ordem racional absoluta. Para mim, é um retrato marcante do limite entre progresso técnico e perda de humanidade.',
           completed: false,
         },
       ],

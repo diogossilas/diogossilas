@@ -10,11 +10,11 @@ export const audiovisualIaCourse: Course = {
   imageUrl: ASSETS.covers.audiovisualIa,
   heroImageUrl: ASSETS.covers.audiovisualIa,
   altText: 'Capa do curso Áudio e Música com IA',
-  duration: '4h 10m',
+  duration: '4h 18m',
   rating: 4.9,
   totalReviews: 193,
   description:
-    'Este curso aborda as etapas essenciais da produção sonora e audiovisual com inteligência artificial. A trilha inclui narração e efeitos no ElevenLabs, vídeo no Sora e música no Suno AI, seguidos por faixas de referência dos canais Arrodes JP e MF Noctis.',
+    'Este curso aborda as etapas essenciais da produção sonora e audiovisual com inteligência artificial. A trilha inclui narração e efeitos no ElevenLabs, vídeo no Sora e música no Suno AI, seguidos por faixas de referência dos canais Arrodes JP, Sefira LF e MF Noctis.',
   resources: [],
   modules: [
     {
@@ -103,7 +103,7 @@ export const audiovisualIaCourse: Course = {
     },
     {
       id: 'aud-mod-2',
-      title: 'Módulo Bônus: Música com IA — Acervo Arrodes JP & MF Noctis',
+      title: 'Módulo Bônus: Música com IA — Acervo Arrodes JP, Sefira LF & MF Noctis',
       coverVariant: 'bordeaux-gold',
       isBonus: true,
       lessons: [
@@ -204,6 +204,28 @@ export const audiovisualIaCourse: Course = {
           channelName: 'MF Noctis',
           description:
             'A última obra apresenta harmonia aberta e sonoridade majestosa. O encerramento amplia o repertório estético disponível na produção musical com IA.',
+          completed: false,
+        },
+        {
+          id: 'aud-17',
+          title: 'Bônus 10: Arrodes JP — Calamidade: Demônia Primordial — Cheek (Lord of the Mysteries)',
+          duration: '04 min',
+          language: 'PT-BR',
+          videoUrl: toYouTubeEmbedUrl('uBsIauaBQqw'),
+          channelName: 'Arrodes JP',
+          description:
+            'A faixa combina arranjo sombrio e vocal dramático para construir a identidade sonora da personagem Cheek. O resultado mostra como escolhas de harmonia e andamento sustentam uma narrativa conceitual.',
+          completed: false,
+        },
+        {
+          id: 'aud-18',
+          title: 'Bônus 11: Sefira LF — ADAM: Deus Ama o Mundo (Lord of the Mysteries)',
+          duration: '04 min',
+          language: 'PT-BR',
+          videoUrl: toYouTubeEmbedUrl('TsFipsJ3FoY'),
+          channelName: 'Sefira LF',
+          description:
+            'A composição explora cadência solene e letra inspirada na mitologia do personagem Adam. O exemplo amplia o repertório criativo do módulo ao contrastar interpretação rítmica e clima épico.',
           completed: false,
         },
       ],

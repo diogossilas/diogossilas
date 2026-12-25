@@ -10,7 +10,7 @@ export const relacoesInternacionaisCourse: Course = {
   imageUrl: ASSETS.covers.relacoesInternacionais,
   heroImageUrl: ASSETS.heroSlides.geopolitica,
   altText: 'Capa do curso Relações Internacionais e Política',
-  duration: '36h 45m',
+  duration: '36h 53m',
   rating: 4.9,
   totalReviews: 211,
   description:
@@ -422,6 +422,36 @@ export const relacoesInternacionaisCourse: Course = {
           channelName: 'United Nations · UNOOSA',
           description:
             'A aula encerra o curso apresentando os tratados que regem o uso pacífico do espaço exterior. O tema conecta o direito internacional às novas disputas tecnológicas.',
+          completed: false,
+        },
+      ],
+    },
+    {
+      id: 'ri-mod-bonus',
+      title: 'Módulo Bônus: Política, Poder e Dilemas Coletivos (Arcane)',
+      coverVariant: 'bordeaux-gold',
+      isBonus: true,
+      lessons: [
+        {
+          id: 'ri-arcane-1',
+          title: 'Bônus 1: Arcane: Viktor — Glorious Evolution (AMV)',
+          duration: '04 min',
+          language: 'EN',
+          videoUrl: toYouTubeEmbedUrl('IB__GskQWIY'),
+          channelName: 'SWFT',
+          description:
+            'O vídeo acompanha a passagem de Viktor do idealismo científico à tentação de suprimir o conflito pela padronização forçada. A trajetória dialoga com debates clássicos da teoria política sobre utopia, controle e liberdade individual.',
+          completed: false,
+        },
+        {
+          id: 'ri-arcane-2',
+          title: 'Bônus 2: The Arcane Age — Jayce Talis (AMV)',
+          duration: '04 min',
+          language: 'EN',
+          videoUrl: toYouTubeEmbedUrl('CYDIZGdg3lU'),
+          channelName: 'xSnowflakes',
+          description:
+            'A montagem observa como o avanço tecnológico altera o equilíbrio entre progresso social, rivalidade política e segurança em Piltover e Zaun. O arco ilustra a tensão recorrente entre idealismo reformista e escolhas de realpolitik.',
           completed: false,
         },
       ],
